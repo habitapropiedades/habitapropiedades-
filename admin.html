@@ -233,6 +233,31 @@ textarea{resize:vertical;min-height:80px}
 .fotos-area:hover{border-color:var(--wine)}
 .fotos-area p{font-size:.88rem;color:var(--ink3);margin-top:6px}
 .fotos-preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+/* grilla de fotos ordenable */
+.ph-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 4px;font-size:.82rem;color:var(--ink3)}
+.ph-head b{color:var(--ink)}
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 12px;padding-top:16px}
+.ph-card{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:6px 6px 7px;cursor:grab;transition:border-color .15s,box-shadow .15s,opacity .15s;user-select:none}
+.ph-card:hover{border-color:#c9b48e}
+.ph-card.cover{border-color:var(--wine);border-top-left-radius:0;border-top-right-radius:0}
+.ph-card.dragging{opacity:.35}
+.ph-card.over{border-color:var(--wine);box-shadow:0 0 0 3px rgba(122,31,43,.18)}
+.ph-cover{position:absolute;left:-1.5px;right:-1.5px;top:-22px;height:22px;background:var(--wine);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;border-radius:8px 8px 0 0}
+.ph-img{position:relative;aspect-ratio:4/3;border-radius:5px;overflow:hidden;background:var(--cream2)}
+.ph-img img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ph-del{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:var(--red);color:#fff;font-size:.72rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.ph-del:hover{filter:brightness(.9)}
+.ph-new{position:absolute;left:6px;bottom:6px;background:rgba(43,38,32,.75);color:#fff;font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:3px}
+.ph-busy{position:absolute;inset:0;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;color:var(--ink2)}
+.ph-bar{display:flex;align-items:center;justify-content:space-between;gap:2px;margin-top:7px}
+.ph-n{min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--cream2);font-size:.76rem;font-weight:600;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.ph-btns{display:flex;gap:1px}
+.ph-btn{width:28px;height:28px;border:none;background:none;border-radius:50%;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
+.ph-btn:hover{background:var(--cream);color:var(--wine)}
+.ph-btn:disabled{opacity:.22;cursor:default;background:none;color:var(--ink)}
+.ph-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.ph-sep{width:1px;height:16px;background:var(--line);margin:0 3px;align-self:center}
+.fotos-area.drag-on{border-color:var(--wine);background:#FFFCF6}
 .foto-thumb{position:relative;width:84px;height:63px}
 .foto-thumb img{width:100%;height:100%;object-fit:cover;border-radius:3px}
 .foto-thumb-del{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;border:none;border-radius:50%;width:20px;height:20px;font-size:.7rem;cursor:pointer}
@@ -498,12 +523,13 @@ textarea{resize:vertical;min-height:80px}
         </div>
       </div>
       <div class="mtab-panel" data-panel="fotos">
-        <div class="fotos-area" onclick="document.getElementById('fotos-input').click()" ondragover="event.preventDefault()" ondrop="handleDrop(event)">
+        <div class="fotos-area" id="fotos-area" onclick="document.getElementById('fotos-input').click()" ondragover="event.preventDefault();this.classList.add('drag-on')" ondragleave="this.classList.remove('drag-on')" ondrop="this.classList.remove('drag-on');handleDrop(event)">
           <div style="font-size:2rem">📷</div>
-          <p>Hacé clic o arrastrá las fotos acá<br><span style="font-size:.8rem">JPG, PNG o fotos de iPhone — se ordenan por nombre</span></p>
+          <p><b>Seleccioná todas las fotos de una</b> (o arrastralas acá)<br><span style="font-size:.8rem">JPG, PNG o fotos de iPhone — entran ordenadas por nombre y después las acomodás</span></p>
         </div>
-        <input type="file" id="fotos-input" multiple accept="image/*,.heic,.heif,.HEIC,.HEIF" style="display:none" onchange="handleFiles(this.files)"/>
-        <div class="fotos-preview" id="fotos-preview"></div>
+        <input type="file" id="fotos-input" multiple accept="image/*,.heic,.heif,.HEIC,.HEIF" style="display:none" onchange="handleFiles(this.files);this.value=''"/>
+        <div class="ph-head" id="ph-head" style="display:none"></div>
+        <div class="ph-grid" id="fotos-preview" ondragover="event.preventDefault()" ondrop="if(phDragKey===null)handleDrop(event)"></div>
       </div>
     </div>
     <div class="modal-footer">
@@ -1174,8 +1200,11 @@ function switchTab(name){
 }
 
 // fotos
-let fotosFiles = [], fotosExistentes = [];
-function handleDrop(e){ e.preventDefault(); handleFiles(e.dataTransfer.files); }
+// Lista única y ordenada de fotos de la propiedad. La primera es la portada.
+//   {key, kind:'ex', src}            → foto ya subida (src = URL pública)
+//   {key, kind:'new', file, url}     → foto nueva (url = preview local)
+let fotos = [], fotoKey = 0, phDragKey = null;
+function handleDrop(e){ e.preventDefault(); if(e.dataTransfer?.files?.length) handleFiles(e.dataTransfer.files); }
 function isHeic(f){ const t=(f.type||'').toLowerCase(), n=(f.name||'').toLowerCase(); return t==='image/heic'||t==='image/heif'||n.endsWith('.heic')||n.endsWith('.heif'); }
 let heicLoader = null;
 function loadHeic2any(){
@@ -1194,28 +1223,119 @@ function optimizeImage(file, maxDim=1600, quality=0.8){
   });
 }
 function withTimeout(p, ms, label){ return Promise.race([p, new Promise((_,rej)=>setTimeout(()=>rej(new Error('Timeout: '+label)), ms))]); }
-async function handleFiles(files){
-  const arr = Array.from(files).sort((a,b)=>a.name.localeCompare(b.name, undefined, {numeric:true}));
-  const heicCount = arr.filter(isHeic).length;
-  if(arr.length) showToast(`Optimizando ${arr.length} foto${arr.length>1?'s':''}${heicCount?` (convirtiendo ${heicCount} de iPhone)`:''}…`);
-  if(heicCount){ try{ await loadHeic2any(); }catch(e){ showToast(e.message, true); } }
-  for(const file of arr){
-    if(!file.type.startsWith('image/') && !isHeic(file)) continue;
-    let f = file;
-    if(isHeic(file)){
-      try{ const conv = await withTimeout(heic2any({blob:file, toType:'image/jpeg', quality:0.85}), 20000, 'HEIC'); f = new File([Array.isArray(conv)?conv[0]:conv], file.name.replace(/\.(heic|heif)$/i,'.jpg'), {type:'image/jpeg'}); }
-      catch(e){ console.error(e); showToast(`No se pudo convertir "${file.name}". Exportala como JPG desde el teléfono.`, true); continue; }
-    }
-    try{ f = await withTimeout(optimizeImage(f), 15000, 'optimizar'); }catch(e){}
-    fotosFiles.push({file:f, url:URL.createObjectURL(f)});
+// Ejecuta tareas de a "n" en paralelo, respetando el orden de los resultados
+async function pool(items, n, fn){
+  const out = new Array(items.length); let next = 0;
+  await Promise.all(Array.from({length:Math.min(n, items.length)}, async ()=>{ while(next < items.length){ const i = next++; out[i] = await fn(items[i], i); } }));
+  return out;
+}
+async function prepFile(file){
+  let f = file;
+  if(isHeic(file)){
+    try{ const conv = await withTimeout(heic2any({blob:file, toType:'image/jpeg', quality:0.85}), 25000, 'HEIC'); f = new File([Array.isArray(conv)?conv[0]:conv], file.name.replace(/\.(heic|heif)$/i,'.jpg'), {type:'image/jpeg'}); }
+    catch(e){ console.error(e); showToast(`No se pudo convertir "${file.name}". Exportala como JPG desde el teléfono.`, true); return null; }
   }
+  try{ f = await withTimeout(optimizeImage(f), 20000, 'optimizar'); }catch(e){}
+  return f;
+}
+async function handleFiles(files){
+  const arr = Array.from(files||[]).filter(f=>f.type.startsWith('image/')||isHeic(f))
+    .sort((a,b)=>a.name.localeCompare(b.name, undefined, {numeric:true}));
+  if(!arr.length){ showToast('No encontré fotos en lo que seleccionaste', true); return; }
+  const heicCount = arr.filter(isHeic).length;
+  if(heicCount){ try{ await loadHeic2any(); }catch(e){ showToast(e.message, true); } }
+  let done = 0;
+  showToast(`Preparando ${arr.length} foto${arr.length>1?'s':''}…`);
+  const res = await pool(arr, heicCount ? 2 : 4, async f => {
+    const r = await prepFile(f); done++;
+    showToast(`Preparando fotos ${done}/${arr.length}${heicCount?' (incluye fotos de iPhone)':''}…`);
+    return r;
+  });
+  const ok = res.filter(Boolean);
+  ok.forEach(f => fotos.push({key:++fotoKey, kind:'new', file:f, url:URL.createObjectURL(f)}));
   renderFotosPreview();
+  showToast(`✓ ${ok.length} foto${ok.length!==1?'s':''} agregada${ok.length!==1?'s':''}. Ordenalas con las flechas o arrastrándolas.`);
 }
+const PH_ICON = {
+  left:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+  right:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+  rotL:'<svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 3v5h5"/></svg>',
+  rotR:'<svg viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M21 3v5h-5"/></svg>'
+};
+function fotoPreviewSrc(f){ return f.kind==='new' ? f.url : f.src; }
+function fotoThumbSrc(f){ return f.kind==='new' ? f.url : (f.src.includes('/storage/v1/object/public/fotos/') ? thumbPath(f.src) : f.src); }
 function renderFotosPreview(){
-  const all = [...fotosExistentes.map(u=>({url:u, ex:true})), ...fotosFiles.map(f=>({url:f.url, ex:false}))];
-  $('fotos-preview').innerHTML = all.map((f,i)=>`<div class="foto-thumb"><img src="${esc(f.url)}" alt=""/><button class="foto-thumb-del" onclick="removeFoto(${i},${f.ex})">✕</button></div>`).join('');
+  const g = $('fotos-preview'), head = $('ph-head');
+  const nuevas = fotos.filter(f=>f.kind==='new').length;
+  head.style.display = fotos.length ? 'flex' : 'none';
+  head.innerHTML = fotos.length ? `<span><b>${fotos.length} foto${fotos.length!==1?'s':''}</b>${nuevas?` · ${nuevas} nueva${nuevas!==1?'s':''} (se suben al guardar)`:''}</span><span>Arrastrá o usá las flechas para ordenar · la primera es la portada</span>` : '';
+  g.innerHTML = fotos.map((f,i)=>`
+    <div class="ph-card${i===0?' cover':''}" draggable="true" data-key="${f.key}">
+      ${i===0?'<div class="ph-cover">Foto de portada</div>':''}
+      <div class="ph-img">
+        <img src="${esc(fotoThumbSrc(f))}" data-full="${esc(fotoPreviewSrc(f))}" onerror="if(this.src!==this.dataset.full)this.src=this.dataset.full" alt="" loading="lazy"/>
+        ${f.kind==='new'?'<span class="ph-new">Nueva</span>':''}
+        ${f.busy?'<div class="ph-busy">Girando…</div>':''}
+        <button type="button" class="ph-del" title="Quitar foto" onclick="removeFoto(${f.key})">✕</button>
+      </div>
+      <div class="ph-bar">
+        <span class="ph-n">${i+1}</span>
+        <div class="ph-btns">
+          <button type="button" class="ph-btn" title="Mover antes" ${i===0?'disabled':''} onclick="moveFoto(${f.key},-1)">${PH_ICON.left}</button>
+          <button type="button" class="ph-btn" title="Mover después" ${i===fotos.length-1?'disabled':''} onclick="moveFoto(${f.key},1)">${PH_ICON.right}</button>
+          <span class="ph-sep"></span>
+          <button type="button" class="ph-btn" title="Girar a la izquierda" ${f.busy?'disabled':''} onclick="rotateFoto(${f.key},-90)">${PH_ICON.rotL}</button>
+          <button type="button" class="ph-btn" title="Girar a la derecha" ${f.busy?'disabled':''} onclick="rotateFoto(${f.key},90)">${PH_ICON.rotR}</button>
+        </div>
+      </div>
+    </div>`).join('');
+  bindFotosDnD();
 }
-function removeFoto(i, ex){ if(ex) fotosExistentes.splice(i,1); else fotosFiles.splice(i-fotosExistentes.length,1); renderFotosPreview(); }
+function removeFoto(key){ const i=fotos.findIndex(f=>f.key===key); if(i<0) return; const [f]=fotos.splice(i,1); if(f.kind==='new') URL.revokeObjectURL(f.url); renderFotosPreview(); }
+function moveFoto(key, dir){
+  const i=fotos.findIndex(f=>f.key===key), j=i+dir; if(i<0||j<0||j>=fotos.length) return;
+  [fotos[i], fotos[j]] = [fotos[j], fotos[i]]; renderFotosPreview();
+}
+function bindFotosDnD(){
+  document.querySelectorAll('#fotos-preview .ph-card').forEach(card=>{
+    card.addEventListener('dragstart', e=>{ phDragKey=+card.dataset.key; card.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain', card.dataset.key); });
+    card.addEventListener('dragend', ()=>{ phDragKey=null; card.classList.remove('dragging'); document.querySelectorAll('.ph-card.over').forEach(c=>c.classList.remove('over')); });
+    card.addEventListener('dragover', e=>{ if(phDragKey===null) return; e.preventDefault(); card.classList.add('over'); });
+    card.addEventListener('dragleave', ()=> card.classList.remove('over'));
+    card.addEventListener('drop', e=>{
+      if(phDragKey===null) return; // archivos soltados desde la compu: los maneja el área de arriba
+      e.preventDefault(); e.stopPropagation();
+      const from=fotos.findIndex(f=>f.key===phDragKey), to=fotos.findIndex(f=>f.key===+card.dataset.key);
+      if(from<0||to<0||from===to) return;
+      const [m]=fotos.splice(from,1); fotos.splice(to,0,m); phDragKey=null; renderFotosPreview();
+    });
+  });
+}
+function rotateBlob(blob, deg){
+  return new Promise((resolve, reject)=>{
+    const img=new Image(), u=URL.createObjectURL(blob);
+    img.onload=()=>{
+      const c=document.createElement('canvas'), q=((deg%360)+360)%360, swap=q===90||q===270;
+      c.width = swap?img.height:img.width; c.height = swap?img.width:img.height;
+      const ctx=c.getContext('2d'); ctx.translate(c.width/2, c.height/2); ctx.rotate(q*Math.PI/180); ctx.drawImage(img, -img.width/2, -img.height/2);
+      c.toBlob(b=>{ URL.revokeObjectURL(u); b?resolve(b):reject(new Error('canvas')); }, 'image/jpeg', 0.88);
+    };
+    img.onerror=()=>{ URL.revokeObjectURL(u); reject(new Error('No se pudo leer la foto')); };
+    img.src=u;
+  });
+}
+async function rotateFoto(key, deg){
+  const f=fotos.find(x=>x.key===key); if(!f||f.busy) return;
+  f.busy=true; renderFotosPreview();
+  try{
+    const src = f.kind==='new' ? f.file : await (async()=>{ const r=await fetch(f.src+(f.src.includes('?')?'&':'?')+'v='+Date.now(), {cache:'no-store'}); if(!r.ok) throw new Error('descarga'); return r.blob(); })();
+    const b = await rotateBlob(src, deg);
+    const file = new File([b], (f.file?.name || 'foto.jpg').replace(/\.\w+$/,'.jpg'), {type:'image/jpeg'});
+    if(f.kind==='new') URL.revokeObjectURL(f.url);
+    Object.assign(f, {kind:'new', file, url:URL.createObjectURL(file)}); delete f.src;
+  }catch(e){ console.error(e); showToast('No se pudo girar la foto', true); }
+  f.busy=false; renderFotosPreview();
+}
 const CACHE_1Y = 'max-age=31536000';
 function storageUpload(path, blob, upsert=false){
   const h = {'Content-Type': blob.type||'image/jpeg', 'cache-control': CACHE_1Y}; if(upsert) h['x-upsert']='true';
@@ -1227,18 +1347,23 @@ function makeThumb(fb, maxDim=640, q=0.72){
     img.onerror=()=>{URL.revokeObjectURL(u);resolve(null);}; img.src=u; });
 }
 function thumbPath(p){ return p.replace(/\.\w+$/,'_t.jpg'); }
-async function uploadFotos(propId){
-  const urls=[...fotosExistentes]; let fails=0;
-  for(const f of fotosFiles){
-    const ext=f.file.name.split('.').pop();
-    const path=`${propId}/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
-    const r = await storageUpload(path, f.file);
-    if(r.ok){ urls.push(`${SUPABASE_URL}/storage/v1/object/public/fotos/${path}`);
-      try{ const t=await withTimeout(makeThumb(f.file),15000,'miniatura'); if(t) await storageUpload(thumbPath(path), t, true); }catch(e){} }
-    else fails++;
-  }
+async function uploadFotos(propId, onProgress){
+  const nuevas = fotos.filter(f=>f.kind==='new'); let fails=0, done=0;
+  if(onProgress) onProgress(0, nuevas.length);
+  const urls = await pool(fotos, 3, async f=>{
+    if(f.kind==='ex') return f.src;
+    const path=`${propId}/${Date.now()}_${Math.random().toString(36).slice(2)}.jpg`;
+    let r; try{ r = await storageUpload(path, f.file); }catch(e){ r = {ok:false}; }
+    let url = null;
+    if(r.ok){
+      url = `${SUPABASE_URL}/storage/v1/object/public/fotos/${path}`;
+      try{ const t=await withTimeout(makeThumb(f.file),15000,'miniatura'); if(t) await storageUpload(thumbPath(path), t, true); }catch(e){}
+    } else fails++;
+    done++; if(onProgress) onProgress(done, nuevas.length);
+    return url;
+  });
   if(fails) showToast(`${fails} foto${fails>1?'s':''} no se pudieron subir`, true);
-  return urls.join(',');
+  return urls.filter(Boolean).join(',');
 }
 async function optimizarFotosExistentes(){
   if(!confirm('Esto recomprime todas las fotos ya subidas y genera miniaturas. Puede tardar varios minutos: dejá la pestaña abierta. ¿Seguir?')) return;
@@ -1272,7 +1397,7 @@ async function optimizarFotosExistentes(){
 // modal propiedad
 const F_TEXT = ['f-direccion','f-titulo','f-zona','f-ambientes','f-banos','f-metros','f-metros-cubiertos','f-metros-descubiertos','f-dormitorios','f-cochera','f-antiguedad','f-precio','f-expensas','f-descripcion-corta','f-descripcion'];
 function openModal(id=null){
-  editingId=id; fotosFiles=[]; fotosExistentes=[]; $('fotos-preview').innerHTML='';
+  editingId=id; fotos.forEach(f=>{ if(f.kind==='new') URL.revokeObjectURL(f.url); }); fotos=[];
   if(id){
     const p=props.find(x=>x.id===id); $('modal-title').textContent='Editar propiedad';
     const map={'f-direccion':'direccion','f-titulo':'titulo','f-zona':'zona','f-ambientes':'ambientes','f-banos':'banos','f-metros':'metros','f-metros-cubiertos':'metros_cubiertos','f-metros-descubiertos':'metros_descubiertos','f-dormitorios':'dormitorios','f-antiguedad':'antiguedad','f-precio':'precio','f-expensas':'expensas','f-descripcion-corta':'descripcion_corta','f-descripcion':'descripcion'};
@@ -1284,7 +1409,7 @@ function openModal(id=null){
     const ac=(p.caracteristicas||'').split(',').map(c=>c.trim()).filter(Boolean);
     const missing=ac.filter(c=>!getAllCaracteristicas().includes(c)); if(missing.length) lsSet('sa_custom_caract', JSON.stringify([...getCustomCaract(), ...missing]));
     renderCaractGrid(ac);
-    if(p.fotos){ fotosExistentes=p.fotos.split(',').map(f=>f.trim()).filter(Boolean); renderFotosPreview(); }
+    fotos=(p.fotos||'').split(',').map(f=>f.trim()).filter(Boolean).map(src=>({key:++fotoKey, kind:'ex', src}));
   } else {
     $('modal-title').textContent='Nueva propiedad';
     F_TEXT.forEach(i=>$(i).value='');
@@ -1292,6 +1417,7 @@ function openModal(id=null){
     ['f-balcon','f-terraza','f-toilette','f-vendida','f-reservada'].forEach(i=>$(i).checked=false);
     $('f-badge').value='En Venta'; $('f-activa').value='true'; renderCaractGrid();
   }
+  renderFotosPreview();
   switchTab('general'); $('modal').classList.add('open');
 }
 function closeModal(){ $('modal').classList.remove('open'); editingId=null; }
@@ -1318,8 +1444,9 @@ async function saveProp(){
     if(editingId) await apiJSON(`/rest/v1/propiedades?id=eq.${editingId}`, {method:'PATCH', headers:{Prefer:'return=representation'}, body:JSON.stringify(data)});
     else { const created=await apiJSON('/rest/v1/propiedades', {method:'POST', headers:{Prefer:'return=representation'}, body:JSON.stringify(data)}); propId=created[0]?.id; }
   }catch(e){ console.error(e); showToast('Error: '+e.message.slice(0,120), true); done(); return; }
+  if(fotos.some(f=>f.busy)){ await new Promise(r=>{ const t=setInterval(()=>{ if(!fotos.some(f=>f.busy)){ clearInterval(t); r(); } },200); }); }
   btn.textContent='Subiendo fotos…';
-  const fotosUrl=await uploadFotos(propId);
+  const fotosUrl=await uploadFotos(propId, (d,t)=>{ if(t) btn.textContent=`Subiendo fotos ${d}/${t}…`; });
   await api(`/rest/v1/propiedades?id=eq.${propId}`, {method:'PATCH', body:JSON.stringify({fotos:fotosUrl})});
   showToast(editingId?'✓ Propiedad actualizada':'✓ Propiedad creada');
   closeModal(); loadProps(); done();
