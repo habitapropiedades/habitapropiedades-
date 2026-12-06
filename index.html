@@ -946,14 +946,37 @@ html{overflow-x:clip}
   #contacto h2 br{display:none}
 }
 
+/* v4.1 · fondos crema (sin blancos) y logo más grande */
+#prop-detail{background:var(--cream)}
+.pd-topbar{background:rgba(240,235,224,.97)}
+.pc,.val,.pr-alert,.fav-bar,.px-card,.px-spec,.pr-sidebar{background:var(--cream)}
+.pr-alert input,.pr-sidebar input,.pr-sidebar select{background:rgba(255,255,255,.35)}
+.pc-tag{background:rgba(240,235,224,.95)}
+.pc-btn{background:rgba(240,235,224,.94)}
+.px-all{background:rgba(240,235,224,.96)}
+.px-mbar,.m-bar{background:rgba(240,235,224,.97)!important}
+.nav-logo{flex-direction:column;align-items:center;gap:6px}
+.nav-logo img{height:100px}
+nav.scrolled .nav-logo img{height:58px}
+.nl-txt{display:flex;flex-direction:column;align-items:center;gap:5px;line-height:1}
+.nl-name{font-family:'Montserrat',sans-serif;font-weight:500;font-size:19px;letter-spacing:.22em;margin-right:-.22em;text-transform:uppercase;color:#2e2d2d;transition:font-size .35s}
+.nl-tag{display:flex;align-items:center;gap:7px;font-family:'Montserrat',sans-serif;font-weight:600;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#7A1F2B;white-space:nowrap;transition:font-size .35s}
+.nl-tag::before,.nl-tag::after{content:'';width:14px;height:1px;background:currentColor;opacity:.75}
+nav.scrolled .nl-name{font-size:15px}
+nav.scrolled .nl-tag{font-size:8px}
+.px-agent img{width:58px;height:58px}
+@media(max-width:1240px){.nav-logo img{height:76px} nav.scrolled .nav-logo img{height:52px} .nl-name{font-size:16px} .nl-tag{font-size:8.5px}}
+@media(max-width:760px){.nav-logo{gap:4px} .nav-logo img{height:46px} nav.scrolled .nav-logo img{height:38px} .nl-name,nav.scrolled .nl-name{font-size:13px} .nl-tag,nav.scrolled .nl-tag{font-size:7.6px;gap:5px} .nl-tag::before,.nl-tag::after{width:9px} #hero{padding-top:140px}}
+
 </style>
 </head>
 <body>
 
 <!-- NAV -->
 <nav id="nav">
-  <a href="#hero" class="nav-logo">
-    <img src="./logo.png" alt="Sandra Arano Negocios Inmobiliarios"/>
+  <a href="#hero" class="nav-logo" aria-label="Sandra Arano Negocios Inmobiliarios">
+    <img src="./logo-mark.svg" alt=""/>
+    <span class="nl-txt"><span class="nl-name">Sandra Arano</span><span class="nl-tag">Negocios Inmobiliarios</span></span>
   </a>
   <ul class="nav-links">
     <li><a href="#quienes">Nosotros</a></li>
@@ -1440,7 +1463,7 @@ html{overflow-x:clip}
 <!-- FOOTER -->
 <footer>
   <a href="#hero" class="f-logo">
-    <img src="./logo.png" alt="Sandra Arano Negocios Inmobiliarios" style="height:64px;width:auto;object-fit:contain;filter:brightness(0) invert(1)"/>
+    <img src="./logo.svg" alt="Sandra Arano Negocios Inmobiliarios" style="height:96px;width:auto;object-fit:contain;filter:brightness(0) invert(1);opacity:.9"/>
   </a>
   <ul class="f-links">
     <li><a href="#quienes">Nosotros</a></li>
@@ -1903,7 +1926,7 @@ function actualizarCriterioAlerta(){
       ${psub ? `<div class="px-psub">${psub}</div>` : ''}
       <a class="px-cta wa" href="${wa}" target="_blank" rel="noopener">${ic('wa')}Consultar por WhatsApp</a>
       <a class="px-cta ln" href="${mail}">${ic('mail')}Enviar un email</a>
-      <div class="px-agent"><img src="./logo.png" alt=""/><div><b>Sandra Arano Negocios Inmobiliarios <i>✓</i></b><small>Matrícula CUCICBA N° ${AGENT_MATRICULA} · Villa Urquiza</small></div></div>`;
+      <div class="px-agent"><img src="./logo.svg" alt=""/><div><b>Sandra Arano Negocios Inmobiliarios <i>✓</i></b><small>Matrícula CUCICBA N° ${AGENT_MATRICULA} · Villa Urquiza</small></div></div>`;
     mbarEl.innerHTML = `<b>${escH(fmtPrecio(p) || 'Consultar')}</b><a href="${wa}" target="_blank" rel="noopener">${ic('wa')}Consultar</a>`;
 
     if (p.id != null) {
