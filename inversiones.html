@@ -111,11 +111,31 @@ body{background:#120709;color:#f0ebe0}
 .bx .sub{margin-top:6px;font-size:.7rem;color:rgba(240,235,224,.75);letter-spacing:.04em}
 .bx .typo{z-index:1}
 .bx .typo-big,.bx .typo-sm{display:none}
-.how{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px}
-.how div{background:#1d0b0e;padding:34px 28px}
-.how b{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:2.6rem;color:#e7b9bf;display:block;line-height:1}
-.how h4{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.5rem;margin:12px 0 6px}
-.how p{font-size:.8rem;color:rgba(240,235,224,.6)}
+.bar p.bar-sub{max-width:440px;font-size:.86rem;line-height:1.6;color:rgba(240,235,224,.62)}
+.axis{display:flex;align-items:center;gap:16px;margin:0 8px;padding:0 4px 14px;font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#e7b9bf}
+.axis i{flex:1;height:1px;background:linear-gradient(90deg,#e7b9bf,rgba(240,235,224,.18))}
+.axis span:last-child{color:rgba(240,235,224,.55)}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 8px 8px}
+.how article{background:#1d0b0e;display:flex;flex-direction:column;cursor:pointer;transition:background .3s}
+.how article:hover{background:#26100f}
+.how .hf{height:170px;overflow:hidden;position:relative}
+.how .hf img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease;filter:saturate(.9)}
+.how article:hover .hf img{transform:scale(1.05)}
+.how .hf::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(18,7,9,.6),transparent 55%)}
+.how .hf b{z-index:1;position:absolute;left:22px;bottom:14px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:2.6rem;color:#fff;line-height:1;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.how .hb{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.how h4{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.65rem;line-height:1.1}
+.how .hd{font-size:.82rem;line-height:1.6;color:rgba(240,235,224,.68);margin:10px 0 18px;flex:1}
+.how dl{border-top:1px solid rgba(240,235,224,.1)}
+.how dl div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(240,235,224,.1)}
+.how dt{font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(240,235,224,.45);padding-top:3px;flex-shrink:0}
+.how dd{font-size:.8rem;text-align:right;color:#f0ebe0}
+.mt{display:inline-flex;gap:4px;padding-top:5px}
+.mt span{width:18px;height:3px;background:rgba(240,235,224,.16)}
+.mt span.on{background:#e7b9bf}
+.how .hl{margin-top:22px;padding-top:2px;font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e7b9bf;display:flex;justify-content:space-between;align-items:center}
+.how .hl em{font-style:normal;font-size:1rem;transition:transform .3s}
+.how article:hover .hl em{transform:translateX(5px)}
 .cta{margin:8px;padding:90px 28px;background:#5C1620;text-align:center}
 .cta h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.2rem,4.5vw,3.8rem);line-height:1.05;margin-bottom:28px}
 .cta h2 em{font-style:italic;color:#e7b9bf}
@@ -124,6 +144,7 @@ body{background:#120709;color:#f0ebe0}
 .ft img{height:62px;margin:0 auto 20px}
 .ft p{font-size:.68rem;color:rgba(240,235,224,.45);line-height:1.8;max-width:760px;margin:0 auto}
 @media(max-width:1000px){.bento{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.axis{margin:0 16px}.how .hf{height:150px}.bar p.bar-sub{font-size:.82rem}}
 @media(max-width:760px){
   .h{padding:12px 16px}.h nav a{display:none}
   .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto 200px 200px;height:auto;padding-top:76px}
@@ -155,7 +176,8 @@ body{background:#120709;color:#f0ebe0}
 </section>
 <div class="bar" id="proyectos"><h2 class="serif">Proyectos</h2><div class="flt" id="flt"></div></div>
 <section class="bento" id="grid"></section>
-<div class="bar"><h2 class="serif">Cuatro etapas</h2></div>
+<div class="bar"><h2 class="serif">Cuatro etapas</h2><p class="bar-sub">Cuanto antes entrás, mayor es el potencial de valorización. Cuanto más avanzada está la obra, antes la usás o la alquilás.</p></div>
+<div class="axis"><span>Más potencial</span><i></i><span>Más rápido</span></div>
 <section class="how" id="how"></section>
 <section class="cta"><h2>Te armamos una selección <em>a tu medida</em>.</h2><button type="button" onclick="openLead()">Hablar con un asesor</button></section>
 <footer class="ft">
@@ -211,10 +233,18 @@ body{background:#120709;color:#f0ebe0}
 // =====================================================================
 const WA = '5491166706169';
 const ETAPAS = [
-  { id:'terreno',   n:'01', nombre:'Terrenos',         corto:'Participás en el lote' },
-  { id:'prepozo',   n:'02', nombre:'Pre-pozo',         corto:'Proyecto y unidades definidos' },
-  { id:'pozo',      n:'03', nombre:'Pozo',             corto:'Obra en marcha' },
-  { id:'terminado', n:'04', nombre:'Precio terminado', corto:'Unidad lista o próxima a entregarse' }
+  { id:'terreno',   n:'01', nombre:'Terrenos',         corto:'Participás en el lote', pot:4, foto:'chacarita-lote',
+    desc:'Comprás un porcentaje del lote antes del proyecto y, al terminar el edificio, recibís m² construidos.',
+    pago:'Participación desde 10% del lote', plazo:'Largo · hasta el fin de obra', ideal:'Máximo potencial, sin apuro' },
+  { id:'prepozo',   n:'02', nombre:'Pre-pozo',         corto:'Proyecto y unidades definidos', pot:3, foto:'moldes-living',
+    desc:'El proyecto y las unidades ya están definidos. Reservás antes de que empiece la obra, la etapa de menor precio.',
+    pago:'30% + hasta 36 cuotas', plazo:'Mediano a largo', ideal:'Mejor precio con cuotas largas' },
+  { id:'pozo',      n:'03', nombre:'Pozo',             corto:'Obra en marcha', pot:2, foto:'caseros-living-terraza',
+    desc:'La obra ya avanza: ves el progreso y vas pagando en cuotas mientras se construye.',
+    pago:'30% + hasta 30 cuotas', plazo:'Mediano', ideal:'Financiar con la obra a la vista' },
+  { id:'terminado', n:'04', nombre:'Precio terminado', corto:'Unidad lista o próxima a entregarse', pot:1, foto:'dorrego-living',
+    desc:'Unidades a estrenar o próximas a entregarse, con el precio de terminado ya fijado.',
+    pago:'Contado o hasta 20 cuotas', plazo:'A estrenar o entrega 2026–2028', ideal:'Usar o alquilar pronto' }
 ];
 const PROYECTOS = [
   { id:'late-san-telmo', etapa:'pozo', nombre:'LATE San Telmo', barrio:'San Telmo', ubic:'Av. Caseros 435',
@@ -344,7 +374,22 @@ document.addEventListener('keydown', e => {
 
 
 const SIZES = ['big','','','wide','','tall','','','wide',''];
-$id('how').innerHTML = ETAPAS.map(e=>`<div><b>${e.n}</b><h4>${e.nombre}</h4><p>${e.corto}</p></div>`).join('');
+function irEtapa(id){ setFiltro(id); document.getElementById('proyectos').scrollIntoView({behavior:'smooth'}); }
+$id('how').innerHTML = ETAPAS.map(e=>{ const n = PROYECTOS.filter(p=>p.etapa===e.id).length; return `
+  <article class="rv" onclick="irEtapa('${e.id}')">
+    <div class="hf"><img src="${imgUrl(e.foto)}" alt="${e.nombre}" loading="lazy"/><b>${e.n}</b></div>
+    <div class="hb">
+      <h4>${e.nombre}</h4>
+      <p class="hd">${e.desc}</p>
+      <dl>
+        <div><dt>Pago</dt><dd>${e.pago}</dd></div>
+        <div><dt>Plazo</dt><dd>${e.plazo}</dd></div>
+        <div><dt>Ideal para</dt><dd>${e.ideal}</dd></div>
+        <div><dt>Potencial</dt><dd><span class="mt">${[1,2,3,4].map(i=>`<span class="${i<=e.pot?'on':''}"></span>`).join('')}</span></dd></div>
+      </dl>
+      <div class="hl"><span>Ver ${n} ${n===1?'proyecto':'proyectos'}</span><em>→</em></div>
+    </div>
+  </article>`; }).join('');
 function render(){
   $id('flt').innerHTML = [{id:'all',nombre:'Todos'},...ETAPAS].map(e=>`<button class="${filtro===e.id?'on':''}" onclick="setFiltro('${e.id}')">${e.nombre}</button>`).join('');
   $id('grid').innerHTML = lista().map((p,i)=>`
