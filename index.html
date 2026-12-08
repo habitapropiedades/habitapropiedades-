@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"/>
+<script>/* Inversiones: oculta hasta que el admin la active */try{if(localStorage.getItem('sa_inv_on')==='1')document.documentElement.classList.add('inv-on')}catch(e){}</script>
+<style>html:not(.inv-on) .inv-gate{display:none!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="description" content="Comprá o vendé tu propiedad en CABA con Sandra Arano Negocios Inmobiliarios. Departamentos y casas en venta en Villa Urquiza, Belgrano, Palermo, Saavedra, Coghlan, Villa del Parque, Caballito, Chacarita y más barrios. Asesoramiento personalizado sin vueltas."/>
 <meta name="keywords" content="inmobiliaria CABA, venta departamentos Buenos Aires, casas en venta CABA, propiedades Villa Urquiza, departamentos Belgrano, inmuebles Palermo, venta Saavedra, propiedades Coghlan, casas Caballito, departamentos Chacarita, Villa del Parque, Villa Devoto, inmobiliaria Buenos Aires"/>
@@ -985,11 +987,11 @@ nav.scrolled .nl-tag{font-size:8px}
     <li><a href="#propiedades">Propiedades</a></li>
     <li><a href="#testimonios">Testimonios</a></li>
     <li><a href="#faq">Preguntas</a></li>
-    <li class="nav-inv-li"><a href="inversiones.html">Inversiones ✦</a></li>
+    <li class="nav-inv-li inv-gate"><a href="inversiones.html">Inversiones ✦</a></li>
     <li class="nav-mob-li"><a href="#contacto">Contacto</a></li>
   </ul>
   <div class="nav-actions">
-    <a href="inversiones.html" class="nav-inv">Inversiones</a>
+    <a href="inversiones.html" class="nav-inv inv-gate">Inversiones</a>
     <a href="#contacto" class="nav-cta">Contactar</a>
   </div>
   <button class="nav-burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false">
@@ -1089,7 +1091,7 @@ nav.scrolled .nl-tag{font-size:8px}
 </section>
 
 <!-- INVERSIONES (acceso a la sección aparte inversiones.html) -->
-<section id="inversiones-home">
+<section id="inversiones-home" class="inv-gate">
   <div class="inv-grid">
     <div class="reveal">
       <div class="inv-tag">Inversiones</div>
@@ -1471,7 +1473,7 @@ nav.scrolled .nl-tag{font-size:8px}
     <li><a href="#tasador">Tasador online</a></li>
     <li><a href="#propiedades">Propiedades</a></li>
     <li><a href="#testimonios">Testimonios</a></li>
-    <li><a href="inversiones.html">Inversiones</a></li>
+    <li class="inv-gate"><a href="inversiones.html">Inversiones</a></li>
     <li><a href="#faq">Preguntas</a></li>
     <li><a href="#contacto">Contacto</a></li>
   </ul>
@@ -2751,6 +2753,15 @@ renderFaq();
     try { if (String(u).indexOf('wa.me') !== -1) window.saTrack('click_whatsapp', { propiedad_id: propActual(), detalle: propActual() ? 'ficha' : 'boton' }); } catch(e) {}
     return _open.apply(window, arguments);
   };
+})();
+</script>
+<script>
+/* Inversiones: estado que se maneja desde el admin (tabla ajustes en Supabase). Sin dato = pausada. */
+(function(){
+  fetch('https://sszgcvgeovrtlkcphdga.supabase.co/rest/v1/ajustes?clave=eq.inversiones_activa&select=valor',{headers:{apikey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNzemdjdmdlb3ZydGxrY3BoZGdhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2NDU2MDAsImV4cCI6MjA5OTIyMTYwMH0.WZw8ky2e8fb1ratLyaAQir2lqYv0gDhxDwbLVNbXQpc',Authorization:'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNzemdjdmdlb3ZydGxrY3BoZGdhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2NDU2MDAsImV4cCI6MjA5OTIyMTYwMH0.WZw8ky2e8fb1ratLyaAQir2lqYv0gDhxDwbLVNbXQpc'}})
+  .then(function(r){return r.ok?r.json():[]})
+  .then(function(d){var on=!!(d&&d[0]&&d[0].valor===true);document.documentElement.classList.toggle('inv-on',on);try{localStorage.setItem('sa_inv_on',on?'1':'0')}catch(e){}})
+  .catch(function(){});
 })();
 </script>
 </body>

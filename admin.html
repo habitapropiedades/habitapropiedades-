@@ -296,6 +296,22 @@ textarea{resize:vertical;min-height:80px}
 .toast.show{transform:none;opacity:1}
 .toast.error{border-left-color:#E05563}
 @media(max-width:900px){.toast{bottom:84px;right:16px}}
+/* ===== Interruptor sección Inversiones ===== */
+.inv-card{margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.inv-card .card-title{margin:0}
+.inv-sub{font-size:.88rem;color:var(--ink2);margin-top:4px;max-width:560px}
+.inv-sub b{color:var(--ink)}
+.inv-right{display:flex;align-items:center;gap:16px}
+.inv-right a{font-size:.8rem;color:var(--wine);text-decoration:none;font-weight:500}
+.inv-pill{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--cream2);color:var(--ink3)}
+.inv-pill.on{background:var(--green);color:#fff}
+.switch{position:relative;width:52px;height:30px;flex:none;cursor:pointer}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch .sl{position:absolute;inset:0;background:var(--line);border-radius:999px;transition:.2s}
+.switch .sl::before{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+.switch input:checked + .sl{background:var(--green)}
+.switch input:checked + .sl::before{transform:translateX(22px)}
+.switch input:disabled + .sl{opacity:.5;cursor:wait}
 </style>
 </head>
 <body>
@@ -339,6 +355,17 @@ textarea{resize:vertical;min-height:80px}
         </div>
       </div>
       <div id="stats-notice"></div>
+      <div class="card inv-card" id="inv-card">
+        <div>
+          <div class="card-title">Sección Inversiones en la web</div>
+          <div class="inv-sub" id="inv-estado">Cargando…</div>
+        </div>
+        <div class="inv-right">
+          <a href="https://sandraarano.com.ar/inversiones.html?preview=1" target="_blank" rel="noopener">Vista previa ↗</a>
+          <span class="inv-pill" id="inv-pill">—</span>
+          <label class="switch" title="Activar o pausar la sección Inversiones"><input type="checkbox" id="inv-toggle" disabled onchange="toggleInversiones(this.checked)"><span class="sl"></span></label>
+        </div>
+      </div>
       <div class="kpis">
         <div class="kpi"><div class="kpi-l">Visitantes</div><div class="kpi-n" id="k-visitantes">—</div><div class="kpi-d" id="kd-visitantes"></div></div>
         <div class="kpi"><div class="kpi-l">Páginas vistas</div><div class="kpi-n" id="k-pageviews">—</div><div class="kpi-d" id="kd-pageviews"></div></div>
@@ -741,6 +768,53 @@ function startApp(){
   Promise.all([loadProps(), loadContactos()]).then(()=>{ renderInicioCRM(); });
   loadStats();
   loadResenas();
+  loadInversionesFlag();
+}
+
+// =====================================================================
+//  SECCIÓN INVERSIONES (interruptor) · tabla ajustes, clave inversiones_activa
+// =====================================================================
+function pintarInversiones(on){
+  $('inv-toggle').checked = on;
+  $('inv-pill').textContent = on ? 'Activa' : 'Pausada';
+  $('inv-pill').classList.toggle('on', on);
+  $('inv-estado').innerHTML = on
+    ? 'Se ve en el menú, en la portada y en el pie de la web.'
+    : 'No aparece en la web y <b>inversiones.html</b> redirige a la portada. Podés revisarla con la vista previa.';
+}
+async function loadInversionesFlag(){
+  const t = $('inv-toggle');
+  try{
+    const r = await api('/rest/v1/ajustes?clave=eq.inversiones_activa&select=valor');
+    if(!r.ok){
+      const txt = await r.text();
+      if(r.status===404 || /ajustes/i.test(txt)){
+        t.disabled = true; $('inv-pill').textContent = 'Pausada';
+        $('inv-estado').innerHTML = 'Falta crear la tabla <b>ajustes</b> en Supabase (una sola vez). Mientras tanto la sección queda pausada.';
+        return;
+      }
+      throw new Error(txt || ('HTTP '+r.status));
+    }
+    const rows = await r.json();
+    pintarInversiones(rows[0]?.valor === true);
+    t.disabled = false;
+  }catch(e){
+    $('inv-estado').textContent = 'No se pudo leer el estado: ' + e.message;
+  }
+}
+async function toggleInversiones(on){
+  const t = $('inv-toggle'); t.disabled = true;
+  try{
+    await apiJSON('/rest/v1/ajustes?on_conflict=clave', {method:'POST',
+      headers:{Prefer:'resolution=merge-duplicates,return=minimal'},
+      body: JSON.stringify({clave:'inversiones_activa', valor:on, updated_at:new Date().toISOString()})});
+    pintarInversiones(on);
+    showToast(on ? 'Inversiones activada: ya se ve en la web' : 'Inversiones pausada en la web');
+  }catch(e){
+    t.checked = !on;
+    showToast('No se pudo guardar: ' + (e.body || e.message), true);
+  }
+  t.disabled = false;
 }
 
 // =====================================================================

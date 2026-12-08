@@ -2,6 +2,23 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"/>
+<script>
+/* Inversiones pausada desde el admin: redirige a la portada. Vista previa con ?preview=1 */
+(function(){
+  var d=document.documentElement;
+  if(/[?&]preview=1/.test(location.search)){
+    document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.textContent='Vista previa · esta sección está pausada y no se ve en la web';b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#5C1620;color:#fff;font:600 13px/1 Montserrat,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:12px';document.body.appendChild(b)});
+    return;
+  }
+  var cached=null;try{cached=localStorage.getItem('sa_inv_on')}catch(e){}
+  if(cached!=='1')d.style.visibility='hidden';
+  function off(){try{localStorage.setItem('sa_inv_on','0')}catch(e){}location.replace('index.html')}
+  fetch('https://sszgcvgeovrtlkcphdga.supabase.co/rest/v1/ajustes?clave=eq.inversiones_activa&select=valor',{headers:{apikey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNzemdjdmdlb3ZydGxrY3BoZGdhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2NDU2MDAsImV4cCI6MjA5OTIyMTYwMH0.WZw8ky2e8fb1ratLyaAQir2lqYv0gDhxDwbLVNbXQpc',Authorization:'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNzemdjdmdlb3ZydGxrY3BoZGdhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2NDU2MDAsImV4cCI6MjA5OTIyMTYwMH0.WZw8ky2e8fb1ratLyaAQir2lqYv0gDhxDwbLVNbXQpc'}})
+  .then(function(r){return r.ok?r.json():[]})
+  .then(function(x){if(x&&x[0]&&x[0].valor===true){try{localStorage.setItem('sa_inv_on','1')}catch(e){}d.style.visibility=''}else off()})
+  .catch(function(){if(cached==='1')d.style.visibility='';else off()});
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Inversiones inmobiliarias en CABA | Sandra Arano Negocios Inmobiliarios</title>
 <meta name="description" content="Terrenos, pre-pozo, pozo y unidades a precio terminado en Belgrano, Colegiales, Palermo, San Telmo, Coghlan y Chacarita. Planes en cuotas y asesoramiento personalizado."/>
