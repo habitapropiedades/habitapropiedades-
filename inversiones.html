@@ -89,6 +89,9 @@ button{font-family:inherit}
   .lm{max-width:none;height:100vh;padding:70px 24px 30px;border-radius:0}
 }
 
+/* cifras alineadas también en títulos con números */
+body{font-variant-numeric:lining-nums}
+
 /* ===== estilo de la variante ===== */
 
 body{background:#120709;color:#f0ebe0}
@@ -304,11 +307,11 @@ const PROYECTOS = [
     desc:'Edificio boutique en zona residencial de Belgrano. Aprobación de planos en trámite.',
     datos:[['Tipologías','1 y 3 ambientes'],['Superficies','38 a 79 m²'],['Pago','30% + 36 cuotas'],['Etapa','Pre-pozo']] },
   { id:'terreno-chacarita', etapa:'terreno', nombre:'Terreno escriturado', barrio:'Chacarita', ubic:'Céspedes, entre Forest y Charlone',
-    img:'terreno-chacarita', gal:['chacarita-lote'], linea:'Desde 20% · ≈ 50 m² a recibir', pago:'Participación',
+    img:'terreno-chacarita-mapa', gal:['terreno-chacarita','chacarita-lote'], linea:'Desde 20% · ≈ 50 m² a recibir', pago:'Participación',
     desc:'Lote escriturado, destinado a un edificio de 9 pisos. Tu participación en el terreno se convierte en m² construidos mediante canje.',
     datos:[['Participación','Desde 20% del lote'],['M² a recibir','≈ 50 m² (estimado)'],['Proyecto','9 pisos'],['Estado','Escriturado']] },
   { id:'terreno-coghlan', etapa:'terreno', nombre:'Terreno en esquina', barrio:'Coghlan', ubic:'Esquina Rivera y Freire',
-    img:'terreno-coghlan', gal:[], linea:'Desde 10% · 70 a 75 m² a recibir', pago:'Participación',
+    img:'terreno-coghlan-mapa', gal:['terreno-coghlan'], linea:'Desde 10% · 70 a 75 m² a recibir', pago:'Participación',
     desc:'Lote en esquina, destinado a un edificio de 10 pisos. Tu participación en el terreno se convierte en m² construidos mediante canje.',
     datos:[['Participación','Desde 10% del lote'],['M² a recibir','70 a 75 m² (estimado)'],['Frente','20 m'],['Proyecto','10 pisos']] }
 ];
