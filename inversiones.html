@@ -253,7 +253,7 @@ body{background:#120709;color:#f0ebe0}
 // =====================================================================
 const WA = '5491166706169';
 const ETAPAS = [
-  { id:'terreno',   n:'01', nombre:'Terrenos',         corto:'Participación en el lote', pot:4, foto:'terreno-pasto',
+  { id:'terreno',   n:'01', nombre:'Terrenos',         corto:'Participación en el lote', pot:4, foto:'nuevas/terreno-pasto.webp',
     desc:'Adquirís un porcentaje del terreno antes del inicio del proyecto. Al finalizar la obra, tu participación se convierte en metros cuadrados construidos.',
     pago:'Participación desde el 10% del lote', plazo:'Largo · hasta el final de obra', ideal:'Mayor potencial, horizonte largo' },
   { id:'prepozo',   n:'02', nombre:'Pre-pozo',         corto:'Proyecto y unidades definidos', pot:3, foto:'moldes-living',
@@ -307,7 +307,7 @@ const PROYECTOS = [
     desc:'Edificio boutique en zona residencial de Belgrano. Aprobación de planos en trámite.',
     datos:[['Tipologías','1 y 3 ambientes'],['Superficies','38 a 79 m²'],['Pago','30% + 36 cuotas'],['Etapa','Pre-pozo']] },
   { id:'terreno-chacarita', etapa:'terreno', nombre:'Terreno', barrio:'Chacarita', ubic:'Céspedes, entre Forest y Charlone',
-    img:'terreno-chacarita', gal:['chacarita-lote'], linea:'Desde 20% · ≈ 50 m² a recibir', pago:'Participación',
+    img:'terreno-chacarita', gal:[], linea:'Desde 20% · ≈ 50 m² a recibir', pago:'Participación',
     desc:'Lote escriturado, destinado a un edificio de 9 pisos. Tu participación en el terreno se convierte en m² construidos mediante canje.',
     datos:[['Participación','Desde 20% del lote'],['M² a recibir','≈ 50 m² (estimado)'],['Proyecto','9 pisos'],['Estado','Escriturado']] },
   { id:'terreno-coghlan', etapa:'terreno', nombre:'Terreno', barrio:'Coghlan', ubic:'Esquina Rivera y Freire',
@@ -318,7 +318,7 @@ const PROYECTOS = [
 
 // =====================================================================
 const etapaById = Object.fromEntries(ETAPAS.map(e => [e.id, e]));
-const imgUrl = n => `img/inversiones/${n}.webp`;
+const imgUrl = n => n.includes('/') ? n : `img/inversiones/${n}.webp`;
 const $id = id => document.getElementById(id);
 let filtro = 'all';
 function typoCover(p){ const e = etapaById[p.etapa]; return `<div class="typo t-${p.etapa}"><span class="typo-n">${e.n}</span><span class="typo-big">${p.barrio}</span><span class="typo-sm">${e.nombre}</span></div>`; }
@@ -397,7 +397,7 @@ const SIZES = ['big','','','wide','','tall','','','wide',''];
 function irEtapa(id){ setFiltro(id); document.getElementById('proyectos').scrollIntoView({behavior:'smooth'}); }
 $id('how').innerHTML = ETAPAS.map(e=>{ const n = PROYECTOS.filter(p=>p.etapa===e.id).length; return `
   <article class="rv" onclick="irEtapa('${e.id}')">
-    <div class="hf"><img src="${imgUrl(e.foto)}" alt="${e.nombre}" loading="lazy"/></div>
+    <div class="hf"><img src="${imgUrl(e.foto)}" alt="" loading="lazy" onerror="this.style.display='none'"/></div>
     <div class="hb">
       <h4>${e.nombre}</h4>
       <p class="hd">${e.desc}</p>

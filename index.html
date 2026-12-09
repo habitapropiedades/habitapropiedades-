@@ -2808,27 +2808,32 @@ renderFaq();
 })();
 </script>
 <script>
-/* Video del inicio: varios clips que se alternan con fundido. Respeta "reducir movimiento" */
+/* Video del inicio: varios clips que se alternan con fundido.
+   Si un clip no carga, se saltea y el actual sigue en loop (nunca queda negro). */
 (function(){
-  var clips=['img/hero/ambiente-luz.mp4','img/hero/depto-2.mp4','img/hero/depto-3.mp4','img/hero/depto-4.mp4','img/hero/depto-5.mp4'];
+  var clips=['img/hero/ambiente-luz.mp4','nuevas/depto-2.mp4','nuevas/depto-3.mp4','nuevas/depto-4.mp4','nuevas/depto-5.mp4'];
   var vs=document.querySelectorAll('.hv-video'); if(vs.length<2) return;
-  var cur=vs[0], nxt=vs[1], i=0, fading=false;
+  var cur=vs[0], nxt=vs[1], k=0, fading=false, warm=false, bad={};
+  cur.loop=true; nxt.loop=true; cur.dataset.k='0';
   function play(v){ v.muted=true; var p=v.play&&v.play(); if(p&&p.catch) p.catch(function(){}); }
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){ cur.removeAttribute('autoplay'); cur.pause(); return; }
   play(cur);
-  function prep(v,k){ v.src=clips[k]; v.load(); }
-  prep(nxt,1);
+  function nextIdx(){ for(var s=1;s<clips.length;s++){ var j=(k+s)%clips.length; if(!bad[j]) return j; } return -1; }
+  function prep(){ warm=false; var j=nextIdx(); if(j<0){ nxt.dataset.k=''; nxt.removeAttribute('src'); return; } nxt.dataset.k=String(j); nxt.src=clips[j]; nxt.load(); }
+  function onErr(e){ var v=e.target; if(v!==nxt||v.dataset.k==='') return; bad[+v.dataset.k]=1; prep(); }
   function check(e){
-    var v=e.target; if(v!==cur||fading||!v.duration) return;
-    if(v.currentTime>v.duration-1.5){
-      fading=true; i=(i+1)%clips.length;
+    var v=e.target; if(v!==cur||fading||!v.duration||nxt.dataset.k==='') return;
+    var left=v.duration-v.currentTime;
+    if(left<3&&!warm){ warm=true; play(nxt); }            /* arranca el siguiente oculto para que cargue */
+    if(left<1.6&&nxt.readyState>=3){
+      fading=true; k=+nxt.dataset.k;
       try{ nxt.currentTime=0 }catch(_){}
       play(nxt); nxt.classList.add('on'); cur.classList.remove('on');
-      setTimeout(function(){ var old=cur; cur=nxt; nxt=old; old.pause(); prep(old,(i+1)%clips.length); fading=false; },1500);
+      setTimeout(function(){ var old=cur; cur=nxt; nxt=old; old.pause(); prep(); fading=false; },1500);
     }
   }
-  vs[0].addEventListener('timeupdate',check); vs[1].addEventListener('timeupdate',check);
-  vs[0].addEventListener('ended',function(e){ if(e.target===cur && !fading){ e.target.currentTime=e.target.duration; check(e);} });
+  for(var i=0;i<2;i++){ vs[i].addEventListener('timeupdate',check); vs[i].addEventListener('error',onErr); }
+  prep();
 })();
 </script>
 </body>
