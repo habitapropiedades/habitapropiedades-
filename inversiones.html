@@ -104,9 +104,9 @@ body{background:#120709;color:#f0ebe0}
 .tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .tile:hover img{transform:scale(1.05)}
 .t-title{grid-row:1/3;display:flex;flex-direction:column;justify-content:flex-end;padding:44px;background:#5C1620}
-.t-title h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(3.4rem,6vw,6rem);line-height:.95}
+.t-title h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(3rem,4.6vw,4.7rem);line-height:1}
 .t-title h1 em{font-style:italic;color:#e7b9bf}
-.t-title p{margin:18px 0 30px;font-size:.92rem;color:rgba(240,235,224,.75);max-width:340px;line-height:1.6}
+.t-title p{margin:20px 0 32px;font-size:.95rem;color:rgba(240,235,224,.8);max-width:400px;line-height:1.65}
 .t-title a{align-self:flex-start;font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;border:1.5px solid rgba(240,235,224,.6);padding:14px 26px}
 .t-cap{position:absolute;left:16px;bottom:14px;font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:80px 28px 26px;flex-wrap:wrap}
@@ -154,7 +154,8 @@ body{background:#120709;color:#f0ebe0}
 .how .hl em{font-style:normal;font-size:1rem;transition:transform .3s}
 .how article:hover .hl em{transform:translateX(5px)}
 .cta{margin:8px;padding:90px 28px;background:#5C1620;text-align:center}
-.cta h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.2rem,4.5vw,3.8rem);line-height:1.05;margin-bottom:28px}
+.cta h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.2rem,4.5vw,3.8rem);line-height:1.05;margin-bottom:18px}
+.cta-p{max-width:560px;margin:0 auto 32px;font-size:.95rem;line-height:1.65;color:rgba(240,235,224,.78)}
 .cta h2 em{font-style:italic;color:#e7b9bf}
 .cta button{background:#f0ebe0;color:#120709;border:none;padding:18px 40px;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
 .ft{padding:50px 28px;text-align:center}
@@ -182,9 +183,9 @@ body{background:#120709;color:#f0ebe0}
 </header>
 <section class="mosaic">
   <div class="tile t-title">
-    <h1>Invertí en<br/>cada <em>etapa</em></h1>
-    <p>Terrenos, pozo y unidades terminadas en los mejores barrios de CABA.</p>
-    <a href="#proyectos">Ver proyectos</a>
+    <h1>Elegí cómo<br/>y en qué etapa<br/><em>invertir</em>.</h1>
+    <p>Descubrí diferentes oportunidades de inversión inmobiliaria, desde la adquisición de terrenos hasta unidades terminadas, con alternativas acordes a tu capital y tus objetivos.</p>
+    <a href="#proyectos">Explorá las oportunidades</a>
   </div>
   <div class="tile"><img src="img/inversiones/caseros-terraza.webp" alt=""/><span class="t-cap">LATE · San Telmo</span></div>
   <div class="tile"><img src="img/inversiones/aguilar-sum.webp" alt=""/><span class="t-cap">Aguilar Place · Belgrano</span></div>
@@ -193,10 +194,9 @@ body{background:#120709;color:#f0ebe0}
 </section>
 <div class="bar" id="proyectos"><h2 class="serif">Proyectos</h2><div class="flt" id="flt"></div></div>
 <section class="bento" id="grid"></section>
-<div class="bar"><h2 class="serif">Cuatro etapas</h2><p class="bar-sub">Cuanto antes entrás, mayor es el potencial de valorización. Cuanto más avanzada está la obra, antes la usás o la alquilás.</p></div>
-<div class="axis"><span>Más potencial</span><i></i><span>Más rápido</span></div>
+<div class="bar" id="alternativas"><h2 class="serif">Cuatro alternativas de inversión</h2><p class="bar-sub">Cada alternativa es una inversión independiente, con sus propias oportunidades de valorización, plazos y niveles de riesgo. Elegí la que mejor se ajuste a tu capital y a tus objetivos.</p></div>
 <section class="how" id="how"></section>
-<section class="cta"><h2>Te armamos una selección <em>a tu medida</em>.</h2><button type="button" onclick="openLead()">Hablar con un asesor</button></section>
+<section class="cta"><h2>Cada inversor tiene <em>objetivos diferentes</em>.</h2><p class="cta-p">Te asesoramos para encontrar oportunidades inmobiliarias acordes a tu capital, perfil y horizonte de inversión.</p><button type="button" onclick="openLead()">Hablar con un asesor</button></section>
 <footer class="ft">
   <a href="index.html" class="ft-logo"><img src="img/inversiones/logo-claro.png" alt="Sandra Arano Negocios Inmobiliarios"/></a>
   <p>Información orientativa y sujeta a cambios. Imágenes ilustrativas. Ninguna inversión garantiza un retorno específico. Precios a consultar.</p>
@@ -250,18 +250,18 @@ body{background:#120709;color:#f0ebe0}
 // =====================================================================
 const WA = '5491166706169';
 const ETAPAS = [
-  { id:'terreno',   n:'01', nombre:'Terrenos',         corto:'Participás en el lote', pot:4, foto:'chacarita-lote',
-    desc:'Comprás un porcentaje del lote antes del proyecto y, al terminar el edificio, recibís m² construidos.',
-    pago:'Participación desde 10% del lote', plazo:'Largo · hasta el fin de obra', ideal:'Máximo potencial, sin apuro' },
+  { id:'terreno',   n:'01', nombre:'Terrenos',         corto:'Participación en el lote', pot:4, foto:'terrenos-alternativa',
+    desc:'Adquirís un porcentaje del terreno antes del inicio del proyecto. Al finalizar la obra, tu participación se convierte en metros cuadrados construidos.',
+    pago:'Participación desde el 10% del lote', plazo:'Largo · hasta el final de obra', ideal:'Mayor potencial, horizonte largo' },
   { id:'prepozo',   n:'02', nombre:'Pre-pozo',         corto:'Proyecto y unidades definidos', pot:3, foto:'moldes-living',
-    desc:'El proyecto y las unidades ya están definidos. Reservás antes de que empiece la obra, la etapa de menor precio.',
-    pago:'30% + hasta 36 cuotas', plazo:'Mediano a largo', ideal:'Mejor precio con cuotas largas' },
+    desc:'Proyecto y unidades ya definidos. Reservás antes del inicio de obra, con el valor de ingreso más bajo del desarrollo.',
+    pago:'30% + hasta 36 cuotas', plazo:'Mediano a largo', ideal:'Mejor precio de ingreso, con financiación' },
   { id:'pozo',      n:'03', nombre:'Pozo',             corto:'Obra en marcha', pot:2, foto:'caseros-living-terraza',
-    desc:'La obra ya avanza: ves el progreso y vas pagando en cuotas mientras se construye.',
+    desc:'La obra está en marcha: seguís su avance y financiás tu unidad en cuotas durante la construcción.',
     pago:'30% + hasta 30 cuotas', plazo:'Mediano', ideal:'Financiar con la obra a la vista' },
   { id:'terminado', n:'04', nombre:'Precio terminado', corto:'Unidad lista o próxima a entregarse', pot:1, foto:'dorrego-living',
-    desc:'Unidades a estrenar o próximas a entregarse, con el precio de terminado ya fijado.',
-    pago:'Contado o hasta 20 cuotas', plazo:'A estrenar o entrega 2026–2028', ideal:'Usar o alquilar pronto' }
+    desc:'Unidades a estrenar o próximas a entregarse, con el precio de terminado ya definido.',
+    pago:'Contado o hasta 20 cuotas', plazo:'A estrenar o entrega 2026–2028', ideal:'Uso propio o renta a corto plazo' }
 ];
 const PROYECTOS = [
   { id:'late-san-telmo', etapa:'pozo', nombre:'LATE San Telmo', barrio:'San Telmo', ubic:'Av. Caseros 435',
@@ -304,12 +304,12 @@ const PROYECTOS = [
     desc:'Edificio boutique en zona residencial de Belgrano. Aprobación de planos en trámite.',
     datos:[['Tipologías','1 y 3 ambientes'],['Superficies','38 a 79 m²'],['Pago','30% + 36 cuotas'],['Etapa','Pre-pozo']] },
   { id:'terreno-chacarita', etapa:'terreno', nombre:'Terreno escriturado', barrio:'Chacarita', ubic:'Céspedes, entre Forest y Charlone',
-    img:'chacarita-lote', gal:[], linea:'Desde 20% · ≈ 50 m² a recibir', pago:'Participación',
-    desc:'Lote escriturado para un edificio de 9 pisos. Tu participación se convierte en m² por canje.',
+    img:'terreno-chacarita', gal:['chacarita-lote'], linea:'Desde 20% · ≈ 50 m² a recibir', pago:'Participación',
+    desc:'Lote escriturado, destinado a un edificio de 9 pisos. Tu participación en el terreno se convierte en m² construidos mediante canje.',
     datos:[['Participación','Desde 20% del lote'],['M² a recibir','≈ 50 m² (estimado)'],['Proyecto','9 pisos'],['Estado','Escriturado']] },
   { id:'terreno-coghlan', etapa:'terreno', nombre:'Terreno en esquina', barrio:'Coghlan', ubic:'Esquina Rivera y Freire',
-    img:null, linea:'Desde 10% · 70 a 75 m² a recibir', pago:'Participación',
-    desc:'Lote en esquina para un edificio de 10 pisos. Tu participación se convierte en m² por canje.',
+    img:'terreno-coghlan', gal:[], linea:'Desde 10% · 70 a 75 m² a recibir', pago:'Participación',
+    desc:'Lote en esquina, destinado a un edificio de 10 pisos. Tu participación en el terreno se convierte en m² construidos mediante canje.',
     datos:[['Participación','Desde 10% del lote'],['M² a recibir','70 a 75 m² (estimado)'],['Frente','20 m'],['Proyecto','10 pisos']] }
 ];
 
@@ -332,7 +332,7 @@ function openDetail(id){
   const e = etapaById[p.etapa];
   const waMsg = `Hola! Vi ${p.nombre} (${p.barrio}) en la web y me gustaría recibir la ficha con precios y condiciones.`;
   $id('d-body').innerHTML = `
-    <div class="d-stage">${e.n} · ${e.nombre}</div>
+    <div class="d-stage">${e.nombre}</div>
     <h3 class="d-name">${p.nombre}</h3>
     <div class="d-loc">${p.barrio} · ${p.ubic}</div>
     <p class="d-desc">${p.desc}</p>
@@ -394,7 +394,7 @@ const SIZES = ['big','','','wide','','tall','','','wide',''];
 function irEtapa(id){ setFiltro(id); document.getElementById('proyectos').scrollIntoView({behavior:'smooth'}); }
 $id('how').innerHTML = ETAPAS.map(e=>{ const n = PROYECTOS.filter(p=>p.etapa===e.id).length; return `
   <article class="rv" onclick="irEtapa('${e.id}')">
-    <div class="hf"><img src="${imgUrl(e.foto)}" alt="${e.nombre}" loading="lazy"/><b>${e.n}</b></div>
+    <div class="hf"><img src="${imgUrl(e.foto)}" alt="${e.nombre}" loading="lazy"/></div>
     <div class="hb">
       <h4>${e.nombre}</h4>
       <p class="hd">${e.desc}</p>
@@ -402,7 +402,7 @@ $id('how').innerHTML = ETAPAS.map(e=>{ const n = PROYECTOS.filter(p=>p.etapa===e
         <div><dt>Pago</dt><dd>${e.pago}</dd></div>
         <div><dt>Plazo</dt><dd>${e.plazo}</dd></div>
         <div><dt>Ideal para</dt><dd>${e.ideal}</dd></div>
-        <div><dt>Potencial</dt><dd><span class="mt">${[1,2,3,4].map(i=>`<span class="${i<=e.pot?'on':''}"></span>`).join('')}</span></dd></div>
+        <div><dt>Valorización</dt><dd><span class="mt">${[1,2,3,4].map(i=>`<span class="${i<=e.pot?'on':''}"></span>`).join('')}</span></dd></div>
       </dl>
       <div class="hl"><span>Ver ${n} ${n===1?'proyecto':'proyectos'}</span><em>→</em></div>
     </div>

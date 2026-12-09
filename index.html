@@ -533,7 +533,9 @@ footer{background:#0f0e0c;padding:36px 72px;display:flex;align-items:center;just
 .inv-stages{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(253,250,244,0.12);border:1px solid rgba(253,250,244,0.12);margin-bottom:34px;max-width:540px}
 .inv-stages a{display:flex;align-items:baseline;gap:12px;padding:16px 18px;background:var(--dark);text-decoration:none;color:var(--white);font-size:0.86rem;font-weight:600;transition:background 0.25s}
 .inv-stages a:hover{background:#2a1015}
-.inv-stages a i{font-style:normal;font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:#e3aab1}
+.inv-stages a i{font-style:normal;font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:#e3aab1;margin-left:auto;transition:transform .25s}
+.inv-stages a:hover i{transform:translateX(4px)}
+.inv-alt{font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e3aab1;margin-bottom:12px}
 .inv-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 38px;background:var(--cream);color:var(--dark);font-size:0.76rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;border-radius:1px;transition:background 0.25s,transform 0.15s}
 .inv-btn:hover{background:var(--white);transform:translateY(-2px)}
 .inv-art{position:relative;height:520px}
@@ -1095,15 +1097,16 @@ nav.scrolled .nl-tag{font-size:8px}
   <div class="inv-grid">
     <div class="reveal">
       <div class="inv-tag">Inversiones</div>
-      <h2>Invertí desde el <em>terreno</em><br/>hasta la llave</h2>
-      <p class="inv-p">Oportunidades de inversión en desarrollos de CABA: terrenos, pre-pozo, pozo y unidades a precio terminado, con planes de pago en cuotas y asesoramiento en cada etapa.</p>
+      <h2>Elegí cómo y en qué<br/>etapa <em>invertir</em>.</h2>
+      <p class="inv-p">Descubrí diferentes oportunidades de inversión inmobiliaria, desde la adquisición de terrenos hasta unidades terminadas, con alternativas acordes a tu capital y tus objetivos.</p>
+      <div class="inv-alt">Cuatro alternativas independientes</div>
       <div class="inv-stages">
-        <a href="inversiones.html#etapas"><i>01</i>Terrenos</a>
-        <a href="inversiones.html#etapas"><i>02</i>Pre-pozo</a>
-        <a href="inversiones.html#etapas"><i>03</i>Pozo</a>
-        <a href="inversiones.html#etapas"><i>04</i>Precio terminado</a>
+        <a href="inversiones.html#alternativas">Terrenos<i>→</i></a>
+        <a href="inversiones.html#alternativas">Pre-pozo<i>→</i></a>
+        <a href="inversiones.html#alternativas">Pozo<i>→</i></a>
+        <a href="inversiones.html#alternativas">Precio terminado<i>→</i></a>
       </div>
-      <a href="inversiones.html" class="inv-btn">Ver oportunidades de inversión →</a>
+      <a href="inversiones.html" class="inv-btn">Explorá las oportunidades →</a>
     </div>
     <div class="inv-art reveal d1" aria-hidden="true">
       <figure class="a1"><img src="img/inversiones/aguilar-portada.webp" alt="" loading="lazy"/></figure>
