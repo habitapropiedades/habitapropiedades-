@@ -1259,11 +1259,11 @@ body{font-variant-numeric:lining-nums}
   <h2 class="title reveal">Estimá el valor<br/>de tu <em>propiedad</em></h2>
 
   <div class="tas-wrap">
-    <form class="tas-form reveal" id="tas-form" onsubmit="return false;">
+    <form class="tas-form reveal" id="tas-form" onsubmit="calcularTasacion();return false;" novalidate>
       <div class="tas-sec"><span>01</span>La propiedad</div>
       <div class="tas-row">
         <div class="tas-field">
-          <label>Tipo de propiedad</label>
+          <label for="t-tipo">Tipo de propiedad</label>
           <select id="t-tipo">
             <option value="Departamento">Departamento</option>
             <option value="PH">PH</option>
@@ -1273,53 +1273,53 @@ body{font-variant-numeric:lining-nums}
           </select>
         </div>
         <div class="tas-field">
-          <label>Barrio</label>
+          <label for="t-barrio">Barrio</label>
           <select id="t-barrio">
             <option value="">Elegí un barrio</option>
-            <option>Villa Urquiza</option>
-            <option>Belgrano</option>
-            <option>Palermo</option>
-            <option>Saavedra</option>
-            <option>Coghlan</option>
-            <option>Chacarita</option>
-            <option>Villa del Parque</option>
-            <option>Villa Devoto</option>
-            <option>Caballito</option>
-            <option>Villa Crespo</option>
-            <option>Colegiales</option>
-            <option>Núñez</option>
-            <option>Recoleta</option>
-            <option>San Cristóbal</option>
-            <option>Monserrat</option>
-            <option>Boedo</option>
-            <option>Villa Pueyrredón</option>
-            <option>Parque Chas</option>
-            <option>Villa Ortúzar</option>
             <option>Agronomía</option>
-            <option>La Paternal</option>
-            <option>Retiro</option>
-            <option>Puerto Madero</option>
-            <option>San Nicolás</option>
             <option>Almagro</option>
             <option>Balvanera</option>
+            <option>Belgrano</option>
+            <option>Boedo</option>
+            <option>Caballito</option>
+            <option>Chacarita</option>
+            <option>Coghlan</option>
+            <option>Colegiales</option>
+            <option>La Paternal</option>
+            <option>Monserrat</option>
+            <option>Núñez</option>
+            <option>Palermo</option>
+            <option>Parque Chas</option>
+            <option>Puerto Madero</option>
+            <option>Recoleta</option>
+            <option>Retiro</option>
+            <option>Saavedra</option>
+            <option>San Cristóbal</option>
+            <option>San Nicolás</option>
             <option>San Telmo</option>
+            <option>Villa Crespo</option>
+            <option>Villa del Parque</option>
+            <option>Villa Devoto</option>
+            <option>Villa Ortúzar</option>
+            <option>Villa Pueyrredón</option>
+            <option>Villa Urquiza</option>
           </select>
         </div>
       </div>
       <div class="tas-sec"><span>02</span>Superficie y estado</div>
       <div class="tas-row">
         <div class="tas-field">
-          <label>Superficie total (m²)</label>
-          <input type="number" id="t-m2" min="10" placeholder="Ej: 65"/>
+          <label for="t-m2" id="t-m2-lbl">Superficie cubierta (m²)</label>
+          <input type="number" id="t-m2" min="10" inputmode="decimal" placeholder="Ej: 60"/>
         </div>
-        <div class="tas-field">
-          <label>m² descubiertos (opcional)</label>
-          <input type="number" id="t-m2descub" min="0" placeholder="Ej: 8 (balcón, terraza, patio)"/>
+        <div class="tas-field t-no-terreno">
+          <label for="t-m2descub">m² descubiertos (opcional)</label>
+          <input type="number" id="t-m2descub" min="0" inputmode="decimal" placeholder="Balcón, terraza o patio"/>
         </div>
       </div>
-      <div class="tas-row">
+      <div class="tas-row t-no-terreno">
         <div class="tas-field">
-          <label>Estado general</label>
+          <label for="t-estado">Estado general</label>
           <select id="t-estado">
             <option value="estrenar">A estrenar</option>
             <option value="muybueno" selected>Muy bueno</option>
@@ -1328,7 +1328,7 @@ body{font-variant-numeric:lining-nums}
           </select>
         </div>
         <div class="tas-field">
-          <label>Vista</label>
+          <label for="t-vista">Vista</label>
           <select id="t-vista">
             <option value="frente">Frente</option>
             <option value="contrafrente" selected>Contrafrente</option>
@@ -1337,24 +1337,24 @@ body{font-variant-numeric:lining-nums}
           </select>
         </div>
       </div>
-      <div class="tas-sec"><span>03</span>Distribución y extras</div>
-      <div class="tas-row tas-row-3">
+      <div class="tas-sec t-no-terreno"><span>03</span>Distribución y extras</div>
+      <div class="tas-row tas-row-3 t-no-terreno">
         <div class="tas-field">
-          <label>Ambientes</label>
-          <input type="number" id="t-amb" min="1" placeholder="Ej: 3"/>
+          <label for="t-amb">Ambientes</label>
+          <input type="number" id="t-amb" min="1" inputmode="numeric" placeholder="Ej: 3"/>
         </div>
         <div class="tas-field">
-          <label>Dormitorios</label>
-          <input type="number" id="t-dorm" min="0" placeholder="Ej: 2"/>
+          <label for="t-dorm">Dormitorios</label>
+          <input type="number" id="t-dorm" min="0" inputmode="numeric" placeholder="Ej: 2"/>
         </div>
         <div class="tas-field">
-          <label>Baños</label>
-          <input type="number" id="t-banos" min="1" placeholder="Ej: 1"/>
+          <label for="t-banos">Baños</label>
+          <input type="number" id="t-banos" min="1" inputmode="numeric" placeholder="Ej: 1"/>
         </div>
       </div>
-      <div class="tas-row" id="t-piso-row">
-        <div class="tas-field">
-          <label>Piso</label>
+      <div class="tas-row t-no-terreno" id="t-piso-row">
+        <div class="tas-field" id="t-piso-field">
+          <label for="t-piso">Piso</label>
           <select id="t-piso">
             <option value="0">Planta baja</option>
             <option value="1" selected>1° a 3°</option>
@@ -1363,23 +1363,23 @@ body{font-variant-numeric:lining-nums}
           </select>
         </div>
         <div class="tas-field">
-          <label>Antigüedad (años)</label>
-          <input type="number" id="t-antiguedad" min="0" placeholder="Ej: 15"/>
+          <label for="t-antiguedad">Antigüedad (años)</label>
+          <input type="number" id="t-antiguedad" min="0" inputmode="numeric" placeholder="Ej: 15"/>
         </div>
       </div>
-      <div class="tas-row">
+      <div class="tas-row t-no-terreno">
         <div class="tas-field" style="grid-column:1/-1">
-          <label>Expensas aproximadas en $ (opcional)</label>
-          <input type="number" id="t-expensas" min="0" placeholder="Ej: 90000"/>
+          <label for="t-expensas">Expensas aproximadas en $ (opcional)</label>
+          <input type="number" id="t-expensas" min="0" inputmode="numeric" placeholder="Ej: 90000"/>
         </div>
       </div>
       <div class="tas-checks">
         <label class="tas-check"><input type="checkbox" id="t-cochera"/> Cochera</label>
-        <label class="tas-check"><input type="checkbox" id="t-balcon"/> Balcón</label>
-        <label class="tas-check"><input type="checkbox" id="t-terraza"/> Terraza</label>
+        <label class="tas-check t-no-terreno"><input type="checkbox" id="t-balcon"/> Balcón</label>
+        <label class="tas-check t-no-terreno"><input type="checkbox" id="t-terraza"/> Terraza</label>
       </div>
       <div class="tas-err" id="tas-err"></div>
-      <button type="button" class="btn-solid tas-submit" onclick="calcularTasacion()">Calcular valor estimado</button>
+      <button type="submit" class="btn-solid tas-submit" id="tas-submit">Calcular valor estimado</button>
     </form>
 
     <div class="tas-result reveal d1">
@@ -2598,8 +2598,12 @@ function tasadorFmtUSD(n) {
   if (!tipoSel) return;
 
   function actualizarVisibilidadPiso() {
-    const aplica = tipoSel.value === 'Departamento' || tipoSel.value === 'PH';
-    pisoRow.style.display = aplica ? '' : 'none';
+    const t = tipoSel.value;
+    const aplica = t === 'Departamento' || t === 'PH';
+    document.getElementById('t-piso-field').style.display = aplica ? '' : 'none';
+    const terreno = t === 'Terreno';
+    document.querySelectorAll('#tas-form .t-no-terreno').forEach(el => { el.style.display = terreno ? 'none' : ''; });
+    document.getElementById('t-m2-lbl').textContent = terreno ? 'Superficie del terreno (m²)' : 'Superficie cubierta (m²)';
   }
   function actualizarAntiguedad() {
     const esEstrenar = estadoSel.value === 'estrenar';
@@ -2610,9 +2614,15 @@ function tasadorFmtUSD(n) {
   estadoSel.addEventListener('change', actualizarAntiguedad);
   actualizarVisibilidadPiso();
   actualizarAntiguedad();
+  // Después del primer cálculo, el resultado se actualiza solo al cambiar cualquier dato
+  let tRecalc = null;
+  const form = document.getElementById('tas-form');
+  const recalc = () => { if (!window._tasCalculado) return; clearTimeout(tRecalc); tRecalc = setTimeout(() => calcularTasacion(true), 250); };
+  form.addEventListener('input', recalc);
+  form.addEventListener('change', recalc);
 })();
 
-function calcularTasacion() {
+function calcularTasacion(silencioso) {
   const errEl = document.getElementById('tas-err');
   errEl.textContent = '';
 
@@ -2639,22 +2649,25 @@ function calcularTasacion() {
   const baseM2 = TASADOR_USD_M2[barrio];
   const tipoMult = TASADOR_TIPO_MULT[tipo] || 1;
 
-  let ajuste = TASADOR_ESTADO_ADJ[estado] ?? 0;
-  if (estado !== 'estrenar') {
+  const esTerreno = tipo === 'Terreno';
+  let ajuste = esTerreno ? 0 : (TASADOR_ESTADO_ADJ[estado] ?? 0);
+  if (!esTerreno && estado !== 'estrenar') {
     if (antiguedad <= 5) ajuste += 0.05;
     else if (antiguedad <= 15) ajuste += 0;
     else if (antiguedad <= 30) ajuste += -0.04;
     else if (antiguedad <= 50) ajuste += -0.09;
     else ajuste += -0.14;
   }
-  if (pisoAplica) ajuste += TASADOR_PISO_ADJ[piso] ?? 0;
-  ajuste += TASADOR_VISTA_ADJ[vista] ?? 0;
-  if (balcon) ajuste += 0.015;
-  if (terraza) ajuste += 0.025;
-  if (banos > 1) ajuste += Math.min((banos - 1) * 0.015, 0.045);
+  if (!esTerreno) {
+    if (pisoAplica) ajuste += TASADOR_PISO_ADJ[piso] ?? 0;
+    ajuste += TASADOR_VISTA_ADJ[vista] ?? 0;
+    if (balcon) ajuste += 0.015;
+    if (terraza) ajuste += 0.025;
+    if (banos > 1) ajuste += Math.min((banos - 1) * 0.015, 0.045);
+  }
 
   let precio = baseM2 * m2 * tipoMult * (1 + ajuste);
-  if (m2Descub > 0) precio += baseM2 * m2Descub * TASADOR_DESCUBIERTO_FACTOR;
+  if (m2Descub > 0 && !esTerreno) precio += baseM2 * m2Descub * TASADOR_DESCUBIERTO_FACTOR;
   if (cochera) precio += TASADOR_COCHERA_USD;
   precio *= TASADOR_CALIBRACION;
   precio *= 0.96; // ajuste final: -4% (los resultados daban levemente inflados)
@@ -2665,25 +2678,26 @@ function calcularTasacion() {
   document.getElementById('tas-empty').style.display = 'none';
   document.getElementById('tas-result-body').style.display = 'block';
   document.getElementById('tas-range').textContent = tasadorFmtUSD(bajo) + ' – ' + tasadorFmtUSD(alto);
-  document.getElementById('tas-permeter').textContent = 'Referencia de mercado: ' + tasadorFmtUSD(baseM2) + '/m² en ' + barrio + ' (IDECBA/GCBA)';
+  const m2Equiv = m2 + (esTerreno ? 0 : m2Descub * TASADOR_DESCUBIERTO_FACTOR);
+  document.getElementById('tas-permeter').innerHTML = 'Equivale a <b>' + tasadorFmtUSD((bajo + alto) / 2 / m2Equiv) + '/m²</b> · referencia de publicación en ' + barrio + ': ' + tasadorFmtUSD(baseM2) + '/m² (IDECBA/GCBA)';
 
-  const chips = [tipo, barrio, m2 + ' m²', TASADOR_ESTADO_LABEL[estado]];
-  if (m2Descub) chips.push(m2Descub + ' m² descub.');
+  const chips = esTerreno ? [tipo, barrio, m2 + ' m²'] : [tipo, barrio, m2 + ' m² cub.', TASADOR_ESTADO_LABEL[estado]];
+  if (m2Descub && !esTerreno) chips.push(m2Descub + ' m² descub.');
   if (amb) chips.push(amb + ' amb.');
   if (dorm) chips.push(dorm + ' dorm.');
   if (banos) chips.push(banos + ' baño' + (banos > 1 ? 's' : ''));
   if (pisoAplica) chips.push(TASADOR_PISO_LABEL[piso]);
-  chips.push('Vista ' + TASADOR_VISTA_LABEL[vista]);
-  if (estado !== 'estrenar' && antiguedad) chips.push(antiguedad + ' años');
+  if (!esTerreno) chips.push('Vista ' + TASADOR_VISTA_LABEL[vista]);
+  if (!esTerreno && estado !== 'estrenar' && antiguedad) chips.push(antiguedad + ' años');
   if (cochera) chips.push('Cochera');
-  if (balcon) chips.push('Balcón');
-  if (terraza) chips.push('Terraza');
+  if (balcon && !esTerreno) chips.push('Balcón');
+  if (terraza && !esTerreno) chips.push('Terraza');
   document.getElementById('tas-summary').innerHTML = chips.map(c => `<span>${c}</span>`).join('');
 
   let msg = 'Hola! Usé el tasador online de la web y me gustaría pedir una tasación profesional de mi propiedad:\n';
   msg += '- Tipo: ' + tipo + '\n';
   msg += '- Barrio: ' + barrio + '\n';
-  msg += '- Superficie: ' + m2 + ' m²\n';
+  msg += '- Superficie ' + (esTerreno ? 'del terreno' : 'cubierta') + ': ' + m2 + ' m²\n';
   if (m2Descub) msg += '- Superficie descubierta: ' + m2Descub + ' m²\n';
   if (amb) msg += '- Ambientes: ' + amb + '\n';
   if (dorm) msg += '- Dormitorios: ' + dorm + '\n';
@@ -2699,9 +2713,11 @@ function calcularTasacion() {
   msg += '- Valor estimado online: ' + tasadorFmtUSD(bajo) + ' - ' + tasadorFmtUSD(alto);
 
   document.getElementById('tas-wa-btn').href = 'https://wa.me/5491166706169?text=' + encodeURIComponent(msg);
-  if (window.saTrack) window.saTrack('tasador_calculado', { detalle: barrio || null });
-
-  document.getElementById('tas-result-body').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  if (!window._tasCalculado && window.saTrack) window.saTrack('tasador_calculado', { detalle: barrio || null });
+  const primeraVez = !window._tasCalculado;
+  window._tasCalculado = true;
+  document.getElementById('tas-submit').textContent = 'Recalcular';
+  if (primeraVez || !silencioso) document.getElementById('tas-result-body').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function enviarCallbackTasador() {

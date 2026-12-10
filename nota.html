@@ -65,8 +65,8 @@ a{color:inherit;text-decoration:none}
 .by{display:flex;align-items:center;gap:12px;margin-top:26px;padding-top:20px;border-top:1px solid var(--mist);font-size:.82rem;color:var(--soft)}
 .by img{width:40px;height:40px;border-radius:50%;background:var(--white);border:1px solid var(--mist);padding:5px;object-fit:contain}
 .by b{display:block;color:var(--ink);font-weight:600}
-.cover{max-width:1080px;margin:10px auto 0;padding:0 28px}
-.cover img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.cover{max-width:960px;margin:10px auto 0;padding:0 28px}
+.cover img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .body{max-width:720px;margin:0 auto;padding:44px 28px 20px;font-size:1.08rem;line-height:1.8;color:#2f2b26}
 .body h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:2.05rem;line-height:1.15;margin:40px 0 14px;color:var(--ink)}
 .body h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px}
@@ -76,6 +76,7 @@ a{color:inherit;text-decoration:none}
 .body li::marker{color:var(--gold)}
 .body a{color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .body strong{font-weight:600;color:var(--ink)}
+.body figure{margin:30px 0}.body figure img{width:100%;height:auto}
 .body blockquote{margin:30px 0;padding:22px 28px;background:var(--white);border-left:3px solid var(--gold);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.45rem;line-height:1.45;color:var(--ink)}
 .box{max-width:720px;margin:20px auto 10px;padding:0 28px}
 .box>div{background:#5C1620;color:var(--cream);padding:36px 34px;text-align:center}
@@ -102,7 +103,7 @@ a{color:inherit;text-decoration:none}
 .nf b{display:block;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:2.4rem;color:var(--ink);margin-bottom:10px}
 .ld{max-width:780px;margin:0 auto;padding:90px 28px}.ld div{height:22px;margin-bottom:16px;background:var(--cream2);border-radius:2px}
 @media(max-width:860px){.rel-g{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.art{padding:40px 20px 20px}.cover{padding:0}.cover img{aspect-ratio:4/3}.body{padding:32px 20px 10px;font-size:1.04rem}.body h2{font-size:1.75rem}.box,.share{padding-left:16px;padding-right:16px}.box>div{padding:30px 20px}.rel{padding:44px 16px 70px}.rel-g{grid-template-columns:1fr}}
+@media(max-width:640px){.art{padding:40px 20px 20px}.cover{padding:0}.body{padding:32px 20px 10px;font-size:1.04rem}.body h2{font-size:1.75rem}.box,.share{padding-left:16px;padding-right:16px}.box>div{padding:30px 20px}.rel{padding:44px 16px 70px}.rel-g{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -184,6 +185,7 @@ a{color:inherit;text-decoration:none}
     String(src||'').replace(/\r/g,'').split('\n').forEach(function(raw){
       var l=raw.trim(),m;
       if(!l){fp();fl();return}
+      if((m=l.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))){fp();fl();out+='<figure><img src="'+esc(m[2])+'" alt="'+esc(m[1])+'" loading="lazy"/></figure>';return}
       if((m=l.match(/^(#{2,3})\s+(.*)$/))){fp();fl();out+='<h'+m[1].length+'>'+inl(m[2])+'</h'+m[1].length+'>';return}
       if((m=l.match(/^>\s?(.*)$/))){fp();fl();out+='<blockquote>'+inl(m[1])+'</blockquote>';return}
       if((m=l.match(/^[-•*]\s+(.*)$/))||(m=l.match(/^\d+[.)]\s+(.*)$/))){fp();var t=/^\d/.test(l)?'ol':'ul';if(!list||list.t!==t){fl();list={t:t,i:[]}}list.i.push(m[1]);return}
@@ -216,11 +218,12 @@ a{color:inherit;text-decoration:none}
       var ld=document.createElement('script');ld.type='application/ld+json';
       ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'BlogPosting',headline:p.titulo,description:desc,image:p.portada||SITE+'/og-image.jpg',datePublished:p.fecha,dateModified:(p.updated_at||p.fecha||'').slice(0,10),mainEntityOfPage:url,author:{'@type':'Person',name:'Sandra Arano'},publisher:{'@type':'RealEstateAgent',name:'Sandra Arano Negocios Inmobiliarios',url:SITE,logo:SITE+'/logo.svg'}});
       document.head.appendChild(ld);
+      var words=String(p.contenido||'').replace(/!\[[^\]]*\]\([^)]*\)/g,' ').replace(/\]\([^)]*\)/g,' ').replace(/[#>*\[\]-]/g,' ').trim().split(/\s+/).filter(Boolean).length,mins=Math.max(1,Math.round(words/200));
       var land=LAND[norm(p.barrio)],bz=p.barrio?esc(p.barrio):'';
       var c2=land&&land[0]?'<a class="c2" href="'+land[0]+'.html">Tasación en '+bz+'</a>':(land&&land[1]?'<a class="c2" href="'+land[1]+'.html">Departamentos en '+bz+'</a>':'<a class="c2" href="index.html#tasador">Probar el tasador online</a>');
       var waTxt=encodeURIComponent('Hola! Leí la nota "'+p.titulo+'" en la web y quisiera hacer una consulta.');
       var h='<article><div class="art"><a class="back" href="blog.html">← Blog</a>'+
-        '<div class="meta">'+esc(p.categoria||'')+(bz?' · '+bz:'')+' <i>· '+fecha(p.fecha)+'</i></div>'+
+        '<div class="meta">'+esc(p.categoria||'')+(bz?' · '+bz:'')+' <i>· '+fecha(p.fecha)+' · '+mins+' min de lectura</i></div>'+
         '<h1>'+esc(p.titulo)+'</h1>'+(p.resumen?'<p class="lead">'+esc(p.resumen)+'</p>':'')+
         '<div class="by"><img src="./logo-mark.svg" alt=""/><span><b>Sandra Arano</b>Martillera y Corredora Inmobiliaria · CUCICBA 9980</span></div></div>'+
         (p.portada?'<div class="cover"><img src="'+esc(p.portada)+'" alt="'+esc(p.titulo)+'"/></div>':'')+
