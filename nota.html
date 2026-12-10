@@ -76,6 +76,7 @@ a{color:inherit;text-decoration:none}
 .body li::marker{color:var(--gold)}
 .body a{color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .body strong{font-weight:600;color:var(--ink)}
+.body .t-sm{font-size:.9rem}.body .t-md{font-size:1.08rem}.body .t-lg{font-size:1.36rem;line-height:1.55}.body .t-xl{font-size:1.75rem;line-height:1.4}.body h2 span,.body blockquote .t-md{font-size:inherit}
 .body figure{margin:30px 0}.body figure img{width:100%;height:auto}
 .body blockquote{margin:30px 0;padding:22px 28px;background:var(--white);border-left:3px solid var(--gold);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.45rem;line-height:1.45;color:var(--ink)}
 .box{max-width:720px;margin:20px auto 10px;padding:0 28px}
@@ -177,8 +178,9 @@ a{color:inherit;text-decoration:none}
   function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
   function fecha(d){if(!d)return'';return new Date(String(d).slice(0,10)+'T12:00:00').toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'})}
   function md(src){
-    function inl(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*(?!\s)(.+?)\*/g,'$1<em>$2</em>')
-      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,function(m,t,u){var ext=/^https?:/i.test(u)&&!/sandraarano\.com\.ar/i.test(u);return '<a href="'+u.replace(/"/g,'%22')+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+t+'</a>'})}
+    function sz(h){for(var i=0;i<4;i++){var n=h.replace(/\{(sm|md|lg|xl)\}([\s\S]+?)\{\/\1\}/g,'<span class="t-$1">$2</span>');if(n===h)break;h=n}return h.replace(/\{\/?(sm|md|lg|xl)\}/g,'')}
+    function inl(t){return sz(esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*(?!\s)(.+?)\*/g,'$1<em>$2</em>')
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,function(m,t,u){var ext=/^https?:/i.test(u)&&!/sandraarano\.com\.ar/i.test(u);return '<a href="'+u.replace(/"/g,'%22')+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+t+'</a>'}))}
     var out='',para=[],list=null;
     function fp(){if(para.length){out+='<p>'+para.map(inl).join('<br>')+'</p>';para=[]}}
     function fl(){if(list){out+='<'+list.t+'>'+list.i.map(function(x){return '<li>'+inl(x)+'</li>'}).join('')+'</'+list.t+'>';list=null}}
@@ -206,7 +208,7 @@ a{color:inherit;text-decoration:none}
     .then(function(r){return r.ok?r.json():[]}).catch(function(){return[]})
     .then(function(d){
       var p=d&&d[0];if(!p){notFound();return}
-      var url=SITE+'/nota.html?n='+encodeURIComponent(p.slug),desc=(p.resumen||p.contenido.replace(/[#*>\[\]()-]/g,' ').replace(/\s+/g,' ')).trim().slice(0,158);
+      var url=SITE+'/nota.html?n='+encodeURIComponent(p.slug),desc=(p.resumen||p.contenido.replace(/\{\/?(sm|md|lg|xl)\}/g,'').replace(/[#*>\[\]()-]/g,' ').replace(/\s+/g,' ')).trim().slice(0,158);
       document.title=p.titulo+' | Sandra Arano Negocios Inmobiliarios';
       setMeta('meta[name="description"]','content',desc);
       setMeta('link[rel="canonical"]','href',url);
@@ -218,7 +220,7 @@ a{color:inherit;text-decoration:none}
       var ld=document.createElement('script');ld.type='application/ld+json';
       ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'BlogPosting',headline:p.titulo,description:desc,image:p.portada||SITE+'/og-image.jpg',datePublished:p.fecha,dateModified:(p.updated_at||p.fecha||'').slice(0,10),mainEntityOfPage:url,author:{'@type':'Person',name:'Sandra Arano'},publisher:{'@type':'RealEstateAgent',name:'Sandra Arano Negocios Inmobiliarios',url:SITE,logo:SITE+'/logo.svg'}});
       document.head.appendChild(ld);
-      var words=String(p.contenido||'').replace(/!\[[^\]]*\]\([^)]*\)/g,' ').replace(/\]\([^)]*\)/g,' ').replace(/[#>*\[\]-]/g,' ').trim().split(/\s+/).filter(Boolean).length,mins=Math.max(1,Math.round(words/200));
+      var words=String(p.contenido||'').replace(/\{\/?(sm|md|lg|xl)\}/g,' ').replace(/!\[[^\]]*\]\([^)]*\)/g,' ').replace(/\]\([^)]*\)/g,' ').replace(/[#>*\[\]-]/g,' ').trim().split(/\s+/).filter(Boolean).length,mins=Math.max(1,Math.round(words/200));
       var land=LAND[norm(p.barrio)],bz=p.barrio?esc(p.barrio):'';
       var c2=land&&land[0]?'<a class="c2" href="'+land[0]+'.html">Tasación en '+bz+'</a>':(land&&land[1]?'<a class="c2" href="'+land[1]+'.html">Departamentos en '+bz+'</a>':'<a class="c2" href="index.html#tasador">Probar el tasador online</a>');
       var waTxt=encodeURIComponent('Hola! Leí la nota "'+p.titulo+'" en la web y quisiera hacer una consulta.');
