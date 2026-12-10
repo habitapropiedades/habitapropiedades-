@@ -487,6 +487,26 @@ textarea{resize:vertical;min-height:80px}
       <input type="file" id="nos-file-input" multiple accept="image/jpeg,image/png,image/webp" style="display:none" onchange="handleNosFiles(this.files)"/>
       <div class="nos-grid" id="nos-grid"><div class="loading">Cargando…</div></div>
     </section>
+
+    <!-- BLOG -->
+    <section class="page" id="page-blog">
+      <div class="page-head">
+        <div><div class="page-title">Blog</div><div class="page-sub" id="blog-sub">Notas para la web: aparecen en sandraarano.com.ar/blog.html</div></div>
+        <div class="head-actions">
+          <a class="btn btn-ghost" href="https://sandraarano.com.ar/blog.html" target="_blank" rel="noopener">Ver blog ↗</a>
+          <button class="btn btn-ghost" onclick="descargarSitemapBlog()" title="Para subir a GitHub y avisarle a Google">Sitemap</button>
+          <button class="btn btn-primary" onclick="openPost()">+ Nota</button>
+        </div>
+      </div>
+      <div id="blog-notice"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th class="hide-sm"></th><th>Título</th><th class="hide-sm">Categoría</th><th>Fecha</th><th>Estado</th><th></th></tr></thead>
+          <tbody id="blog-table"><tr><td colspan="6" class="loading">Cargando…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="muted" style="font-size:.8rem;margin-top:14px">Tip: 2 notas por mes alcanzan. Cada nota nueva compartila en Instagram y por WhatsApp con el link “Copiar link”.</p>
+    </section>
   </main>
 </div>
 
@@ -617,6 +637,72 @@ textarea{resize:vertical;min-height:80px}
   </div>
 </div>
 
+<!-- ===== MODAL NOTA DEL BLOG ===== -->
+<div class="modal-bg" id="bmodal">
+  <div class="modal wide">
+    <div class="modal-header">
+      <div class="modal-title" id="b-title">Nueva nota</div>
+      <button class="modal-close" onclick="closePost()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group full"><label>Título</label><input id="b-titulo" type="text" maxlength="110" placeholder="Ej: ¿Cuánto cuesta vender un departamento en CABA en 2026?" oninput="autoSlug()"/></div>
+        <div class="form-group full"><label>Dirección de la nota</label><div class="slug-row"><span>sandraarano.com.ar/nota.html?n=</span><input id="b-slug" type="text" placeholder="cuanto-cuesta-vender-en-caba" oninput="this.dataset.manual='1';this.value=slugify(this.value,true)"/></div><div class="form-hint">Se completa sola con el título. Cortita y sin fecha es mejor para Google.</div></div>
+        <div class="form-group"><label>Categoría</label><select id="b-categoria"></select></div>
+        <div class="form-group"><label>Barrio (opcional)</label><select id="b-barrio"></select></div>
+        <div class="form-group"><label>Fecha</label><input id="b-fecha" type="date"/></div>
+        <div class="form-group"><label>Estado</label><select id="b-publicado"><option value="false">Borrador (no se ve)</option><option value="true">Publicada en la web</option></select></div>
+        <div class="form-group full"><label>Resumen <span id="b-res-count" style="float:right;letter-spacing:0;text-transform:none"></span></label><textarea id="b-resumen" maxlength="200" style="min-height:64px" placeholder="1 o 2 oraciones. Es lo que se ve en la tarjeta y lo que muestra Google debajo del título." oninput="resCount()"></textarea></div>
+        <div class="form-group full"><label>Foto de portada</label>
+          <div class="b-cover" id="b-cover" onclick="$('b-cover-input').click()"><span>📷 Elegir foto (horizontal)</span></div>
+          <input type="file" id="b-cover-input" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="subirPortada(this.files[0]);this.value=''"/>
+        </div>
+        <div class="form-group full">
+          <label>Texto de la nota</label>
+          <div class="b-tools">
+            <button type="button" onclick="mdWrap('## ','')">Subtítulo</button>
+            <button type="button" onclick="mdWrap('**','**')"><b>Negrita</b></button>
+            <button type="button" onclick="mdLines('- ')">• Lista</button>
+            <button type="button" onclick="mdLines('> ')">Destacado</button>
+            <button type="button" onclick="mdLink()">Link</button>
+            <span class="b-tools-sp"></span>
+            <button type="button" id="b-prev-btn" onclick="togglePreview()">Vista previa</button>
+          </div>
+          <textarea id="b-contenido" style="min-height:340px;font-size:.95rem;line-height:1.6" placeholder="Escribí la nota acá. Dejá una línea en blanco entre párrafos.&#10;&#10;## Así se pone un subtítulo&#10;Texto normal con **negrita**.&#10;- Un punto de una lista&#10;- Otro punto"></textarea>
+          <div class="b-preview md" id="b-preview" style="display:none"></div>
+          <div class="form-hint">Al final de cada nota la web agrega sola los botones de WhatsApp y del tasador online.</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="b-del" style="margin-right:auto;color:var(--red)" onclick="deletePost()">Eliminar</button>
+      <button class="btn btn-ghost" onclick="closePost()">Cancelar</button>
+      <button class="btn btn-primary" id="b-save" onclick="savePost()">Guardar</button>
+    </div>
+  </div>
+</div>
+<style>
+.slug-row{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:4px;background:#fff;overflow:hidden}
+.slug-row span{padding:10px 0 10px 12px;color:var(--ink3);font-size:.85rem;white-space:nowrap}
+.modal .slug-row input{border:none!important;padding-left:2px}
+.b-cover{border:2px dashed var(--line);border-radius:var(--r);background:#fff center/cover no-repeat;aspect-ratio:16/7;max-height:220px;width:100%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink3);font-size:.9rem}
+.b-cover:hover{border-color:var(--wine)}
+.b-cover.has span{background:rgba(251,247,239,.92);padding:7px 12px;border-radius:4px;font-size:.8rem;color:var(--ink)}
+.b-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.b-tools button{border:1px solid var(--line);background:#fff;border-radius:4px;padding:6px 11px;font-size:.8rem;cursor:pointer;color:var(--ink2)}
+.b-tools button:hover,.b-tools button.on{border-color:var(--wine);color:var(--wine)}
+.b-tools-sp{flex:1}
+.b-preview{border:1.5px solid var(--line);border-radius:4px;background:#fff;padding:18px 22px;min-height:340px;max-height:60vh;overflow:auto}
+.md h2{font-family:'Playfair Display',serif;font-size:1.35rem;margin:18px 0 8px}
+.md h3{font-size:1.05rem;margin:14px 0 6px}
+.md p{margin:0 0 12px;line-height:1.65}
+.md ul,.md ol{margin:0 0 12px 22px;line-height:1.6}
+.md blockquote{border-left:3px solid var(--wine);padding:6px 14px;margin:0 0 12px;background:var(--cream);font-style:italic}
+@media(max-width:600px){#page-blog .hide-sm{display:none}}
+.b-ttl{font-weight:600}
+.b-ttl small{display:block;font-weight:400;color:var(--ink3);font-size:.8rem;margin-top:2px;max-width:460px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -637,9 +723,10 @@ const ICONS = {
   contactos:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 010 6.4M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>',
   propiedades:'<svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg>',
   resenas:'<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z"/></svg>',
-  nosotros:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>'
+  nosotros:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>',
+  blog:'<svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5"/><path d="M8 13h8M8 17h6"/></svg>'
 };
-const PAGES = [['inicio','Inicio'],['contactos','Contactos'],['propiedades','Propiedades'],['resenas','Reseñas'],['nosotros','Nosotros']];
+const PAGES = [['inicio','Inicio'],['contactos','Contactos'],['propiedades','Propiedades'],['resenas','Reseñas'],['blog','Blog'],['nosotros','Nosotros']];
 
 // =====================================================================
 //  HELPERS
@@ -753,6 +840,7 @@ function goPage(name){
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id==='page-'+name));
   if(name==='nosotros' && !nosFotosLoaded){ nosFotosLoaded=true; loadNosFotos(); }
   if(name==='inicio') renderInicioCRM();
+  if(name==='blog' && !postsLoaded){ postsLoaded=true; loadPosts(); }
   lsSet('sa_admin_page', name);
   window.scrollTo(0,0);
 }
@@ -1593,9 +1681,150 @@ async function moverNosFoto(id,dir){
 async function borrarNosFoto(id){ if(!confirm('¿Eliminar esta foto?')) return; await api(`/rest/v1/nosotros_fotos?id=eq.${id}`, {method:'DELETE'}); showToast('Foto eliminada'); loadNosFotos(); }
 
 // =====================================================================
+//  BLOG · tabla posts (supabase-blog.sql)
+// =====================================================================
+const BLOG_CATS = ['Vender','Comprar','Alquilar','Barrios','Mercado','Inversiones'];
+const BLOG_BARRIOS = ['Villa Urquiza','Belgrano','Palermo','Saavedra','Coghlan','Núñez','Colegiales','Chacarita','Villa Crespo','Caballito','Recoleta','Villa del Parque','Villa Devoto','Villa Pueyrredón','Parque Chas','Villa Ortúzar','Agronomía','Almagro','Retiro','Puerto Madero'];
+let posts = [], postsLoaded = false, editingPost = null, bPortada = '';
+function slugify(s, keepEnd){
+  let x = norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-+/,'');
+  if(!keepEnd) x = x.replace(/-+$/,'');
+  return x.slice(0,80);
+}
+function mdToHtml(src){
+  const inline = t => esc(t)
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/(^|[^*])\*(?!\s)(.+?)\*/g,'$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,t,u)=>{ const ext=/^https?:/i.test(u)&&!/sandraarano\.com\.ar/i.test(u); return `<a href="${u.replace(/"/g,'%22')}"${ext?' target="_blank" rel="noopener"':''}>${t}</a>`; });
+  const lines = String(src||'').replace(/\r/g,'').split('\n'); let out='', para=[], list=null;
+  const flushP=()=>{ if(para.length){ out+='<p>'+para.map(inline).join('<br>')+'</p>'; para=[]; } };
+  const flushL=()=>{ if(list){ out+=`<${list.t}>`+list.items.map(i=>'<li>'+inline(i)+'</li>').join('')+`</${list.t}>`; list=null; } };
+  for(const raw of lines){
+    const l = raw.trim(); let m;
+    if(!l){ flushP(); flushL(); continue; }
+    if((m=l.match(/^(#{2,3})\s+(.*)$/))){ flushP(); flushL(); out+=`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`; continue; }
+    if((m=l.match(/^>\s?(.*)$/))){ flushP(); flushL(); out+=`<blockquote>${inline(m[1])}</blockquote>`; continue; }
+    if((m=l.match(/^[-•*]\s+(.*)$/))||(m=l.match(/^\d+[.)]\s+(.*)$/))){ flushP(); const t=/^\d/.test(l)?'ol':'ul'; if(!list||list.t!==t){ flushL(); list={t,items:[]}; } list.items.push(m[1]); continue; }
+    flushL(); para.push(l);
+  }
+  flushP(); flushL(); return out;
+}
+async function loadPosts(){
+  try{
+    posts = await apiJSON('/rest/v1/posts?select=*&order=fecha.desc,created_at.desc');
+    $('blog-notice').innerHTML='';
+  }catch(e){
+    posts=[];
+    if(e.status===404 || /posts/.test(e.message||'')) $('blog-notice').innerHTML='<div class="notice" style="margin-bottom:14px">Falta correr <code>supabase-blog.sql</code> en Supabase (SQL Editor) una sola vez para activar el blog.</div>';
+    else showToast('No se pudieron cargar las notas', true);
+  }
+  renderPosts();
+}
+function renderPosts(){
+  const pub = posts.filter(p=>p.publicado).length;
+  $('blog-sub').textContent = posts.length ? `${pub} publicada${pub===1?'':'s'} · ${posts.length-pub} borrador${posts.length-pub===1?'':'es'}` : 'Todavía no hay notas. Arrancá con “+ Nota”.';
+  if(!posts.length){ $('blog-table').innerHTML='<tr><td colspan="6" class="loading">Sin notas todavía.</td></tr>'; return; }
+  $('blog-table').innerHTML = posts.map(p=>`<tr>
+    <td class="hide-sm">${p.portada?`<img class="thumb" src="${esc(p.portada)}" loading="lazy" alt=""/>`:'<div class="thumb"></div>'}</td>
+    <td><a href="#" class="b-ttl" style="color:inherit;text-decoration:none" onclick="openPost('${p.id}');return false">${esc(p.titulo)}<small>${esc(p.resumen||'')}</small></a></td>
+    <td class="hide-sm">${esc(p.categoria||'')}${p.barrio?' · '+esc(p.barrio):''}</td>
+    <td>${fmtFecha(p.fecha)}</td>
+    <td>${p.publicado?'<span class="badge b-green">Publicada</span>':'<span class="badge b-ink">Borrador</span>'}</td>
+    <td style="white-space:nowrap"><button class="icon-btn" title="Editar" onclick="openPost('${p.id}')">✎</button>
+      ${p.publicado?`<a class="icon-btn" title="Ver en la web" href="${SITE_URL}/nota.html?n=${encodeURIComponent(p.slug)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">↗</a>
+      <button class="icon-btn" title="Copiar link" onclick="copiarLinkPost('${esc(p.slug)}')">🔗</button>`:''}</td></tr>`).join('');
+}
+function copiarLinkPost(slug){
+  const u = `${SITE_URL}/nota.html?n=${encodeURIComponent(slug)}`;
+  (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>showToast('✓ Link copiado')).catch(()=>prompt('Copiá el link:', u));
+}
+function fillSel(id, arr, empty){ $(id).innerHTML=(empty?`<option value="">${empty}</option>`:'')+arr.map(x=>`<option>${esc(x)}</option>`).join(''); }
+function openPost(id=null){
+  editingPost = id ? posts.find(p=>p.id===id) : null; const p = editingPost || {};
+  fillSel('b-categoria', BLOG_CATS); fillSel('b-barrio', BLOG_BARRIOS, '— Ninguno —');
+  $('b-title').textContent = id ? 'Editar nota' : 'Nueva nota';
+  $('b-titulo').value = p.titulo||''; $('b-slug').value = p.slug||''; $('b-slug').dataset.manual = id ? '1' : '';
+  $('b-categoria').value = p.categoria||'Vender'; $('b-barrio').value = p.barrio||'';
+  $('b-fecha').value = p.fecha || hoyISO(); $('b-publicado').value = String(!!p.publicado);
+  $('b-resumen').value = p.resumen||''; $('b-contenido').value = p.contenido||'';
+  bPortada = p.portada||''; pintarPortada(); resCount();
+  $('b-preview').style.display='none'; $('b-contenido').style.display=''; $('b-prev-btn').classList.remove('on'); $('b-prev-btn').textContent='Vista previa';
+  $('b-del').style.display = id ? '' : 'none';
+  $('bmodal').classList.add('open'); setTimeout(()=>$('b-titulo').focus(),50);
+}
+function closePost(){ $('bmodal').classList.remove('open'); editingPost=null; }
+function autoSlug(){ if(!$('b-slug').dataset.manual) $('b-slug').value = slugify($('b-titulo').value); }
+function resCount(){ const n=$('b-resumen').value.length; $('b-res-count').textContent = n ? `${n}/160 ideal` : ''; $('b-res-count').style.color = n>160?'var(--amber)':''; }
+function pintarPortada(){ const c=$('b-cover'); c.style.backgroundImage = bPortada?`url("${bPortada}")`:''; c.classList.toggle('has', !!bPortada); c.querySelector('span').textContent = bPortada ? 'Cambiar foto' : '📷 Elegir foto (horizontal)'; }
+async function subirPortada(file){
+  if(!file) return; const c=$('b-cover'); c.querySelector('span').textContent='Subiendo…';
+  try{
+    const blob = await optimizeImage(file, 1800, 0.82);
+    const path = `blog/${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;
+    const up = await storageUpload(path, blob); if(!up.ok) throw new Error(await up.text());
+    bPortada = `${SUPABASE_URL}/storage/v1/object/public/fotos/${path}`;
+  }catch(e){ console.error(e); showToast('No se pudo subir la foto', true); }
+  pintarPortada();
+}
+function mdWrap(a,b){
+  const t=$('b-contenido'), s=t.selectionStart, e=t.selectionEnd, sel=t.value.slice(s,e)||(a.startsWith('#')?'Subtítulo':'texto');
+  let pre=a; if(a.startsWith('#') && s>0 && t.value[s-1]!=='\n') pre='\n'+a;
+  t.setRangeText(pre+sel+b, s, e, 'end'); t.focus();
+}
+function mdLines(pfx){
+  const t=$('b-contenido'); let s=t.selectionStart, e=t.selectionEnd; s=t.value.lastIndexOf('\n',s-1)+1;
+  const block=t.value.slice(s,e)||'texto'; t.setRangeText(block.split('\n').map(l=>l.trim()?pfx+l.replace(/^([-•*]|>)\s*/,''):l).join('\n'), s, e, 'end'); t.focus();
+}
+function mdLink(){
+  const u=prompt('Pegá el link (por ejemplo https://sandraarano.com.ar/tasacion-belgrano.html):'); if(!u) return;
+  const t=$('b-contenido'), s=t.selectionStart, e=t.selectionEnd, sel=t.value.slice(s,e)||'texto del link';
+  t.setRangeText(`[${sel}](${u.trim()})`, s, e, 'end'); t.focus();
+}
+function togglePreview(){
+  const on = $('b-preview').style.display==='none';
+  if(on) $('b-preview').innerHTML = mdToHtml($('b-contenido').value) || '<p class="muted">Todavía no escribiste nada.</p>';
+  $('b-preview').style.display = on?'':'none'; $('b-contenido').style.display = on?'none':'';
+  $('b-prev-btn').classList.toggle('on', on); $('b-prev-btn').textContent = on ? 'Seguir escribiendo' : 'Vista previa';
+}
+async function savePost(){
+  const data = {
+    titulo: $('b-titulo').value.trim(), slug: slugify($('b-slug').value || $('b-titulo').value),
+    categoria: $('b-categoria').value, barrio: $('b-barrio').value || null, fecha: $('b-fecha').value || hoyISO(),
+    publicado: $('b-publicado').value==='true', resumen: $('b-resumen').value.trim() || null,
+    contenido: $('b-contenido').value, portada: bPortada || null, updated_at: new Date().toISOString()
+  };
+  if(!data.titulo){ showToast('Falta el título', true); $('b-titulo').focus(); return; }
+  if(!data.slug){ showToast('Falta la dirección de la nota', true); return; }
+  if(data.publicado && !data.contenido.trim()){ showToast('La nota está vacía: guardala como borrador', true); return; }
+  const btn=$('b-save'); btn.disabled=true; btn.textContent='Guardando…';
+  try{
+    if(editingPost) await apiJSON(`/rest/v1/posts?id=eq.${editingPost.id}`, {method:'PATCH', headers:{Prefer:'return=representation'}, body:JSON.stringify(data)});
+    else await apiJSON('/rest/v1/posts', {method:'POST', headers:{Prefer:'return=representation'}, body:JSON.stringify(data)});
+    showToast(data.publicado ? '✓ Nota publicada' : '✓ Borrador guardado'); closePost(); loadPosts();
+  }catch(e){
+    showToast(/duplicate|23505|unique/i.test(e.message||'') ? 'Ya hay otra nota con esa dirección: cambiala' : 'No se pudo guardar: '+(e.message||'').slice(0,90), true);
+  }
+  btn.disabled=false; btn.textContent='Guardar';
+}
+async function deletePost(){
+  if(!editingPost || !confirm(`¿Eliminar la nota “${editingPost.titulo}”? No se puede deshacer.`)) return;
+  try{ await apiJSON(`/rest/v1/posts?id=eq.${editingPost.id}`, {method:'DELETE'}); showToast('Nota eliminada'); closePost(); loadPosts(); }
+  catch(e){ showToast('No se pudo eliminar', true); }
+}
+function descargarSitemapBlog(){
+  const pub = posts.filter(p=>p.publicado);
+  if(!pub.length){ showToast('No hay notas publicadas todavía', true); return; }
+  const urls = [`  <url><loc>${SITE_URL}/blog.html</loc><changefreq>weekly</changefreq></url>`]
+    .concat(pub.map(p=>`  <url><loc>${SITE_URL}/nota.html?n=${encodeURIComponent(p.slug)}</loc><lastmod>${(p.updated_at||p.fecha||'').slice(0,10)}</lastmod></url>`));
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([xml],{type:'application/xml'})); a.download='sitemap-blog.xml'; a.click();
+  showToast('Subí sitemap-blog.xml a GitHub junto con la web');
+}
+
+// =====================================================================
 //  ARRANQUE
 // =====================================================================
-document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ if($('cmodal').classList.contains('open')) closeContacto(); else if($('modal').classList.contains('open')) closeModal(); } });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ if($('bmodal').classList.contains('open')) closePost(); else if($('cmodal').classList.contains('open')) closeContacto(); else if($('modal').classList.contains('open')) closeModal(); } });
 buildNav();
 if(session?.refresh_token){
   refreshSession().then(startApp).catch(()=>forceLogout());

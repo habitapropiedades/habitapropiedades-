@@ -1017,6 +1017,69 @@ body{font-variant-numeric:lining-nums}
 .px-mbar b{font-family:'Montserrat',sans-serif;font-weight:600;font-size:1.15rem}
 @media(max-width:760px){.stat-n{font-size:1.7rem}.sv-n{font-size:2.1rem}.tas-range{font-size:1.6rem}.px-price{font-size:1.8rem}}
 </style>
+<style>
+/* ===== TASADOR · versión fina ===== */
+#tasador .tas-wrap{gap:48px}
+#tasador .tas-form{background:#fff;border:1px solid var(--mist);border-top:2px solid var(--gold);border-radius:0;padding:40px 44px 38px}
+.tas-sec{display:flex;align-items:baseline;gap:12px;font-size:.62rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);margin:0 0 20px;padding-bottom:10px;border-bottom:1px solid var(--mist)}
+.tas-sec span{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:1.15rem;letter-spacing:0;color:var(--gold)}
+.tas-sec:not(:first-child){margin-top:34px}
+#tasador .tas-row{gap:22px 28px;margin-bottom:20px}
+#tasador .tas-field label{font-size:.6rem;font-weight:600;letter-spacing:.16em;color:var(--warm);margin-bottom:2px}
+#tasador .tas-field select,#tasador .tas-field input{border:none;border-bottom:1px solid #cdc3b0;border-radius:0;background:transparent;padding:9px 0 10px;font-size:.92rem;font-weight:500;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+#tasador .tas-field input::placeholder{color:rgba(44,44,44,.32);font-weight:400}
+#tasador .tas-field select{-webkit-appearance:none;appearance:none;padding-right:22px;cursor:pointer;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238B7355' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 2px center}
+#tasador .tas-field select:focus,#tasador .tas-field input:focus{border-bottom-color:var(--gold);box-shadow:0 1px 0 var(--gold)}
+#tasador .tas-field input[type=number]{-moz-appearance:textfield}
+#tasador .tas-field input::-webkit-outer-spin-button,#tasador .tas-field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#tasador .tas-checks{gap:10px;margin:6px 0 28px}
+#tasador .tas-check{gap:10px;padding:11px 18px 11px 14px;border:1px solid #cdc3b0;font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--warm);transition:border-color .2s,color .2s,background .2s;user-select:none}
+#tasador .tas-check input{-webkit-appearance:none;appearance:none;width:12px;height:12px;margin:0;border:1px solid currentColor;border-radius:0;display:grid;place-content:center;cursor:pointer}
+#tasador .tas-check input::before{content:'';width:6px;height:6px;background:var(--gold);transform:scale(0);transition:transform .15s}
+#tasador .tas-check input:checked::before{transform:scale(1)}
+#tasador .tas-check:hover{border-color:var(--gold)}
+#tasador .tas-check:has(input:checked){border-color:var(--gold);color:var(--gold);background:rgba(139,26,43,.035)}
+#tasador .tas-err{font-size:.76rem;font-weight:500}
+#tasador .tas-submit{background:var(--gold);color:var(--white);border:none;border-radius:0;padding:19px 20px;font-size:.68rem;letter-spacing:.24em;transform:none}
+#tasador .tas-submit:hover{background:#6f1422;transform:none}
+#tasador .tas-result{position:sticky;top:110px;background:#1d0b0f;border-radius:0;padding:52px 46px;min-height:520px}
+#tasador .tas-result::before{inset:14px;border:1px solid rgba(240,235,224,.13);background:none}
+.tas-empty-ico{opacity:1!important;margin:0 auto 22px!important;width:46px;height:46px}
+.tas-empty-ico svg{width:46px;height:46px;fill:none;stroke:#e7b9bf;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.tas-empty-t{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:2.2rem;line-height:1.1;color:#f0ebe0;margin-bottom:16px}
+.tas-empty-t em{font-style:italic;color:#e7b9bf}
+#tasador .tas-result-empty p{max-width:320px;margin:0 auto;font-size:.86rem;line-height:1.7;color:rgba(240,235,224,.55)}
+#tasador .tas-eyebrow{color:#e7b9bf;letter-spacing:.26em;font-size:.62rem;margin-bottom:14px}
+#tasador .tas-range{font-family:'Montserrat',sans-serif;font-weight:400;font-size:2rem;letter-spacing:.01em;font-variant-numeric:tabular-nums;color:#f7f2e8;padding-bottom:20px;margin-bottom:14px;border-bottom:1px solid rgba(240,235,224,.14)}
+#tasador .tas-permeter{font-size:.74rem;letter-spacing:.04em;color:rgba(240,235,224,.5);margin-bottom:24px}
+#tasador .tas-summary{gap:6px;margin-bottom:24px}
+#tasador .tas-summary span{border-radius:0;border-color:rgba(240,235,224,.16);font-size:.66rem;letter-spacing:.06em;padding:6px 10px;color:rgba(240,235,224,.72)}
+#tasador .tas-disclaimer{font-size:.68rem;color:rgba(240,235,224,.38);margin-bottom:24px}
+#tasador .tas-wa{background:#f0ebe0!important;color:#1d0b0f;border-radius:0;padding:17px;font-size:.66rem;letter-spacing:.22em}
+#tasador .tas-wa:hover{background:#fff!important}
+#tasador .tas-callback{position:relative;z-index:1;background:transparent;border:none;border-top:1px solid rgba(240,235,224,.14);border-radius:0;padding:22px 0 0;margin-top:26px}
+#tasador .tas-callback-title{color:#f0ebe0;font-size:.84rem;font-weight:600;letter-spacing:.02em}
+#tasador .tas-callback-sub{color:rgba(240,235,224,.55);opacity:1;font-size:.8rem}
+#tasador .tas-callback-row{gap:12px}
+#tasador .tas-callback-row .pr-filter-input{background:transparent;border:none;border-bottom:1px solid rgba(240,235,224,.3);border-radius:0;color:#f7f2e8;padding:10px 0;font-size:.9rem}
+#tasador .tas-callback-row .pr-filter-input::placeholder{color:rgba(240,235,224,.35)}
+#tasador .tas-callback-row .pr-filter-input:focus{border-bottom-color:#e7b9bf}
+#tasador .tas-callback-btn{background:transparent;border:1px solid rgba(240,235,224,.5);border-radius:0;color:#f0ebe0;padding:0 22px;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase}
+#tasador .tas-callback-btn:hover{background:#f0ebe0;color:#1d0b0f}
+#tasador .tas-callback-err{color:#e7b9bf}
+#tasador .tas-callback-sent{color:#a9d3b4}
+@media(max-width:900px){#tasador .tas-result{position:relative;top:auto;min-height:0}}
+@media(max-width:760px){
+  #tasador .tas-form{padding:26px 20px 24px}
+  #tasador .tas-row{gap:16px 16px;margin-bottom:16px}
+  .tas-sec:not(:first-child){margin-top:26px}
+  #tasador .tas-field label{font-size:.56rem;letter-spacing:.1em}
+  #tasador .tas-checks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  #tasador .tas-check{justify-content:center;padding:11px 6px;font-size:.62rem;letter-spacing:.06em;gap:7px}
+  #tasador .tas-result{padding:38px 26px}
+  #tasador .tas-range{font-size:1.18rem;white-space:nowrap}
+}
+</style>
 </head>
 <body>
 
@@ -1033,6 +1096,7 @@ body{font-variant-numeric:lining-nums}
     <li><a href="#propiedades">Propiedades</a></li>
     <li><a href="#testimonios">Testimonios</a></li>
     <li><a href="#faq">Preguntas</a></li>
+    <li><a href="blog.html">Blog</a></li>
     <li class="nav-inv-li inv-gate"><a href="inversiones.html">Inversiones ✦</a></li>
     <li class="nav-mob-li"><a href="#contacto">Contacto</a></li>
   </ul>
@@ -1163,6 +1227,7 @@ body{font-variant-numeric:lining-nums}
 
   <div class="tas-wrap">
     <form class="tas-form reveal" id="tas-form" onsubmit="return false;">
+      <div class="tas-sec"><span>01</span>La propiedad</div>
       <div class="tas-row">
         <div class="tas-field">
           <label>Tipo de propiedad</label>
@@ -1208,6 +1273,7 @@ body{font-variant-numeric:lining-nums}
           </select>
         </div>
       </div>
+      <div class="tas-sec"><span>02</span>Superficie y estado</div>
       <div class="tas-row">
         <div class="tas-field">
           <label>Superficie total (m²)</label>
@@ -1238,6 +1304,7 @@ body{font-variant-numeric:lining-nums}
           </select>
         </div>
       </div>
+      <div class="tas-sec"><span>03</span>Distribución y extras</div>
       <div class="tas-row tas-row-3">
         <div class="tas-field">
           <label>Ambientes</label>
@@ -1284,8 +1351,9 @@ body{font-variant-numeric:lining-nums}
 
     <div class="tas-result reveal d1">
       <div class="tas-result-empty" id="tas-empty">
-        <div class="tas-empty-ico">🏠</div>
-        <p>Completá el formulario y hacé clic en "Calcular valor estimado" para ver el rango orientativo.</p>
+        <div class="tas-empty-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22L24 9l16 13"/><path d="M12 19v20h24V19"/><path d="M20 39V28h8v11"/></svg></div>
+        <div class="tas-empty-t">Tu valor estimado,<br/><em>en segundos</em></div>
+        <p>Completá los datos de la propiedad y calculá un rango orientativo según los precios de mercado del barrio.</p>
       </div>
       <div id="tas-result-body" style="display:none">
         <div class="tas-eyebrow">Valor estimado</div>
@@ -1293,7 +1361,7 @@ body{font-variant-numeric:lining-nums}
         <div class="tas-permeter" id="tas-permeter"></div>
         <div class="tas-summary" id="tas-summary"></div>
         <p class="tas-disclaimer">Estimación orientativa calculada con datos públicos de precios de publicación por barrio (IDECBA/GCBA, 1er trimestre 2026). No reemplaza una tasación profesional presencial.</p>
-        <a href="#" target="_blank" class="pd-btn-wa tas-wa" id="tas-wa-btn">💬 Pedir tasación profesional exacta</a>
+        <a href="#" target="_blank" class="pd-btn-wa tas-wa" id="tas-wa-btn">Pedir tasación profesional</a>
         <div class="tas-callback">
           <div class="tas-callback-title">¿Preferís que te contactemos nosotros?</div>
           <p class="tas-callback-sub">Dejanos tu WhatsApp y te llamamos para coordinar la tasación.</p>
@@ -1518,6 +1586,7 @@ body{font-variant-numeric:lining-nums}
     <li><a href="#testimonios">Testimonios</a></li>
     <li class="inv-gate"><a href="inversiones.html">Inversiones</a></li>
     <li><a href="#faq">Preguntas</a></li>
+    <li><a href="blog.html">Blog</a></li>
     <li><a href="#contacto">Contacto</a></li>
   </ul>
   <div class="f-copy">© 2026 Sandra Arano Negocios Inmobiliarios · Villa Urquiza · CABA · Matrícula CUCICBA N° <span id="f-matricula">COMPLETAR</span></div>
@@ -2555,6 +2624,7 @@ function calcularTasacion() {
   if (m2Descub > 0) precio += baseM2 * m2Descub * TASADOR_DESCUBIERTO_FACTOR;
   if (cochera) precio += TASADOR_COCHERA_USD;
   precio *= TASADOR_CALIBRACION;
+  precio *= 0.96; // ajuste final: -4% (los resultados daban levemente inflados)
 
   const bajo = Math.round(precio * 0.96 / 500) * 500;
   const alto = Math.round(precio * 1.04 / 500) * 500;
