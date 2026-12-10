@@ -1080,6 +1080,39 @@ body{font-variant-numeric:lining-nums}
   #tasador .tas-range{font-size:1.18rem;white-space:nowrap}
 }
 </style>
+<style>
+/* ===== TASADOR · alturas iguales + letras más grandes ===== */
+#tasador .tas-wrap{align-items:stretch;grid-template-columns:1fr 1fr}
+#tasador .tas-result{position:relative;top:auto;min-height:0;height:auto;justify-content:center}
+.tas-sec{font-size:.72rem;font-weight:700;letter-spacing:.2em}
+.tas-sec span{font-size:1.3rem;font-weight:500}
+#tasador .tas-field label{font-size:.68rem;font-weight:700;letter-spacing:.13em;color:#7a6449}
+#tasador .tas-field select,#tasador .tas-field input{font-size:1.02rem;font-weight:500;padding:10px 0 11px}
+#tasador .tas-field input::placeholder{color:rgba(44,44,44,.4)}
+#tasador .tas-check{font-size:.8rem;font-weight:700;letter-spacing:.1em}
+#tasador .tas-err{font-size:.84rem;font-weight:600}
+#tasador .tas-submit{font-size:.76rem;font-weight:700;letter-spacing:.22em}
+.tas-empty-t{font-size:2.5rem;font-weight:400}
+#tasador .tas-result-empty p{font-size:.98rem;font-weight:500;color:rgba(240,235,224,.68);max-width:360px}
+#tasador .tas-eyebrow{font-size:.72rem;font-weight:700}
+#tasador .tas-range{font-size:clamp(1.5rem,2.05vw,2.3rem);font-weight:500;white-space:nowrap}
+#tasador .tas-permeter{font-size:.86rem;font-weight:500;color:rgba(240,235,224,.66)}
+#tasador .tas-summary span{font-size:.76rem;font-weight:500;color:rgba(240,235,224,.82);padding:7px 11px}
+#tasador .tas-disclaimer{font-size:.78rem;font-weight:500;color:rgba(240,235,224,.5)}
+#tasador .tas-wa{font-size:.74rem;font-weight:700;padding:18px}
+#tasador .tas-callback-title{font-size:.98rem;font-weight:700}
+#tasador .tas-callback-sub{font-size:.88rem;font-weight:500;color:rgba(240,235,224,.66)}
+#tasador .tas-callback-row .pr-filter-input{font-size:1rem;font-weight:500}
+#tasador .tas-callback-btn{font-size:.72rem;font-weight:700}
+@media(max-width:900px){#tasador .tas-wrap{align-items:start}}
+@media(max-width:760px){
+  #tasador .tas-field label{font-size:.6rem;letter-spacing:.08em}
+  #tasador .tas-field select,#tasador .tas-field input{font-size:.98rem}
+  #tasador .tas-check{font-size:.68rem;letter-spacing:.05em}
+  #tasador .tas-range{font-size:1.3rem}
+  .tas-empty-t{font-size:2rem}
+}
+</style>
 </head>
 <body>
 
