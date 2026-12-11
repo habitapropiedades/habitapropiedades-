@@ -192,7 +192,7 @@ body{background:#120709;color:#f0ebe0}
   </div>
   <div class="tile"><img src="img/inversiones/caseros-terraza.webp" alt=""/><span class="t-cap">LATE · San Telmo</span></div>
   <div class="tile"><img src="img/inversiones/aguilar-sum.webp" alt=""/><span class="t-cap">Aguilar Place · Belgrano</span></div>
-  <div class="tile"><img src="img/inversiones/moldes-fogonero.webp" alt=""/><span class="t-cap">MII Moldes · Belgrano</span></div>
+  <div class="tile"><img src="img/inversiones/moldes-fogonero.webp" alt=""/><span class="t-cap">Pre-pozo · Belgrano</span></div>
   <div class="tile"><img src="img/inversiones/nicaragua-balcones.webp" alt=""/><span class="t-cap">ENE · Palermo</span></div>
 </section>
 <div class="bar" id="proyectos"><h2 class="serif">Proyectos</h2><div class="flt" id="flt"></div></div>
@@ -250,6 +250,8 @@ body{background:#120709;color:#f0ebe0}
 // DATOS — para sumar, sacar o editar un proyecto, modificá esta lista.
 // img / gal: archivos de img/inversiones/ (sin extensión). img:null = portada tipográfica.
 // Los precios NO se publican: se envían por WhatsApp a quien pide la ficha.
+// m2desde: valor de referencia opcional (ej. 2400 → "2 ambientes desde USD 2.400/m²"). Nunca poner piso ni unidad exacta.
+// Proyectos de terceros: sin nombre comercial, sin altura exacta y sin foto/mapa que ubique el lote.
 // =====================================================================
 const WA = '5491166706169';
 const ETAPAS = [
@@ -282,11 +284,11 @@ const PROYECTOS = [
     linea:'2 amb · 71 m²', pago:'Contado',
     desc:'Dos ambientes pasantes con balcones verdes y parrilla propia.',
     datos:[['Disponibles','2 ambientes'],['Superficie','71 m²'],['Pago','Contado'],['Entrega','A estrenar']] },
-  { id:'vidal-2697', etapa:'pozo', nombre:'Vidal 2697', barrio:'Belgrano', ubic:'Vidal 2697',
+  { id:'oportunidad-vidal', etapa:'pozo', nombre:'Oportunidad en Vidal y Rivera', barrio:'Belgrano', ubic:'Vidal y Rivera',
     img:'vidal-fachada', gal:['vidal-acceso','vidal-living','vidal-comedor','vidal-living-2','vidal-azotea','vidal-obra'],
-    linea:'2 y 3 amb · 72 a 83 m²', pago:'30% + 30 cuotas',
-    desc:'Diez pisos con spa, gimnasio y solarium en la azotea.',
-    datos:[['Disponibles','2 y 3 ambientes'],['Superficies','72 a 83 m²'],['Pago','30% + 30 cuotas'],['Etapa','En obra']] },
+    linea:'2 y 3 amb · 72 a 83 m²', pago:'30% + 30 cuotas', m2desde:null,
+    desc:'Edificio en obra con spa, gimnasio y solarium en la azotea.',
+    datos:[['Tipologías','2 y 3 ambientes'],['Superficies','72 a 83 m²'],['Pago','30% + 30 cuotas'],['Etapa','En obra']] },
   { id:'dorrego-place', etapa:'terminado', nombre:'Dorrego Place', barrio:'Colegiales', ubic:'Av. Dorrego 1511',
     img:'dorrego-esquina', gal:['dorrego-fachada','dorrego-living','dorrego-cocina','dorrego-dormitorio','dorrego-terraza','dorrego-balcon','dorrego-sum','dorrego-gym','dorrego-rooftop'], entrega:'Diciembre 2026',
     linea:'1 y 2 amb · 33 a 122 m²', pago:'Contado',
@@ -297,22 +299,22 @@ const PROYECTOS = [
     linea:'2 y 3 amb · 49 a 79 m²', pago:'50% + 12 cuotas',
     desc:'Unidades al frente y rooftop con piscina y solarium.',
     datos:[['Tipologías','2 y 3 ambientes'],['Superficies','49 a 79 m²'],['Pago','50% + 12 cuotas'],['Entrega','Agosto 2027']] },
-  { id:'cramer-2848', etapa:'pozo', nombre:'Crámer 2848', barrio:'Belgrano', ubic:'Av. Crámer, entre Ugarte y Congreso',
+  { id:'oportunidad-cramer', etapa:'pozo', nombre:'Oportunidad en Crámer y Congreso', barrio:'Belgrano', ubic:'Crámer y Congreso',
     img:'cramer-render', gal:['cramer-lote'],
-    linea:'2 amb · 51 m²', pago:'30% + 30 cuotas',
-    desc:'Edificio de 12 pisos con terraza sobre Av. Crámer.',
-    datos:[['Disponibles','2 ambientes'],['Superficie','51 m²'],['Pago','30% + 30 cuotas'],['Etapa','En obra']] },
-  { id:'mii-moldes', etapa:'prepozo', nombre:'MII Moldes', barrio:'Belgrano', ubic:'Moldes, entre Rivera y Roosevelt',
-    img:'moldes-fachada', gal:['moldes-rooftop','moldes-fogonero','moldes-living','moldes-living-2','moldes-cocina'], linea:'1 y 3 amb · 38 a 79 m²', pago:'30% + 36 cuotas',
+    linea:'2 amb · desde 51 m²', pago:'30% + 30 cuotas', m2desde:null,
+    desc:'Edificio en obra con terraza, a pasos de Av. Congreso.',
+    datos:[['Tipologías','2 ambientes'],['Superficies','Desde 51 m²'],['Pago','30% + 30 cuotas'],['Etapa','En obra']] },
+  { id:'oportunidad-moldes', etapa:'prepozo', nombre:'Oportunidad en Moldes y Roosevelt', barrio:'Belgrano', ubic:'Moldes y Roosevelt',
+    img:'moldes-fachada', gal:['moldes-rooftop','moldes-fogonero','moldes-living','moldes-living-2','moldes-cocina'], linea:'1 y 3 amb · 38 a 79 m²', pago:'30% + 36 cuotas', m2desde:null,
     desc:'Edificio boutique en zona residencial de Belgrano. Aprobación de planos en trámite.',
     datos:[['Tipologías','1 y 3 ambientes'],['Superficies','38 a 79 m²'],['Pago','30% + 36 cuotas'],['Etapa','Pre-pozo']] },
-  { id:'terreno-chacarita', etapa:'terreno', nombre:'Terreno', barrio:'Chacarita', ubic:'Céspedes, entre Forest y Charlone',
-    img:'terreno-chacarita', gal:[], linea:'Desde 20% · ≈ 50 m² a recibir', pago:'Participación',
+  { id:'oportunidad-chacarita', etapa:'terreno', nombre:'Oportunidad en Chacarita', sub:'Invertir en lote', barrio:'Chacarita', ubic:'Ubicación exacta en la ficha completa',
+    img:null, gal:[], linea:'Desde 20% · ≈ 50 m² a recibir', pago:'Participación',
     desc:'Lote escriturado, destinado a un edificio de 9 pisos. Tu participación en el terreno se convierte en m² construidos mediante canje.',
     datos:[['Participación','Desde 20% del lote'],['M² a recibir','≈ 50 m² (estimado)'],['Proyecto','9 pisos'],['Estado','Escriturado']] },
-  { id:'terreno-coghlan', etapa:'terreno', nombre:'Terreno', barrio:'Coghlan', ubic:'Esquina Rivera y Freire',
-    img:'terreno-coghlan', gal:[], linea:'Desde 10% · 70 a 75 m² a recibir', pago:'Participación',
-    desc:'Lote en esquina, destinado a un edificio de 10 pisos. Tu participación en el terreno se convierte en m² construidos mediante canje.',
+  { id:'oportunidad-coghlan', etapa:'terreno', nombre:'Oportunidad en Coghlan', sub:'Invertir en lote', barrio:'Coghlan', ubic:'Ubicación exacta en la ficha completa',
+    img:null, gal:[], linea:'Desde 10% · 70 a 75 m² a recibir', pago:'Participación',
+    desc:'Lote destinado a un edificio de 10 pisos. Tu participación en el terreno se convierte en m² construidos mediante canje.',
     datos:[['Participación','Desde 10% del lote'],['M² a recibir','70 a 75 m² (estimado)'],['Frente','20 m'],['Proyecto','10 pisos']] }
 ];
 
@@ -323,7 +325,8 @@ const $id = id => document.getElementById(id);
 let filtro = 'all';
 function typoCover(p){ const e = etapaById[p.etapa]; return `<div class="typo t-${p.etapa}"><span class="typo-n">${e.n}</span><span class="typo-big">${p.barrio}</span><span class="typo-sm">${e.nombre}</span></div>`; }
 function media(p, n){ return (n || p.img) ? `<img src="${imgUrl(n || p.img)}" alt="${p.nombre} · ${p.barrio}" loading="lazy"/>` : typoCover(p); }
-function meta(p){ return p.entrega || p.pago; }
+function fmtUsd(n){ return 'USD ' + Number(n).toLocaleString('es-AR'); }
+function meta(p){ return p.m2desde ? 'Desde ' + fmtUsd(p.m2desde) + '/m²' : (p.entrega || p.pago); }
 function lista(){ return PROYECTOS.filter(p => filtro === 'all' || p.etapa === filtro); }
 function setFiltro(id){ filtro = id; if (window.render) render(); }
 
@@ -333,16 +336,16 @@ function openDetail(id){
   const p = PROYECTOS.find(x => x.id === id); if (!p) return; dP = p;
   dGal = p.img ? [p.img, ...(p.gal || [])] : [null]; dIdx = 0;
   const e = etapaById[p.etapa];
-  const waMsg = `Hola! Vi ${p.nombre} (${p.barrio}) en la web y me gustaría recibir la ficha con precios y condiciones.`;
+  const waMsg = `Hola! Vi "${p.nombre}" (${etapaById[p.etapa].nombre} · ${p.barrio}) en la web y me gustaría recibir la ficha completa con precios y condiciones.`;
   $id('d-body').innerHTML = `
     <div class="d-stage">${e.nombre}</div>
     <h3 class="d-name">${p.nombre}</h3>
     <div class="d-loc">${p.barrio} · ${p.ubic}</div>
     <p class="d-desc">${p.desc}</p>
-    <dl class="d-data">${p.datos.map(d => `<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('')}</dl>
+    <dl class="d-data">${(p.m2desde ? [['Valor del m²', 'Desde ' + fmtUsd(p.m2desde)]] : []).concat(p.datos).map(d => `<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('')}</dl>
     <button class="d-btn d-main" type="button" onclick="closeOv('ov-detail');openLead('${p.id}')">Pedir ficha completa</button>
     <a class="d-btn d-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(waMsg)}">Consultar por WhatsApp</a>
-    <p class="d-note">${p.etapa === 'terreno' || p.etapa === 'prepozo' ? 'Etapa temprana: superficies y m² a recibir estimados.' : 'Imágenes ilustrativas · superficies aproximadas.'}</p>`;
+    <p class="d-note">${p.etapa === 'terreno' ? 'Oportunidad fuera de portales: la ubicación exacta, el precio y las condiciones se envían con la ficha completa. M² a recibir estimados.' : p.etapa === 'prepozo' ? 'Etapa temprana: superficies estimadas. Ubicación exacta, precios y condiciones en la ficha completa.' : 'Imágenes ilustrativas · superficies aproximadas.'}</p>`;
   drawGal(); openOv('ov-detail');
   if (window.saTrack) window.saTrack('ver_inversion', { detalle: p.id });
 }
@@ -356,7 +359,7 @@ function galStep(s){ dIdx = (dIdx + s + dGal.length) % dGal.length; drawGal(); }
 // ---- Lead ----
 function openLead(id){
   const sel = $id('l-proy');
-  sel.innerHTML = `<option value="">Quiero que me asesoren</option>` + ETAPAS.map(e => `<optgroup label="${e.nombre}">${PROYECTOS.filter(p => p.etapa === e.id).map(p => `<option value="${p.id}">${p.nombre} · ${p.barrio}</option>`).join('')}</optgroup>`).join('');
+  sel.innerHTML = `<option value="">Quiero que me asesoren</option>` + ETAPAS.map(e => `<optgroup label="${e.nombre}">${PROYECTOS.filter(p => p.etapa === e.id).map(p => `<option value="${p.id}">${p.nombre.indexOf(p.barrio) >= 0 ? p.nombre : p.nombre + ' · ' + p.barrio}</option>`).join('')}</optgroup>`).join('');
   sel.value = id || '';
   const p = PROYECTOS.find(x => x.id === id);
   $id('l-title').textContent = p ? p.nombre : 'Hablemos';
@@ -415,7 +418,7 @@ function render(){
   $id('grid').innerHTML = lista().map((p,i)=>`
     <article class="bx ${SIZES[i % SIZES.length]} rv" onclick="openDetail('${p.id}')">
       ${media(p)}
-      <div class="ov2"><span class="st">${etapaById[p.etapa].nombre}</span><h3>${p.nombre}</h3><div class="sub">${p.barrio} · ${meta(p)}</div></div>
+      <div class="ov2"><span class="st">${etapaById[p.etapa].nombre}</span><h3>${p.nombre}</h3><div class="sub">${p.sub ? p.sub + ' · ' + meta(p) : p.barrio + ' · ' + meta(p)}</div></div>
     </article>`).join('');
   if (window.observeRv) observeRv();
 }
