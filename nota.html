@@ -104,6 +104,22 @@ a{color:inherit;text-decoration:none}
 .nf b{display:block;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:2.4rem;color:var(--ink);margin-bottom:10px}
 .ld{max-width:780px;margin:0 auto;padding:90px 28px}.ld div{height:22px;margin-bottom:16px;background:var(--cream2);border-radius:2px}
 @media(max-width:860px){.rel-g{grid-template-columns:1fr 1fr}}
+.body .cifra{margin:34px 0;background:#5C1620;color:var(--cream);padding:30px 36px;display:flex;align-items:center;justify-content:space-between;gap:26px}
+.body .cifra .tx{flex:1;min-width:0}
+.body .cifra small{display:block;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--rose);margin-bottom:8px;line-height:1.4}
+.body .cifra span{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.75rem;line-height:1.2;color:var(--cream)}
+.body .cifra strong{color:inherit}
+.body .cifra .n{font-weight:600;font-size:3.1rem;letter-spacing:-.02em;line-height:1;white-space:nowrap;color:var(--cream);font-variant-numeric:lining-nums}
+.body .cifra .n i{font-style:normal;font-weight:400;font-size:.45em;margin:0 .2em;opacity:.85}
+.body .tw{margin:6px 0 26px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.body .tabla{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--mist);font-size:.98rem;line-height:1.5}
+.body .tabla th{text-align:left;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--warm);padding:13px 20px;border-bottom:1.5px solid var(--ink)}
+.body .tabla td{padding:12px 20px;border-bottom:1px solid var(--mist);vertical-align:top}
+.body .tabla .r{text-align:right;white-space:nowrap;font-variant-numeric:lining-nums}
+.body .tabla tbody tr:last-child td{border-bottom:0}
+.body .tabla tr.tot td{font-weight:700;color:var(--gold);border-top:1px solid var(--mist)}
+.body .tabla tr.tot td strong{color:inherit}
+@media(max-width:640px){.body .cifra{flex-direction:column;align-items:flex-start;padding:24px 22px;gap:14px}.body .cifra span{font-size:1.5rem}.body .cifra .n{font-size:2.6rem}.body .tabla{font-size:.92rem}.body .tabla td,.body .tabla th{padding:10px 12px}}
 @media(max-width:640px){.art{padding:40px 20px 20px}.cover{padding:0}.body{padding:32px 20px 10px;font-size:1.04rem}.body h2{font-size:1.75rem}.box,.share{padding-left:16px;padding-right:16px}.box>div{padding:30px 20px}.rel{padding:44px 16px 70px}.rel-g{grid-template-columns:1fr}}
 </style>
 </head>
@@ -181,19 +197,33 @@ a{color:inherit;text-decoration:none}
     function sz(h){for(var i=0;i<4;i++){var n=h.replace(/\{(sm|md|lg|xl)\}([\s\S]+?)\{\/\1\}/g,'<span class="t-$1">$2</span>');if(n===h)break;h=n}return h.replace(/\{\/?(sm|md|lg|xl)\}/g,'')}
     function inl(t){return sz(esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*(?!\s)(.+?)\*/g,'$1<em>$2</em>')
       .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,function(m,t,u){var ext=/^https?:/i.test(u)&&!/sandraarano\.com\.ar/i.test(u);return '<a href="'+u.replace(/"/g,'%22')+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+t+'</a>'}))}
-    var out='',para=[],list=null;
+    var out='',para=[],list=null,tb=null;
+    function isNum(c){c=String(c||'').replace(/\*\*/g,'').trim();return /\d/.test(c)&&c.length<=30&&!/[a-záéíóúñ]{5,}/i.test(c.replace(/\b(USD|U\$S|ARS|millones|mill[oó]n|mil|por|hasta|desde|entre|aprox|m²|años?|meses|d[ií]as)\b/gi,''))}
+    function ft(){if(!tb)return;var R=tb.r,w=1;R.forEach(function(r){w=Math.max(w,r.length)});
+      var B=tb.h?R.slice(1):R,num=[],hd='',bd='';
+      for(var j=0;j<w;j++){var c=B.map(function(r){return r[j]||''}).filter(Boolean);num[j]=j>0&&c.length>0&&c.every(isNum)}
+      R.forEach(function(r,i){var th=tb.h&&i===0,tg=th?'th':'td',tot=!th&&/^total/i.test(String(r[0]||'').replace(/\*/g,'').trim()),row='<tr'+(tot?' class="tot"':'')+'>';
+        for(var j=0;j<w;j++)row+='<'+tg+(num[j]?' class="r"':'')+'>'+inl(r[j]||'')+'</'+tg+'>';
+        row+='</tr>';if(th)hd+=row;else bd+=row});
+      out+='<div class="tw"><table class="tabla">'+(hd?'<thead>'+hd+'</thead>':'')+'<tbody>'+bd+'</tbody></table></div>';tb=null}
+    function cifra(s){var p=s.split('|').map(function(x){return x.trim()}),n=esc(p[0]||'').replace(/\s(a|al|y|o|hasta|–|-)\s/g,' <i>$1</i> ');
+      return '<aside class="cifra"><div class="tx">'+(p[2]?'<small>'+esc(p[2])+'</small>':'')+(p[1]?'<span>'+inl(p[1])+'</span>':'')+'</div>'+(p[0]?'<div class="n">'+n+'</div>':'')+'</aside>'}
     function fp(){if(para.length){out+='<p>'+para.map(inl).join('<br>')+'</p>';para=[]}}
     function fl(){if(list){out+='<'+list.t+'>'+list.i.map(function(x){return '<li>'+inl(x)+'</li>'}).join('')+'</'+list.t+'>';list=null}}
     String(src||'').replace(/\r/g,'').split('\n').forEach(function(raw){
       var l=raw.trim(),m;
-      if(!l){fp();fl();return}
+      if(!l){fp();fl();ft();return}
+      if(tb&&tb.r.length===1&&!tb.h&&/^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?$/.test(l)){tb.h=true;return}
+      if((m=l.match(/^\|(.*)\|$/))){fp();fl();if(!tb)tb={r:[],h:false};tb.r.push(m[1].split('|').map(function(c){return c.trim()}));return}
+      ft();
+      if((m=l.match(/^\[\[cifra\]\]\s*(.*)$/i))){fp();fl();out+=cifra(m[1]);return}
       if((m=l.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))){fp();fl();out+='<figure><img src="'+esc(m[2])+'" alt="'+esc(m[1])+'" loading="lazy"/></figure>';return}
       if((m=l.match(/^(#{2,3})\s+(.*)$/))){fp();fl();out+='<h'+m[1].length+'>'+inl(m[2])+'</h'+m[1].length+'>';return}
       if((m=l.match(/^>\s?(.*)$/))){fp();fl();out+='<blockquote>'+inl(m[1])+'</blockquote>';return}
       if((m=l.match(/^[-•*]\s+(.*)$/))||(m=l.match(/^\d+[.)]\s+(.*)$/))){fp();var t=/^\d/.test(l)?'ol':'ul';if(!list||list.t!==t){fl();list={t:t,i:[]}}list.i.push(m[1]);return}
       fl();para.push(l);
     });
-    fp();fl();return out;
+    fp();fl();ft();return out;
   }
   function setMeta(sel,attr,val){var el=document.head.querySelector(sel);if(!el){el=document.createElement(sel.indexOf('link')===0?'link':'meta');var mm=sel.match(/\[(\w+)="([^"]+)"\]/);el.setAttribute(mm[1],mm[2]);document.head.appendChild(el)}el.setAttribute(attr,val)}
   var q=new URLSearchParams(location.search),slug=q.get('n')||'';
@@ -208,7 +238,7 @@ a{color:inherit;text-decoration:none}
     .then(function(r){return r.ok?r.json():[]}).catch(function(){return[]})
     .then(function(d){
       var p=d&&d[0];if(!p){notFound();return}
-      var url=SITE+'/nota.html?n='+encodeURIComponent(p.slug),desc=(p.resumen||p.contenido.replace(/\{\/?(sm|md|lg|xl)\}/g,'').replace(/[#*>\[\]()-]/g,' ').replace(/\s+/g,' ')).trim().slice(0,158);
+      var url=SITE+'/nota.html?n='+encodeURIComponent(p.slug),desc=(p.resumen||p.contenido.replace(/\[\[cifra\]\]|\|/g,' ').replace(/\{\/?(sm|md|lg|xl)\}/g,'').replace(/[#*>\[\]()-]/g,' ').replace(/\s+/g,' ')).trim().slice(0,158);
       document.title=p.titulo+' | Sandra Arano Negocios Inmobiliarios';
       setMeta('meta[name="description"]','content',desc);
       setMeta('link[rel="canonical"]','href',url);
@@ -220,7 +250,7 @@ a{color:inherit;text-decoration:none}
       var ld=document.createElement('script');ld.type='application/ld+json';
       ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'BlogPosting',headline:p.titulo,description:desc,image:p.portada||SITE+'/og-image.jpg',datePublished:p.fecha,dateModified:(p.updated_at||p.fecha||'').slice(0,10),mainEntityOfPage:url,author:{'@type':'Person',name:'Sandra Arano'},publisher:{'@type':'RealEstateAgent',name:'Sandra Arano Negocios Inmobiliarios',url:SITE,logo:SITE+'/logo.svg'}});
       document.head.appendChild(ld);
-      var words=String(p.contenido||'').replace(/\{\/?(sm|md|lg|xl)\}/g,' ').replace(/!\[[^\]]*\]\([^)]*\)/g,' ').replace(/\]\([^)]*\)/g,' ').replace(/[#>*\[\]-]/g,' ').trim().split(/\s+/).filter(Boolean).length,mins=Math.max(1,Math.round(words/200));
+      var words=String(p.contenido||'').replace(/\[\[cifra\]\]|\||^\s*:?-{3,}.*$/gm,' ').replace(/\{\/?(sm|md|lg|xl)\}/g,' ').replace(/!\[[^\]]*\]\([^)]*\)/g,' ').replace(/\]\([^)]*\)/g,' ').replace(/[#>*\[\]-]/g,' ').trim().split(/\s+/).filter(Boolean).length,mins=Math.max(1,Math.round(words/200));
       var land=LAND[norm(p.barrio)],bz=p.barrio?esc(p.barrio):'';
       var c2=land&&land[0]?'<a class="c2" href="'+land[0]+'.html">Tasación en '+bz+'</a>':(land&&land[1]?'<a class="c2" href="'+land[1]+'.html">Departamentos en '+bz+'</a>':'<a class="c2" href="index.html#tasador">Probar el tasador online</a>');
       var waTxt=encodeURIComponent('Hola! Leí la nota "'+p.titulo+'" en la web y quisiera hacer una consulta.');
