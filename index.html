@@ -1104,7 +1104,7 @@ body{font-variant-numeric:lining-nums}
 #tasador .tas-callback-sub{font-size:.88rem;font-weight:500;color:rgba(240,235,224,.66)}
 #tasador .tas-callback-row .pr-filter-input{font-size:1rem;font-weight:500}
 #tasador .tas-callback-btn{font-size:.72rem;font-weight:700}
-@media(max-width:900px){#tasador .tas-wrap{align-items:start}}
+@media(max-width:900px){#tasador .tas-wrap{align-items:start;grid-template-columns:1fr}#tasador .tas-range{white-space:normal}}
 @media(max-width:760px){
   #tasador .tas-field label{font-size:.6rem;letter-spacing:.08em}
   #tasador .tas-field select,#tasador .tas-field input{font-size:.98rem}
@@ -1112,6 +1112,7 @@ body{font-variant-numeric:lining-nums}
   #tasador .tas-range{font-size:1.3rem}
   .tas-empty-t{font-size:2rem}
 }
+@media(max-width:420px){#tasador .tas-range{font-size:1.12rem}}
 </style>
 </head>
 <body>
@@ -2587,7 +2588,7 @@ const TASADOR_DESCUBIERTO_FACTOR = 0.35; // m2 descubiertos (balcon/terraza/pati
 const TASADOR_CALIBRACION = 0.86;
 
 function tasadorFmtUSD(n) {
-  return 'USD ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return 'USD\u00a0' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 }
 
 (function(){
