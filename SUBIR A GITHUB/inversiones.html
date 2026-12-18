@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<script>
+/* Inversiones pausada desde el admin: redirige a la portada. Vista previa con ?preview=1 */
+(function(){
+  var d=document.documentElement;
+  if(/[?&]preview=1/.test(location.search)){
+    document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.textContent='Vista previa · esta sección está pausada y no se ve en la web';b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#5C1620;color:#fff;font:600 13px/1 Montserrat,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:12px';document.body.appendChild(b)});
+    return;
+  }
+  var cached=null;try{cached=localStorage.getItem('sa_inv_on')}catch(e){}
+  if(cached!=='1')d.style.visibility='hidden';
+  function off(){try{localStorage.setItem('sa_inv_on','0')}catch(e){}location.replace('index.html')}
+  fetch('https://sszgcvgeovrtlkcphdga.supabase.co/rest/v1/ajustes?clave=eq.inversiones_activa&select=valor',{headers:{apikey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNzemdjdmdlb3ZydGxrY3BoZGdhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2NDU2MDAsImV4cCI6MjA5OTIyMTYwMH0.WZw8ky2e8fb1ratLyaAQir2lqYv0gDhxDwbLVNbXQpc',Authorization:'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNzemdjdmdlb3ZydGxrY3BoZGdhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2NDU2MDAsImV4cCI6MjA5OTIyMTYwMH0.WZw8ky2e8fb1ratLyaAQir2lqYv0gDhxDwbLVNbXQpc'}})
+  .then(function(r){return r.ok?r.json():[]})
+  .then(function(x){if(x&&x[0]&&x[0].valor===true){try{localStorage.setItem('sa_inv_on','1')}catch(e){}d.style.visibility=''}else off()})
+  .catch(function(){if(cached==='1')d.style.visibility='';else off()});
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Inversiones inmobiliarias en CABA | Sandra Arano Negocios Inmobiliarios</title>
+<meta name="description" content="Terrenos, pre-pozo, pozo y unidades a precio terminado en Belgrano, Colegiales, Palermo, San Telmo, Coghlan y Chacarita. Planes en cuotas y asesoramiento personalizado."/>
+<link rel="canonical" href="https://www.sandraarano.com.ar/inversiones.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Inversiones inmobiliarias en CABA | Sandra Arano"/>
+<meta property="og:description" content="Terrenos, pre-pozo, pozo y unidades a precio terminado."/>
+<meta property="og:image" content="https://www.sandraarano.com.ar/img/inversiones/caseros-terraza.webp"/>
+<meta property="og:locale" content="es_AR"/>
+<link rel="icon" type="image/png" href="./favicon.png"/>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5JLSPY8LMT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-5JLSPY8LMT');</script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ===== base compartida ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.serif{font-family:'Cormorant Garamond',serif}
+/* portada tipográfica (proyectos sin foto) */
+.typo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;color:#f0ebe0;background:#4a1520}
+.typo::before{content:'';position:absolute;inset:14px;border:1px solid rgba(240,235,224,.25)}
+.typo.t-terreno{background:#2c1418}.typo.t-prepozo{background:#4a1520}.typo.t-pozo{background:#5C1620}.typo.t-terminado{background:#3a1a1f}
+.typo-n{position:absolute;right:28px;top:20px;font-family:'Cormorant Garamond',serif;font-size:4.4rem;font-weight:300;line-height:1;opacity:.2}
+.typo-big{position:relative;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:2.6rem;line-height:1}
+.typo-sm{position:relative;margin-top:10px;font-size:.62rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
+/* modales */
+.ov{display:none;position:fixed;inset:0;z-index:900;background:rgba(12,5,7,.78);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:24px}
+.ov.open{display:flex}
+.x{position:absolute;top:14px;right:14px;z-index:5;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:#1a0a0e;font-size:1rem;cursor:pointer}
+.dm{position:relative;width:100%;max-width:1120px;max-height:92vh;background:#fdfaf4;display:grid;grid-template-columns:1.5fr 1fr;overflow:hidden;border-radius:2px}
+.d-gal{position:relative;background:#1a0a0e;min-height:560px}
+.d-media{position:absolute;inset:0}
+.d-media img{width:100%;height:100%;object-fit:cover}
+.d-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:none;background:rgba(255,255,255,.88);color:#1a0a0e;font-size:1.6rem;line-height:1;cursor:pointer;z-index:3}
+.d-prev{left:16px}.d-next{right:16px}
+.d-count{position:absolute;left:18px;bottom:16px;z-index:3;color:#fff;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.d-body{padding:52px 40px 34px;overflow-y:auto;color:#2C2C2C}
+.d-stage{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8B1A2B}
+.d-name{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:2.6rem;line-height:1.05;margin:10px 0 6px}
+.d-loc{font-size:.85rem;color:#8B7355}
+.d-desc{font-size:.95rem;line-height:1.7;margin:22px 0}
+.d-data{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;padding:20px 0;border-top:1px solid #ddd8cc;border-bottom:1px solid #ddd8cc;margin-bottom:24px}
+.d-data dt{font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8B7355;margin-bottom:4px}
+.d-data dd{font-size:.92rem;font-weight:600}
+.d-btn{display:flex;align-items:center;justify-content:center;width:100%;padding:16px;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid transparent;cursor:pointer;margin-bottom:10px;transition:background .2s}
+.d-main{background:#8B1A2B;color:#fdfaf4}.d-main:hover{background:#a82535}
+.d-wa{background:transparent;color:#2C2C2C;border-color:#2C2C2C}.d-wa:hover{border-color:#25d366;color:#1a8f47}
+.d-line{background:transparent;border-color:#2C2C2C;color:#2C2C2C}
+.d-note{font-size:.7rem;color:#8B7355;margin-top:8px}
+.lm{position:relative;width:100%;max-width:440px;background:#fdfaf4;padding:48px 36px 32px;border-radius:2px;color:#2C2C2C}
+.l-ey{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8B1A2B}
+.lm h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:2.2rem;line-height:1.1;margin:8px 0 24px}
+.lm input,.lm select{width:100%;padding:14px 2px;border:none;border-bottom:1.5px solid #ddd8cc;background:transparent;font-family:'Montserrat',sans-serif;font-size:.92rem;color:#2C2C2C;outline:none;margin-bottom:10px;border-radius:0}
+.lm input:focus,.lm select:focus{border-bottom-color:#8B1A2B}
+.l-err{color:#a82535;font-size:.8rem;min-height:1.2em;margin:6px 0 10px}
+.l-p{font-size:.9rem;color:#8B7355;margin-bottom:22px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.rv.vis{opacity:1;transform:none}
+@media(max-width:820px){
+  .ov{padding:0}
+  .dm{grid-template-columns:1fr;max-height:100vh;height:100vh;overflow-y:auto;border-radius:0}
+  .d-gal{min-height:52vh}
+  .d-body{padding:30px 22px 28px;overflow:visible}
+  .lm{max-width:none;height:100vh;padding:70px 24px 30px;border-radius:0}
+}
+
+/* cifras alineadas también en títulos con números */
+body{font-variant-numeric:lining-nums}
+
+/* ===== estilo de la variante ===== */
+
+body{background:#120709;color:#f0ebe0}
+.h{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;background:rgba(18,7,9,.82);backdrop-filter:blur(12px)}
+.h-brand{display:flex;align-items:center;gap:12px}
+.h-brand img{height:44px}
+.h-brand span{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem}
+.h nav{display:flex;gap:24px;align-items:center}
+.h nav a,.h nav button{font-size:.66rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(240,235,224,.7);background:none;border:none;cursor:pointer}
+.h nav button{color:#120709;background:#f0ebe0;padding:11px 20px}
+.mosaic{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:100vh;min-height:640px;padding:84px 8px 8px}
+.tile{position:relative;overflow:hidden;background:#2a1015}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img{transform:scale(1.05)}
+.t-title{grid-row:1/3;display:flex;flex-direction:column;justify-content:flex-end;padding:44px;background:#5C1620}
+.t-title h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(3rem,4.6vw,4.7rem);line-height:1}
+.t-title h1 em{font-style:italic;color:#e7b9bf}
+.t-title p{margin:20px 0 32px;font-size:.95rem;color:rgba(240,235,224,.8);max-width:400px;line-height:1.65}
+.t-title a{align-self:flex-start;font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;border:1.5px solid rgba(240,235,224,.6);padding:14px 26px}
+.t-cap{position:absolute;left:16px;bottom:14px;font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:80px 28px 26px;flex-wrap:wrap}
+.bar h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:2.6rem}
+.flt{display:flex;gap:6px;flex-wrap:wrap}
+.flt button{background:none;border:1px solid rgba(240,235,224,.22);color:rgba(240,235,224,.7);padding:10px 18px;border-radius:30px;font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.flt button.on,.flt button:hover{background:#f0ebe0;color:#120709;border-color:#f0ebe0}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:320px;grid-auto-flow:dense;gap:8px;padding:0 8px}
+.bx{position:relative;overflow:hidden;cursor:pointer;background:#2a1015}
+.bx.big{grid-column:span 2;grid-row:span 2}
+.bx.wide{grid-column:span 2}
+.bx.tall{grid-row:span 2}
+.bx img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.bx:hover img{transform:scale(1.05)}
+.bx .ov2{position:absolute;inset:auto 0 0 0;padding:70px 22px 20px;background:linear-gradient(0deg,rgba(10,4,5,.85) 0%,rgba(10,4,5,0) 100%);z-index:2}
+.bx .st{display:inline-block;font-size:.56rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;background:#f0ebe0;color:#120709;padding:5px 9px;margin-bottom:10px}
+.bx h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.9rem;line-height:1}
+.bx.big h3{font-size:2.8rem}
+.bx .sub{margin-top:6px;font-size:.7rem;color:rgba(240,235,224,.75);letter-spacing:.04em}
+.bx .typo{z-index:1}
+.bx .typo-big,.bx .typo-sm{display:none}
+.bar p.bar-sub{max-width:440px;font-size:.86rem;line-height:1.6;color:rgba(240,235,224,.62)}
+.axis{display:flex;align-items:center;gap:16px;margin:0 8px;padding:0 4px 14px;font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#e7b9bf}
+.axis i{flex:1;height:1px;background:linear-gradient(90deg,#e7b9bf,rgba(240,235,224,.18))}
+.axis span:last-child{color:rgba(240,235,224,.55)}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 8px 8px}
+.how article{background:#1d0b0e;display:flex;flex-direction:column;cursor:pointer;transition:background .3s}
+.how article:hover{background:#26100f}
+.how .hf{height:170px;overflow:hidden;position:relative}
+.how .hf img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease;filter:saturate(.9)}
+.how article:hover .hf img{transform:scale(1.05)}
+.how .hf::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(18,7,9,.6),transparent 55%)}
+.how .hf b{z-index:1;position:absolute;left:22px;bottom:14px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:2.6rem;color:#fff;line-height:1;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.how .hb{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.how h4{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.65rem;line-height:1.1}
+.how .hd{font-size:.82rem;line-height:1.6;color:rgba(240,235,224,.68);margin:10px 0 18px;flex:1}
+.how dl{border-top:1px solid rgba(240,235,224,.1)}
+.how dl div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(240,235,224,.1)}
+.how dt{font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(240,235,224,.45);padding-top:3px;flex-shrink:0}
+.how dd{font-size:.8rem;text-align:right;color:#f0ebe0}
+.mt{display:inline-flex;gap:4px;padding-top:5px}
+.mt span{width:18px;height:3px;background:rgba(240,235,224,.16)}
+.mt span.on{background:#e7b9bf}
+.how .hl{margin-top:22px;padding-top:2px;font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e7b9bf;display:flex;justify-content:space-between;align-items:center}
+.how .hl em{font-style:normal;font-size:1rem;transition:transform .3s}
+.how article:hover .hl em{transform:translateX(5px)}
+.cta{margin:8px;padding:90px 28px;background:#5C1620;text-align:center}
+.cta h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.2rem,4.5vw,3.8rem);line-height:1.05;margin-bottom:18px}
+.cta-p{max-width:620px;margin:0 auto 32px;font-size:.95rem;line-height:1.65;color:rgba(240,235,224,.78)}
+.cta h2 em{font-style:italic;color:#e7b9bf}
+.cta button{background:#f0ebe0;color:#120709;border:none;padding:18px 40px;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.ft{padding:50px 28px;text-align:center}
+.ft img{height:62px;margin:0 auto 20px}
+.ft p{font-size:.68rem;color:rgba(240,235,224,.45);line-height:1.8;max-width:760px;margin:0 auto}
+@media(max-width:1000px){.bento{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.axis{margin:0 16px}.how .hf{height:150px}.bar p.bar-sub{font-size:.82rem}}
+@media(max-width:760px){
+  .h{padding:12px 16px}.h nav a{display:none}
+  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto 200px 200px;height:auto;padding-top:76px}
+  .t-title{grid-column:1/3;grid-row:auto;padding:34px 24px;min-height:330px}
+  .bar{padding:56px 16px 20px}
+  .bento{grid-template-columns:1fr;grid-auto-rows:340px}
+  .bx.big,.bx.wide{grid-column:auto;grid-row:auto}
+  .bx.big h3{font-size:2rem}
+  .how{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+<header class="h">
+  <a href="index.html" class="h-brand"><img src="img/inversiones/logo-claro.png" alt="Sandra Arano"/><span>Inversiones</span></a>
+  <nav><a href="index.html">Sitio principal</a><a href="#proyectos">Proyectos</a><button type="button" onclick="openLead()">Contacto</button></nav>
+</header>
+<section class="mosaic">
+  <div class="tile t-title">
+    <h1>Elegí cómo<br/>y en qué etapa<br/><em>invertir</em>.</h1>
+    <p>Descubrí diferentes oportunidades de inversión inmobiliaria, desde la adquisición de terrenos hasta unidades terminadas, con alternativas acordes a tu capital y tus objetivos.</p>
+    <a href="#proyectos">Explorá las oportunidades</a>
+  </div>
+  <div class="tile"><img src="img/inversiones/caseros-terraza.webp" alt=""/><span class="t-cap">LATE · San Telmo</span></div>
+  <div class="tile"><img src="img/inversiones/aguilar-sum.webp" alt=""/><span class="t-cap">Aguilar Place · Belgrano</span></div>
+  <div class="tile"><img src="img/inversiones/moldes-fogonero.webp" alt=""/><span class="t-cap">Pre-pozo · Belgrano</span></div>
+  <div class="tile"><img src="img/inversiones/nicaragua-balcones.webp" alt=""/><span class="t-cap">ENE · Palermo</span></div>
+</section>
+<div class="bar" id="proyectos"><h2 class="serif">Proyectos</h2><div class="flt" id="flt"></div></div>
+<section class="bento" id="grid"></section>
+<div class="bar" id="alternativas"><h2 class="serif">Cuatro alternativas de inversión</h2></div>
+<section class="how" id="how"></section>
+<section class="cta"><h2>Cada inversor tiene <em>objetivos diferentes</em>.</h2><p class="cta-p">Cada alternativa es una inversión independiente, con sus propias oportunidades de valorización, plazos y niveles de riesgo. Te asesoramos para elegir la que mejor se ajuste a tu capital, perfil y horizonte de inversión.</p><button type="button" onclick="openLead()">Hablar con un asesor</button></section>
+<footer class="ft">
+  <a href="index.html" class="ft-logo"><img src="img/inversiones/logo-claro.png" alt="Sandra Arano Negocios Inmobiliarios"/></a>
+  <p>Información orientativa y sujeta a cambios. Imágenes ilustrativas. Ninguna inversión garantiza un retorno específico. Precios a consultar.</p>
+  <p>© 2026 Sandra Arano Negocios Inmobiliarios · Matrícula CUCICBA N° 9980</p>
+</footer>
+<!-- DETALLE -->
+<div class="ov" id="ov-detail" role="dialog" aria-modal="true">
+  <div class="dm">
+    <button class="x" type="button" onclick="closeOv('ov-detail')" aria-label="Cerrar">✕</button>
+    <div class="d-gal">
+      <div class="d-media" id="d-media"></div>
+      <button class="d-nav d-prev" type="button" onclick="galStep(-1)" aria-label="Anterior">‹</button>
+      <button class="d-nav d-next" type="button" onclick="galStep(1)" aria-label="Siguiente">›</button>
+      <span class="d-count" id="d-count"></span>
+    </div>
+    <div class="d-body" id="d-body"></div>
+  </div>
+</div>
+<!-- LEAD -->
+<div class="ov" id="ov-lead" role="dialog" aria-modal="true">
+  <div class="lm">
+    <button class="x" type="button" onclick="closeOv('ov-lead')" aria-label="Cerrar">✕</button>
+    <div id="l-form">
+      <div class="l-ey">Ficha completa</div>
+      <h3 id="l-title">Hablemos</h3>
+      <input id="l-nombre" type="text" autocomplete="name" placeholder="Nombre"/>
+      <input id="l-tel" type="tel" autocomplete="tel" placeholder="WhatsApp"/>
+      <select id="l-proy"></select>
+      <select id="l-monto">
+        <option value="">Capital aproximado</option>
+        <option>Hasta USD 100.000</option><option>USD 100.000 a 200.000</option>
+        <option>USD 200.000 a 350.000</option><option>Más de USD 350.000</option>
+      </select>
+      <div class="l-err" id="l-err"></div>
+      <button type="button" class="d-btn d-main" onclick="submitLead()">Recibir por WhatsApp</button>
+    </div>
+    <div id="l-ok" style="display:none;text-align:center">
+      <div class="l-ey">Listo</div>
+      <h3>¡Gracias!</h3>
+      <p class="l-p">Si no se abrió WhatsApp, escribinos al 11 6670-6169.</p>
+      <button type="button" class="d-btn d-line" onclick="closeOv('ov-lead')">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// =====================================================================
+// DATOS — para sumar, sacar o editar un proyecto, modificá esta lista.
+// img / gal: archivos de img/inversiones/ (sin extensión). img:null = portada tipográfica.
+// Los precios NO se publican: se envían por WhatsApp a quien pide la ficha.
+// m2desde: valor de referencia opcional (ej. 2400 → "2 ambientes desde USD 2.400/m²"). Nunca poner piso ni unidad exacta.
+// Proyectos de terceros: sin nombre comercial, sin altura exacta y sin foto/mapa que ubique el lote.
+// =====================================================================
+const WA = '5491166706169';
+const ETAPAS = [
+  { id:'terreno',   n:'01', nombre:'Terrenos',         corto:'Participación en el lote', pot:4, foto:'nuevas/terreno-pasto.webp',
+    desc:'Adquirís un porcentaje del terreno antes del inicio del proyecto. Al finalizar la obra, tu participación se convierte en metros cuadrados construidos.',
+    pago:'Participación desde el 10% del lote', plazo:'Largo · hasta el final de obra', ideal:'Mayor potencial, horizonte largo' },
+  { id:'prepozo',   n:'02', nombre:'Pre-pozo',         corto:'Proyecto y unidades definidos', pot:3, foto:'moldes-living',
+    desc:'Proyecto y unidades ya definidos. Reservás antes del inicio de obra, con el valor de ingreso más bajo del desarrollo.',
+    pago:'30% + hasta 36 cuotas', plazo:'Mediano a largo', ideal:'Mejor precio de ingreso, con financiación' },
+  { id:'pozo',      n:'03', nombre:'Pozo',             corto:'Obra en marcha', pot:2, foto:'caseros-living-terraza',
+    desc:'La obra está en marcha: seguís su avance y financiás tu unidad en cuotas durante la construcción.',
+    pago:'30% + hasta 30 cuotas', plazo:'Mediano', ideal:'Financiar con la obra a la vista' },
+  { id:'terminado', n:'04', nombre:'Precio terminado', corto:'Unidad lista o próxima a entregarse', pot:1, foto:'dorrego-living',
+    desc:'Unidades a estrenar o próximas a entregarse, con el precio de terminado ya definido.',
+    pago:'Contado o hasta 20 cuotas', plazo:'A estrenar o entrega 2026–2028', ideal:'Uso propio o renta a corto plazo' }
+];
+const PROYECTOS = [
+  { id:'late-san-telmo', etapa:'pozo', nombre:'LATE San Telmo', barrio:'San Telmo', ubic:'Av. Caseros 435',
+    img:'caseros-jardin', gal:['caseros-noche','caseros-aerea','caseros-fachada','caseros-terraza','caseros-living-terraza','caseros-living','caseros-living-2','caseros-living-3','caseros-dormitorio','caseros-hall','caseros-corte'],
+    linea:'1 y 2 amb · 37 a 112 m²', pago:'30% + 30 cuotas',
+    desc:'Frente a Parque Lezama. Jardín, piso radiante y terrazas.',
+    datos:[['Tipologías','1 y 2 ambientes'],['Superficies','37 a 112 m²'],['Pago','30% + 30 cuotas'],['Etapa','En obra']] },
+  { id:'aguilar-place', etapa:'terminado', nombre:'Aguilar Place', barrio:'Belgrano', ubic:'Av. Cabildo y Aguilar',
+    img:'aguilar-pileta', gal:['aguilar-portada','aguilar-frente','aguilar-sum','aguilar-living','aguilar-comedor','aguilar-dormitorio'], entrega:'Mayo 2028',
+    linea:'1 a 3 amb · 36 a 131 m²', pago:'30% + 20 cuotas',
+    desc:'Sobre Cabildo, con piscina, solarium y gimnasio. Todas las unidades al frente.',
+    datos:[['Tipologías','1, 2 y 3 ambientes'],['Superficies','36 a 131 m²'],['Pago','30% + 20 cuotas'],['Entrega','Mayo 2028']] },
+  { id:'ene-nicaragua', etapa:'terminado', nombre:'ENE Nicaragua', barrio:'Palermo Hollywood', ubic:'Nicaragua 6078',
+    img:'nicaragua-fachada', gal:['nicaragua-portada','nicaragua-balcones','nicaragua-living','nicaragua-balcon','nicaragua-dormitorio','nicaragua-gym','nicaragua-hall','nicaragua-1','nicaragua-2'], entrega:'A estrenar',
+    linea:'2 amb · 71 m²', pago:'Contado',
+    desc:'Dos ambientes pasantes con balcones verdes y parrilla propia.',
+    datos:[['Disponibles','2 ambientes'],['Superficie','71 m²'],['Pago','Contado'],['Entrega','A estrenar']] },
+  { id:'oportunidad-vidal', etapa:'pozo', nombre:'Oportunidad en Vidal y Rivera', barrio:'Belgrano', ubic:'Vidal y Rivera',
+    img:'vidal-fachada', gal:['vidal-acceso','vidal-living','vidal-comedor','vidal-living-2','vidal-azotea','vidal-obra'],
+    linea:'2 y 3 amb · 72 a 83 m²', pago:'30% + 30 cuotas', m2desde:null,
+    desc:'Edificio en obra con spa, gimnasio y solarium en la azotea.',
+    datos:[['Tipologías','2 y 3 ambientes'],['Superficies','72 a 83 m²'],['Pago','30% + 30 cuotas'],['Etapa','En obra']] },
+  { id:'dorrego-place', etapa:'terminado', nombre:'Dorrego Place', barrio:'Colegiales', ubic:'Av. Dorrego 1511',
+    img:'dorrego-esquina', gal:['dorrego-fachada','dorrego-living','dorrego-cocina','dorrego-dormitorio','dorrego-terraza','dorrego-balcon','dorrego-sum','dorrego-gym','dorrego-rooftop'], entrega:'Diciembre 2026',
+    linea:'1 y 2 amb · 33 a 122 m²', pago:'Contado',
+    desc:'Donde se cruzan Chacarita, Colegiales y Palermo. Rooftop con vista 360°.',
+    datos:[['Tipologías','1 y 2 ambientes'],['Superficies','33 a 122 m²'],['Pago','Contado'],['Entrega','Diciembre 2026']] },
+  { id:'newbery-place', etapa:'terminado', nombre:'Newbery Place', barrio:'Colegiales', ubic:'Jorge Newbery 2510',
+    img:'newbery-fachada', gal:['newbery-pb','newbery-pileta','newbery-living','newbery-comedor','newbery-living-2'], entrega:'Agosto 2027',
+    linea:'2 y 3 amb · 49 a 79 m²', pago:'50% + 12 cuotas',
+    desc:'Unidades al frente y rooftop con piscina y solarium.',
+    datos:[['Tipologías','2 y 3 ambientes'],['Superficies','49 a 79 m²'],['Pago','50% + 12 cuotas'],['Entrega','Agosto 2027']] },
+  { id:'oportunidad-cramer', etapa:'pozo', nombre:'Oportunidad en Crámer y Congreso', barrio:'Belgrano', ubic:'Crámer y Congreso',
+    img:'cramer-render', gal:['cramer-lote'],
+    linea:'2 amb · desde 51 m²', pago:'30% + 30 cuotas', m2desde:null,
+    desc:'Edificio en obra con terraza, a pasos de Av. Congreso.',
+    datos:[['Tipologías','2 ambientes'],['Superficies','Desde 51 m²'],['Pago','30% + 30 cuotas'],['Etapa','En obra']] },
+  { id:'oportunidad-moldes', etapa:'prepozo', nombre:'Oportunidad en Moldes y Roosevelt', barrio:'Belgrano', ubic:'Moldes y Roosevelt',
+    img:'moldes-fachada', gal:['moldes-rooftop','moldes-fogonero','moldes-living','moldes-living-2','moldes-cocina'], linea:'1 y 3 amb · 38 a 79 m²', pago:'30% + 36 cuotas', m2desde:null,
+    desc:'Edificio boutique en zona residencial de Belgrano. Aprobación de planos en trámite.',
+    datos:[['Tipologías','1 y 3 ambientes'],['Superficies','38 a 79 m²'],['Pago','30% + 36 cuotas'],['Etapa','Pre-pozo']] },
+  { id:'oportunidad-chacarita', etapa:'terreno', nombre:'Oportunidad en Chacarita', sub:'Invertir en lote', barrio:'Chacarita', ubic:'Ubicación exacta en la ficha completa',
+    img:null, gal:[], linea:'Desde 20% · ≈ 50 m² a recibir', pago:'Participación',
+    desc:'Lote escriturado, destinado a un edificio de 9 pisos. Tu participación en el terreno se convierte en m² construidos mediante canje.',
+    datos:[['Participación','Desde 20% del lote'],['M² a recibir','≈ 50 m² (estimado)'],['Proyecto','9 pisos'],['Estado','Escriturado']] },
+  { id:'oportunidad-coghlan', etapa:'terreno', nombre:'Oportunidad en Coghlan', sub:'Invertir en lote', barrio:'Coghlan', ubic:'Ubicación exacta en la ficha completa',
+    img:null, gal:[], linea:'Desde 10% · 70 a 75 m² a recibir', pago:'Participación',
+    desc:'Lote destinado a un edificio de 10 pisos. Tu participación en el terreno se convierte en m² construidos mediante canje.',
+    datos:[['Participación','Desde 10% del lote'],['M² a recibir','70 a 75 m² (estimado)'],['Frente','20 m'],['Proyecto','10 pisos']] }
+];
+
+// =====================================================================
+const etapaById = Object.fromEntries(ETAPAS.map(e => [e.id, e]));
+const imgUrl = n => n.includes('/') ? n : `img/inversiones/${n}.webp`;
+const $id = id => document.getElementById(id);
+let filtro = 'all';
+function typoCover(p){ const e = etapaById[p.etapa]; return `<div class="typo t-${p.etapa}"><span class="typo-n">${e.n}</span><span class="typo-big">${p.barrio}</span><span class="typo-sm">${e.nombre}</span></div>`; }
+function media(p, n){ return (n || p.img) ? `<img src="${imgUrl(n || p.img)}" alt="${p.nombre} · ${p.barrio}" loading="lazy"/>` : typoCover(p); }
+function fmtUsd(n){ return 'USD ' + Number(n).toLocaleString('es-AR'); }
+function meta(p){ return p.m2desde ? 'Desde ' + fmtUsd(p.m2desde) + '/m²' : (p.entrega || p.pago); }
+function lista(){ return PROYECTOS.filter(p => filtro === 'all' || p.etapa === filtro); }
+function setFiltro(id){ filtro = id; if (window.render) render(); }
+
+// ---- Detalle ----
+let dGal = [], dIdx = 0, dP = null;
+function openDetail(id){
+  const p = PROYECTOS.find(x => x.id === id); if (!p) return; dP = p;
+  dGal = p.img ? [p.img, ...(p.gal || [])] : [null]; dIdx = 0;
+  const e = etapaById[p.etapa];
+  const waMsg = `Hola! Vi "${p.nombre}" (${etapaById[p.etapa].nombre} · ${p.barrio}) en la web y me gustaría recibir la ficha completa con precios y condiciones.`;
+  $id('d-body').innerHTML = `
+    <div class="d-stage">${e.nombre}</div>
+    <h3 class="d-name">${p.nombre}</h3>
+    <div class="d-loc">${p.barrio} · ${p.ubic}</div>
+    <p class="d-desc">${p.desc}</p>
+    <dl class="d-data">${(p.m2desde ? [['Valor del m²', 'Desde ' + fmtUsd(p.m2desde)]] : []).concat(p.datos).map(d => `<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('')}</dl>
+    <button class="d-btn d-main" type="button" onclick="closeOv('ov-detail');openLead('${p.id}')">Pedir ficha completa</button>
+    <a class="d-btn d-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(waMsg)}">Consultar por WhatsApp</a>
+    <p class="d-note">${p.etapa === 'terreno' ? 'Oportunidad fuera de portales: la ubicación exacta, el precio y las condiciones se envían con la ficha completa. M² a recibir estimados.' : p.etapa === 'prepozo' ? 'Etapa temprana: superficies estimadas. Ubicación exacta, precios y condiciones en la ficha completa.' : 'Imágenes ilustrativas · superficies aproximadas.'}</p>`;
+  drawGal(); openOv('ov-detail');
+  if (window.saTrack) window.saTrack('ver_inversion', { detalle: p.id });
+}
+function drawGal(){
+  $id('d-media').innerHTML = dGal[dIdx] ? `<img src="${imgUrl(dGal[dIdx])}" alt=""/>` : typoCover(dP);
+  $id('d-count').textContent = dGal.length > 1 ? `${dIdx + 1} / ${dGal.length}` : '';
+  document.querySelectorAll('.d-nav').forEach(b => b.style.display = dGal.length > 1 ? '' : 'none');
+}
+function galStep(s){ dIdx = (dIdx + s + dGal.length) % dGal.length; drawGal(); }
+
+// ---- Lead ----
+function openLead(id){
+  const sel = $id('l-proy');
+  sel.innerHTML = `<option value="">Quiero que me asesoren</option>` + ETAPAS.map(e => `<optgroup label="${e.nombre}">${PROYECTOS.filter(p => p.etapa === e.id).map(p => `<option value="${p.id}">${p.nombre.indexOf(p.barrio) >= 0 ? p.nombre : p.nombre + ' · ' + p.barrio}</option>`).join('')}</optgroup>`).join('');
+  sel.value = id || '';
+  const p = PROYECTOS.find(x => x.id === id);
+  $id('l-title').textContent = p ? p.nombre : 'Hablemos';
+  $id('l-form').style.display = ''; $id('l-ok').style.display = 'none'; $id('l-err').textContent = '';
+  openOv('ov-lead');
+}
+function submitLead(){
+  const v = id => ($id(id).value || '').trim();
+  const nombre = v('l-nombre'), tel = v('l-tel'), proyId = v('l-proy'), monto = v('l-monto');
+  if (!nombre) { $id('l-err').textContent = 'Completá tu nombre.'; return; }
+  if (tel.replace(/[^\d]/g, '').length < 8) { $id('l-err').textContent = 'Ingresá un WhatsApp válido.'; return; }
+  const p = PROYECTOS.find(x => x.id === proyId);
+  const proyTxt = p ? `${p.nombre} (${etapaById[p.etapa].nombre} · ${p.barrio})` : 'Asesoramiento general';
+  if (window.saLead) window.saLead({
+    telefono: tel, tipo: 'Inversor', origen: 'Web · Inversiones', zonas: p ? p.barrio : null,
+    notas: `${nombre} · Interés: ${proyTxt}${monto ? ' · Capital: ' + monto : ''}`,
+    datos: { nombre, proyecto: p ? p.id : null, etapa: p ? p.etapa : null, capital: monto || null }
+  });
+  let wa = `Hola! Soy ${nombre}. Me interesa: ${proyTxt}.`;
+  if (monto) wa += ` Capital aproximado: ${monto}.`;
+  wa += ' ¿Me envían la ficha con precios y condiciones?';
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(wa)}`, '_blank');
+  $id('l-form').style.display = 'none'; $id('l-ok').style.display = '';
+  ['l-nombre', 'l-tel'].forEach(id => $id(id).value = '');
+}
+
+// ---- Modales ----
+function openOv(id){ $id(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeOv(id){ $id(id).classList.remove('open'); if (!document.querySelector('.ov.open')) document.body.style.overflow = ''; }
+document.querySelectorAll('.ov').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeOv(o.id); }));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.ov.open').forEach(o => closeOv(o.id));
+  if ($id('ov-detail').classList.contains('open') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) galStep(e.key === 'ArrowRight' ? 1 : -1);
+});
+
+
+const SIZES = ['big','','','wide','','tall','','','wide',''];
+function irEtapa(id){ setFiltro(id); document.getElementById('proyectos').scrollIntoView({behavior:'smooth'}); }
+$id('how').innerHTML = ETAPAS.map(e=>{ const n = PROYECTOS.filter(p=>p.etapa===e.id).length; return `
+  <article class="rv" onclick="irEtapa('${e.id}')">
+    <div class="hf"><img src="${imgUrl(e.foto)}" alt="" loading="lazy" onerror="this.style.display='none'"/></div>
+    <div class="hb">
+      <h4>${e.nombre}</h4>
+      <p class="hd">${e.desc}</p>
+      <dl>
+        <div><dt>Pago</dt><dd>${e.pago}</dd></div>
+        <div><dt>Plazo</dt><dd>${e.plazo}</dd></div>
+        <div><dt>Ideal para</dt><dd>${e.ideal}</dd></div>
+        <div><dt>Valorización</dt><dd><span class="mt">${[1,2,3,4].map(i=>`<span class="${i<=e.pot?'on':''}"></span>`).join('')}</span></dd></div>
+      </dl>
+      <div class="hl"><span>Ver ${n} ${n===1?'proyecto':'proyectos'}</span><em>→</em></div>
+    </div>
+  </article>`; }).join('');
+function render(){
+  $id('flt').innerHTML = [{id:'all',nombre:'Todos'},...ETAPAS].map(e=>`<button class="${filtro===e.id?'on':''}" onclick="setFiltro('${e.id}')">${e.nombre}</button>`).join('');
+  $id('grid').innerHTML = lista().map((p,i)=>`
+    <article class="bx ${SIZES[i % SIZES.length]} rv" onclick="openDetail('${p.id}')">
+      ${media(p)}
+      <div class="ov2"><span class="st">${etapaById[p.etapa].nombre}</span><h3>${p.nombre}</h3><div class="sub">${p.sub ? p.sub + ' · ' + meta(p) : p.barrio + ' · ' + meta(p)}</div></div>
+    </article>`).join('');
+  if (window.observeRv) observeRv();
+}
+
+const rvObs=new IntersectionObserver(en=>en.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');rvObs.unobserve(x.target);}}),{threshold:.06});
+function observeRv(){document.querySelectorAll('.rv:not(.vis)').forEach(el=>rvObs.observe(el));}
+render(); observeRv();
+const _h=location.hash.replace('#','');
+if(PROYECTOS.some(p=>p.id===_h)) setTimeout(()=>openDetail(_h),300);
+</script>
+<!-- ==== ESTADÍSTICAS DE VISITAS + LEADS (Supabase) — mismo sistema que index.html ==== -->
+<script>
+(function(){
+  var SB = 'https://sszgcvgeovrtlkcphdga.supabase.co';
+  var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNzemdjdmdlb3ZydGxrY3BoZGdhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2NDU2MDAsImV4cCI6MjA5OTIyMTYwMH0.WZw8ky2e8fb1ratLyaAQir2lqYv0gDhxDwbLVNbXQpc';
+  function post(table, obj){
+    try {
+      return fetch(SB + '/rest/v1/' + table, {
+        method: 'POST', keepalive: true,
+        headers: { 'Content-Type':'application/json', 'apikey':KEY, 'Authorization':'Bearer '+KEY, 'Prefer':'return=minimal' },
+        body: JSON.stringify(obj)
+      }).catch(function(){});
+    } catch(e) {}
+  }
+
+  // Leads de inversiones → CRM (se guardan siempre, aunque el tracking esté apagado)
+  window.saLead = function(c){
+    c = c || {}; c.estado = 'Nuevo';
+    post('contactos', c);
+    if (window.saTrack) window.saTrack('lead_inversion', { detalle: (c.datos && c.datos.proyecto) || c.origen || null });
+  };
+
+  var noTrack = false;
+  try { noTrack = localStorage.getItem('sa_no_track') === '1'; } catch(e) {}
+  var ua = navigator.userAgent || '';
+  if (noTrack || navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(ua)) { window.saTrack = function(){}; return; }
+
+  function getId(storeName, key){
+    try {
+      var st = window[storeName], v = st.getItem(key);
+      if (!v) { v = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2)); st.setItem(key, v); }
+      return v;
+    } catch(e) { return 'x' + Math.random().toString(36).slice(2); }
+  }
+  var visitante = getId('localStorage', 'sa_vid');
+  var sesion = getId('sessionStorage', 'sa_sid');
+  var qs = new URLSearchParams(location.search);
+
+  var src = null;
+  try { src = JSON.parse(sessionStorage.getItem('sa_src') || 'null'); } catch(e) {}
+  if (!src) {
+    var utm = (qs.get('utm_source') || '').toLowerCase();
+    var ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch(e) {}
+    if (ref === location.hostname.replace(/^www\./, '')) ref = '';
+    var hay = utm + ' ' + ref, fuente = 'Directo';
+    if (/instagram|^ig\b/.test(hay)) fuente = 'Instagram';
+    else if (/facebook|fb\.|^fb\b|meta/.test(hay)) fuente = 'Facebook';
+    else if (/whatsapp|wa\.me|^wa\b/.test(hay)) fuente = 'WhatsApp';
+    else if (/google/.test(hay)) fuente = 'Google';
+    else if (/bing|yahoo|duckduckgo|ecosia/.test(hay)) fuente = 'Otros buscadores';
+    else if (/linkedin/.test(hay)) fuente = 'LinkedIn';
+    else if (utm) fuente = utm.charAt(0).toUpperCase() + utm.slice(1);
+    else if (ref) fuente = ref;
+    src = { fuente: fuente, utm_source: qs.get('utm_source'), utm_medium: qs.get('utm_medium'), utm_campaign: qs.get('utm_campaign'), referrer: document.referrer ? document.referrer.slice(0, 300) : null };
+    try { sessionStorage.setItem('sa_src', JSON.stringify(src)); } catch(e) {}
+  }
+  var disp = /ipad|tablet/i.test(ua) ? 'Tablet' : (/mobi|android|iphone/i.test(ua) ? 'Celular' : 'Computadora');
+
+  window.saTrack = function(tipo, extra){
+    var o = {
+      tipo: tipo, path: location.pathname, fuente: src.fuente, referrer: src.referrer,
+      utm_source: src.utm_source, utm_medium: src.utm_medium, utm_campaign: src.utm_campaign,
+      dispositivo: disp, visitante_id: visitante, sesion_id: sesion
+    };
+    if (extra) for (var k in extra) o[k] = extra[k];
+    post('visitas', o);
+  };
+  window.saTrack('pageview');
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
+    if (a) window.saTrack('click_whatsapp', { detalle: 'inversiones' });
+  }, true);
+})();
+</script>
+</body>
+</html>
