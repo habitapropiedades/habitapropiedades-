@@ -516,6 +516,26 @@ textarea{resize:vertical;min-height:80px}
 .b-amber{background:var(--amber);color:#fff}
 
 @media(max-width:900px){.bottom-nav{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.bottom-nav::-webkit-scrollbar{display:none}.bottom-nav .nav-btn{flex:0 0 auto;min-width:64px}}
+/* pegar avisos */
+.tz-paste{border:1.5px dashed #C9B48E;border-radius:8px;background:#FBF7EE;padding:12px 14px;margin:4px 0 14px}
+.tz-paste-h{display:flex;flex-direction:column;gap:3px;margin-bottom:9px}
+.tz-paste-h b{font-size:.92rem;color:var(--wine)}
+.tz-paste-h span{font-size:.8rem;color:var(--ink2);line-height:1.4}
+.tz-paste-row{display:flex;gap:8px;align-items:stretch}
+.tz-paste-row textarea{flex:1;min-height:44px;resize:vertical;font-size:.86rem;background:#fff}
+.tz-paste-msg{font-size:.82rem;margin-top:7px;line-height:1.4}
+.tz-paste-msg:empty{display:none}
+.tz-paste-msg.ok{color:#2F5E3A}
+.tz-paste-msg.err{color:var(--wine);font-weight:600}
+.tz-bq{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:9px;font-size:.82rem;color:var(--ink2)}
+.tz-bq b{color:var(--ink);font-weight:600;margin-right:2px}
+.tz-bq input,.tz-bq select{padding:6px 8px;font-size:.84rem;width:auto}
+.tz-bm-row{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.78rem;color:var(--ink2);line-height:1.35}
+.tz-bm{flex:none;display:inline-block;padding:6px 12px;border-radius:999px;background:var(--wine);color:#fff !important;font-weight:600;font-size:.8rem;text-decoration:none;cursor:grab;white-space:nowrap}
+.tz-warn{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.tz-warn:empty{display:none}
+.tz-warn span{font-size:.78rem;color:var(--wine);font-weight:500}
+@media (max-width:700px){ .tz-bm-row{display:none} .tz-paste-row{flex-direction:column} }
 </style>
 </head>
 <body>
@@ -3104,6 +3124,11 @@ function tzRenderForm(){
   <section class="tz-card">
     <div class="tz-h"><i>HOJA 1</i>La propiedad</div>
     <div class="tz-hint">Lo que va en la primera hoja. Lo vacío no se imprime.</div>
+    <div class="tz-paste">
+      <div class="tz-paste-h"><b>⚡ Completar la ficha pegando el aviso o los datos</b><span>Pegá el aviso de la propiedad (Ctrl+A y Ctrl+C en la página) o el mensaje con los datos: se completa lo que esté vacío.</span></div>
+      <div class="tz-paste-row"><textarea id="tz-paste-s" rows="2" onpaste="tzPasteEv(event,'S')" placeholder="Hacé clic acá y pegá (Ctrl+V)…"></textarea><button type="button" class="btn btn-ghost btn-sm" onclick="tzPasteBtn('S')">Leer</button></div>
+      <div class="tz-paste-msg" id="tz-paste-s-msg"></div>
+    </div>
     <div class="tz-g tz-g2">
       <div class="tz-f"><label>Dirección (título)</label><input data-f="dir" value="${tzAttr(d.dir)}" placeholder="Ej.: Beruti 3655/57, 5.º B"/></div>
       <div class="tz-f"><label>Barrio · referencia</label><input data-f="barrio" value="${tzAttr(d.barrio)}" placeholder="Ej.: Palermo Botánico, CABA · entre Aráoz y Julián Álvarez"/></div>
@@ -3140,6 +3165,19 @@ function tzRenderForm(){
       <div class="tz-f"><label>Tipo en plural (para el subtítulo)</label><input data-f="tipoPl" value="${tzAttr(d.tipoPl)}" placeholder="departamentos"/></div>
       <div class="tz-f"><label>Subtítulo de la hoja 2</label><input class="auto" data-f="sub2" value="${tzAttr(d.sub2)}" id="tz-sub2" placeholder=""/></div>
     </div>
+    <div class="tz-paste">
+      <div class="tz-paste-h"><b>⚡ Cargar comparables pegando el aviso</b><span>1) Buscá en el portal · 2) abrí un aviso, Ctrl+A y Ctrl+C · 3) pegalo acá. Se completan dirección, m², precio, estado, cochera, link y el pin del mapa. Repetí con cada aviso.</span></div>
+      <div class="tz-bq"><b>Buscar en</b>
+        <select id="tz-bq-tipo" oninput="this.dataset.touched=1"><option value="departamentos">Deptos</option><option value="ph">PH</option><option value="casas">Casas</option></select>
+        <input id="tz-bq-barrio" oninput="this.dataset.touched=1" placeholder="Barrio" style="width:130px"/>
+        <input id="tz-bq-amb" oninput="this.dataset.touched=1" inputmode="numeric" style="width:44px" title="Ambientes"/><span>amb.</span>
+        <input id="tz-bq-m2a" oninput="this.dataset.touched=1" inputmode="numeric" style="width:52px" title="m² cubiertos desde"/><span>a</span><input id="tz-bq-m2b" oninput="this.dataset.touched=1" inputmode="numeric" style="width:52px" title="m² cubiertos hasta"/><span>m² cub.</span>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="tzBuscar('zp')">Zonaprop ↗</button><button type="button" class="btn btn-ghost btn-sm" onclick="tzBuscar('ap')">Argenprop ↗</button>
+      </div>
+      <div class="tz-paste-row"><textarea id="tz-paste-c" rows="2" onpaste="tzPasteEv(event,'C')" placeholder="Hacé clic acá y pegá el aviso (Ctrl+V). También podés pegar el link antes o después."></textarea><button type="button" class="btn btn-ghost btn-sm" onclick="tzPasteBtn('C')">Leer</button></div>
+      <div class="tz-paste-msg" id="tz-paste-msg"></div>
+      <div class="tz-bm-row"><a class="tz-bm" id="tz-bm" href="#" title="Arrastralo a la barra de favoritos" onclick="event.preventDefault();showToast('Arrastrá este botón a la barra de favoritos (si no la ves: Ctrl+Shift+B)')">⭐ Copiar aviso</a><span>Atajo opcional: arrastrá este botón a la barra de favoritos. En cada aviso, un clic copia todo <b>con el link incluido</b>; después pegás acá.</span></div>
+    </div>
     <div id="tz-comps"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button type="button" class="btn btn-ghost btn-sm" onclick="tzAddComp()">+ Comparable</button>
@@ -3174,6 +3212,8 @@ function tzRenderForm(){
     <div class="tz-f"><label>Párrafo 2 · opinión sobre el precio (la decisión final queda en los propietarios)</label><textarea data-f="concl2" rows="4">${esc(d.concl2)}</textarea></div>
   </section>`;
   tzRenderExtras(); tzRenderComps(); tzUpdate();
+  const bm=$('tz-bm'); if(bm) bm.setAttribute('href', TZ_BOOKMARKLET);
+  tzBqRender();
 }
 function tzRenderExtras(){
   $('tz-extras').innerHTML = tzD.extras.length ? tzD.extras.map((x,i)=>`<span class="tz-chip">${esc(x)}<button type="button" title="Quitar" onclick="tzD.extras.splice(${i},1);tzRenderExtras();tzChanged()">×</button></span>`).join('') : '<span class="muted" style="font-size:.85rem">Sin características todavía (entran hasta 6).</span>';
@@ -3205,6 +3245,7 @@ function tzRenderComps(){
       <button type="button" class="tz-loc" id="tz-loc-${i}" onclick="tzGeoComp(${i})"></button>
       <span class="tz-res" id="tz-res-${i}"></span>
     </div>
+    <div class="tz-warn" id="tz-warn-${i}">${tzCompWarns(c).map(w=>`<span>⚠ ${esc(w)}</span>`).join('')}</div>
   </div>`).join('');
   tzUpdateLocBtns();
 }
@@ -3223,14 +3264,16 @@ function tzMoveComp(i,dir){ const j=i+dir; if(j<0||j>=tzD.comps.length) return; 
 // entradas del formulario (delegado)
 function tzOnInput(e){
   const t = e.target; if(!tzD) return;
-  if(t.dataset.f){ tzD[t.dataset.f] = t.value; if(t.dataset.f==='dir') tzSetSaved(); tzChanged(); return; }
-  if(t.dataset.cas){ const [i,k]=t.dataset.cas.split(':').map(Number); tzD.casillas[i][k]=t.value; tzChanged(); return; }
+  if(t.dataset.f){ tzD[t.dataset.f] = t.value; if(t.dataset.f==='dir') tzSetSaved(); tzChanged(); if(/^(barrio|cub)$/.test(t.dataset.f)) tzBqRender(); return; }
+  if(t.dataset.cas){ const [i,k]=t.dataset.cas.split(':').map(Number); tzD.casillas[i][k]=t.value; tzChanged(); tzBqRender(); return; }
   if(t.dataset.arr){ const [k,i]=t.dataset.arr.split(':'); tzD[k][+i]=t.value; tzChanged(); return; }
   if(t.dataset.c){
     const [i,k] = t.dataset.c.split(':'); const c = tzD.comps[+i]; if(!c) return;
+    if(c.av){ if(k==='estado') c.av.estadoOk=true; if(k==='cochera') c.av.cocheraOk=true; }
     if(t.type==='checkbox'){ c[k]=t.checked; if(k==='mismo'){ t.closest('.tz-comp').classList.toggle('mismo', t.checked); if(t.checked && tzD.lat!=null){ c.lat=tzD.lat; c.lon=tzD.lon; tzMapSync(); tzUpdateLocBtns(); } } }
     else{ c[k]=t.value; if(k==='estado'){ c.aj=tzEstAj(t.value); const a=document.querySelector(`[data-c="${i}:aj"]`); if(a) a.value=c.aj; } if(k==='dir' && tzMk['c'+i]) tzMk['c'+i].setTooltipContent?.(t.value); }
     tzChanged();
+    const wv=$('tz-warn-'+i); if(wv) wv.innerHTML = tzCompWarns(c).map(w=>`<span>⚠ ${esc(w)}</span>`).join('');
   }
 }
 
@@ -3302,7 +3345,15 @@ function tzPinIcon(lbl, red, size){
   const svg = `<svg width="${w}" height="${h}" viewBox="-3.7 -10.6 7.4 10.8"><path d="M0 0 C-1.2 -2.6 -3.4 -4.2 -3.4 -6.8 A3.4 3.4 0 1 1 3.4 -6.8 C3.4 -4.2 1.2 -2.6 0 0Z" fill="${red?TZ_RED:'#4A4440'}" stroke="#fff" stroke-width=".45"/><text x="0" y="-5.6" text-anchor="middle" font-size="${red?4.2:3.7}" font-weight="700" fill="#fff" font-family="Inter,Jost,sans-serif">${lbl}</text></svg>`;
   return L.divIcon({className:'tz-pin', html:svg, iconSize:[w,h], iconAnchor:[w/2,h]});
 }
-function tzTiles(){ return L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {subdomains:'abcd', maxZoom:19, attribution:'© OpenStreetMap · © CARTO'}); }
+function tzTiles(){
+  const U = 'https://servicios.usig.buenosaires.gob.ar/mapcache/tms/1.0.0/amba_con_transporte_3857@GoogleMapsCompatible/';
+  const Capa = L.TileLayer.extend({ getTileUrl(c){
+    const z=c.z, n=Math.pow(2,z), lon=(c.x+.5)/n*360-180, lat=Math.atan(Math.sinh(Math.PI*(1-2*(c.y+.5)/n)))*180/Math.PI;
+    if(z>=10 && lat>-35.15 && lat<-34.2 && lon>-59.15 && lon<-57.8) return `${U}${z}/${c.x}/${n-1-c.y}.png`;
+    return `https://tile.openstreetmap.org/${z}/${c.x}/${c.y}.png`;
+  }});
+  return new Capa('', {maxZoom:19, maxNativeZoom:18, attribution:'Mapa © USIG (GCBA) · © OpenStreetMap'});
+}
 function tzInitMap(){
   if(!window.L){ $('tz-map').innerHTML='<div class="empty-s" style="padding:20px">No se pudo cargar el mapa (revisá la conexión).</div>'; return; }
   if(tzMap){ tzMap.remove(); tzMap=null; tzMk={}; }
@@ -3526,6 +3577,254 @@ function tzPrint(){
 // =====================================================================
 //  RECURSOS · tabla recursos (ideas de videos, informes, normativas, noticias)
 // =====================================================================
+
+
+// =====================================================================
+//  TASACIONES · leer avisos pegados (Zonaprop · Argenprop · MercadoLibre · texto libre)
+// =====================================================================
+const TZ_NUM = '(\\d{1,3}(?:\\.\\d{3})+(?:,\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?)';
+const TZ_M2 = '(?:m²|m2|mts\\.?\\s?2|mts\\.?|mt2|metros(?:\\s+cuadrados)?)';
+const TZ_BARRIOS = ['Agronomía','Almagro','Balvanera','Barracas','Belgrano','Boedo','Caballito','Chacarita','Coghlan','Colegiales','Constitución','Flores','Floresta','La Boca','La Paternal','Liniers','Mataderos','Monte Castro','Montserrat','Nueva Pompeya','Núñez','Palermo','Parque Avellaneda','Parque Chacabuco','Parque Chas','Parque Patricios','Puerto Madero','Recoleta','Retiro','Saavedra','San Cristóbal','San Nicolás','San Telmo','Vélez Sarsfield','Versalles','Villa Crespo','Villa del Parque','Villa Devoto','Villa General Mitre','Villa Lugano','Villa Luro','Villa Ortúzar','Villa Pueyrredón','Villa Real','Villa Riachuelo','Villa Santa Rita','Villa Soldati','Villa Urquiza','Vicente López','Olivos','Martínez','San Isidro','Tigre','San Fernando','Florida','Munro'];
+let tzPendingLink = null, tzPasteLast = null;
+
+function tzNorm(s){ return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
+function tzSlug(s){ return tzNorm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+function tzTitle(s){
+  s = String(s||'').trim(); if(!s || s!==s.toUpperCase()) return s;
+  return s.toLowerCase().replace(/(^|[\s.(\/-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/ (De|Del|La|Las|Los|Y|Al|E)(?= )/g,w=>w.toLowerCase());
+}
+function tzRx(src, flags){ return new RegExp(src.replace(/N/g, TZ_NUM).replace(/M2/g, TZ_M2), flags||'i'); }
+function tzFirst(text, list){ for(const re of list){ const m = text.match(re); if(m) return m; } return null; }
+function tzLinkId(u){ u=String(u||''); const z=u.match(/zonaprop[^?#]*?-(\d{6,})\.html/i); if(z) return 'zp'+z[1]; const a=u.match(/argenprop[^?#]*?--(\d{5,})/i); if(a) return 'ap'+a[1]; const ml=u.match(/MLA-?(\d{6,})/i); if(ml) return 'ml'+ml[1]; return u.replace(/[?#].*$/,'').replace(/\/$/,'').toLowerCase(); }
+
+function tzParseAviso(raw){
+  const t = String(raw||'').replace(/\r/g,'').replace(/[\u00a0\u2009\u202f]/g,' ');
+  const r = {fuente:'', link:'', dir:'', barrio:'', piso:'', precio:null, moneda:'', cub:null, tot:null, desc:null, descTipo:'', amb:null, dorm:null, banos:null, cochera:0, cocheraDe:'', antig:null, estado:'', estadoDe:'', disp:'', expensas:null, extras:[]};
+  const low = tzNorm(t);
+  r.emprend = /\n\s*(?:en pozo\b|unidades disponibles|selecciona la unidad de inter)/i.test(t);
+  r.fuente = /zonaprop/.test(low) ? 'Zonaprop' : /argenprop/.test(low) ? 'Argenprop' : /mercado\s?libre/.test(low) ? 'MercadoLibre' : '';
+  // link: el del portal; si no vino, Zonaprop lo trae en el código del aviso
+  const links = t.match(/https?:\/\/[^\s"'<>]+/g) || [];
+  let lk = links.find(u=>/zonaprop|argenprop|mercadolibre|properati|remax|inmuebles|propiedad/i.test(u)) || links[0] || '';
+  if(/zonaprop|argenprop/i.test(lk)) lk = lk.replace(/[?#].*$/,'');
+  if(!lk){ const z = t.match(/C[oó]d\.?\s*Zonaprop\s*:?\s*(\d{6,})/i); if(z) lk = `https://www.zonaprop.com.ar/propiedades/-${z[1]}.html`; }
+  r.link = lk;
+  // sacar lo que viene después del aviso (similares, links del portal)
+  const cut = t.search(/\n\s*(?:(?:departamentos|propiedades|casas|ph|avisos|inmuebles|publicaciones)\s+similares|ver m[aá]s propiedades similares|propiedades cercanas|tambi[eé]n te (?:puede|podr[ií]a) interesar|quienes vieron|ver m[aá]s en |m[aá]s zonaprop\b)/i);
+  const main = cut>150 ? t.slice(0,cut) : t;
+  const ln = main.split('\n').map(s=>s.trim()).filter(Boolean);
+  const mainLow = tzNorm(main);
+
+  // precio
+  const reUSD = /(?:USD|U\$S|US\$|U\$D|u\$s)\s*:?\s*(\d{1,3}(?:[.,]\d{3})+|\d{4,})/gi;
+  let pl = ln.find(s=>/^venta\b/i.test(s) && /(USD|U\$S|US\$)/i.test(s)) || ln.find(s=>/(USD|U\$S|US\$|U\$D)\s*:?\s*\d/i.test(s) && !/expensa/i.test(s));
+  if(pl){ const all=[...pl.matchAll(reUSD)]; if(all.length){ r.precio = tzNum(all[all.length-1][1]); r.moneda='USD'; } }
+  if(!r.precio){ const m = main.match(/(?:^|\n|venta\s*)\$\s*(\d{1,3}(?:\.\d{3}){2,})(?!\s*expensas)/i); if(m){ r.precio = tzNum(m[1]); r.moneda='ARS'; } }
+
+  // superficies
+  const mCub = tzFirst(main, [tzRx('N\\s*M2\\s*cub(?:\\.|iertos?|ierta|ie\\.)?','i'), tzRx('sup(?:erficie)?\\.?\\s*cubierta\\s*(?:\\(m²\\))?[:\\s]*N','i'), tzRx('cubiert[oa]s?\\s*:?\\s*N\\s*M2','i')]);
+  if(mCub) r.cub = tzNum(mCub[1]);
+  const mTot = tzFirst(main, [tzRx('N\\s*M2\\s*tot(?:\\.|al(?:es)?)?','i'), tzRx('sup(?:erficie)?\\.?\\s*total(?:\\s*uso propio[^:\\d\\n]*)?(?:\\s*\\(m²\\))?(?:\\s*de)?[:\\s]*N','i'), tzRx('total(?:es)?\\s*:?\\s*N\\s*M2','i')]);
+  if(mTot) r.tot = tzNum(mTot[1]);
+  if(r.cub==null){ const h = main.match(tzRx('·\\s*N\\s*m²\\s*·')); if(h) r.cub = tzNum(h[1]); }
+  if(r.cub==null && !r.fuente){ const g = main.match(tzRx('N\\s*M2')); if(g) r.cub = tzNum(g[1]); }
+  if(r.tot!=null && r.cub!=null && r.tot < r.cub) r.tot = null;
+  if(r.tot==null){
+    let d = 0;
+    const md = tzFirst(main, [tzRx('sup(?:erficie)?\\.?\\s*descubierta\\s*(?:\\(m²\\))?[:\\s]*N','i'), tzRx('N\\s*M2\\s*(?:de\\s*)?(?:descubiert|balc[oó]n|terraza|patio)','i'), tzRx('(?:balc[oó]n|terraza|patio)\\s*(?:de|:)?\\s*N\\s*M2','i')]);
+    if(md) d += tzNum(md[1])||0;
+    const ms = main.match(tzRx('sup(?:erficie)?\\.?\\s*semicubierta\\s*(?:\\(m²\\))?[:\\s]*N','i')); if(ms) d += tzNum(ms[1])||0;
+    if(d>0 && (r.cub==null || d < r.cub*1.5)) r.desc = Math.round(d*10)/10;
+  } else if(r.cub!=null) r.desc = Math.round((r.tot - r.cub)*10)/10;
+  r.descTipo = /balc[oó]n aterrazado/i.test(main) ? 'Balcón aterrazado' : /\bpatio\b/i.test(main) ? 'Patio' : /terraza/i.test(main) ? 'Terraza' : /balc[oó]n/i.test(main) ? 'Balcón' : /jard[ií]n/i.test(main) ? 'Jardín' : '';
+
+  // ambientes, dormitorios, baños, cochera, antigüedad
+  const int = m => m ? parseInt(m[1],10) : null;
+  r.amb = int(tzFirst(main, [/(\d+)\s*amb(?:\.|ientes?)?\b/i, /ambientes\s*:?\s*(\d+)/i]));
+  if(r.amb==null && /monoambiente/i.test(main)) r.amb = 1;
+  r.dorm = int(tzFirst(main, [/(\d+)\s*dorm/i, /dormitorios\s*:?\s*(\d+)/i]));
+  r.banos = int(tzFirst(main, [/(\d+)\s*baños?\b/i, /baños\s*:?\s*(\d+)/i]));
+  const mc = tzFirst(main, [/(\d+)\s*coch(?:eras?\b|\.)/i, /cocheras?\s*:\s*(\d+)/i, /cant\.?\s*(?:de\s*)?cocheras\s*:?\s*(\d+)/i, /\bcocheras\s+(\d+)\b/i]);
+  if(mc && +mc[1]>0){ r.cochera = +mc[1]; r.cocheraDe='dato'; }
+  else if(!/sin cochera/i.test(main) && /con cochera|cochera (?:fija|propia|cubierta|descubierta|en el edificio)|cobertura cochera/i.test(main)){ r.cochera = 1; r.cocheraDe='texto'; }
+  r.antig = int(tzFirst(main, [/antig[uü]edad\s*:?\s*(\d+)/i, /^(\d+)\s*años$/m, /(\d+)\s*años de antig/i]));
+  if(r.antig==null && !r.fuente) r.antig = int(main.match(/\b(\d{1,3})\s*años\b/i));
+  if(r.antig==null && /^a estrenar$/im.test(main)) r.antig = 0;
+  const md2 = tzFirst(main, [/disposici[oó]n\s*:?\s*(frente|contrafrente|lateral|interno)/i, /^(frente|contrafrente|lateral|interno)$/im]);
+  const md3 = md2 || (!r.fuente && main.match(/\b(contrafrente|lateral|interno)\b|\bal (frente)\b/i));
+  if(md3){ const v = md3[1]||md3[2]; r.disp = v[0].toUpperCase()+v.slice(1).toLowerCase(); }
+  const me = tzFirst(main, [/expensas\s*:?\s*\$\s*(\d{1,3}(?:\.\d{3})+|\d+)/i, /\$\s*(\d{1,3}(?:\.\d{3})+|\d+)\s*(?:de\s*)?expensas/i]);
+  if(me) r.expensas = tzNum(me[1]);
+
+  // estado: primero el dato del portal, si no, lo que dice el texto
+  const EST = [['muy bueno','Muy bueno'],['excelente','Excelente'],['bueno','Bueno'],['regular','Medio'],['a refaccionar','A refaccionar'],['a reciclar','A reciclar'],['reciclado','Excelente'],['a estrenar','A estrenar'],['en construccion','A estrenar']];
+  const estOf = s => { const k=tzNorm(s).trim(), k2=k.replace(/\.$/,''); const e=EST.find(x=>k.startsWith(x[0]) || (k2.length>=5 && x[0].startsWith(k2))); return e ? e[1] : ''; };
+  const mEst = main.match(/estado(?:\s*de conservaci[oó]n)?\s*:\s*([^\n]{3,25})/i);
+  let est = mEst ? estOf(mEst[1]) : '';
+  if(!est){ const l = ln.find(s=>/^(excelente|muy bueno|bueno|regular|a refaccionar|a reciclar|reciclado|a estrenar)$/i.test(s)); if(l) est = estOf(l); }
+  if(est){ r.estado = est; r.estadoDe = 'dato'; }
+  else {
+    const K = [[/\ba estrenar\b|en construcci[oó]n/,'A estrenar'],[/a reciclar|para reciclar|reciclar [ií]ntegramente/,'A reciclar'],[/a refaccionar|para refaccionar|necesita (?:refacci|arreglos|actualizaci)|a actualizar/,'A refaccionar'],[/de revista|impecable|reciclad[oa] (?:a nuevo|complet|integral)|totalmente reciclad|como nuevo|\ba nuevo\b/,'Excelente'],[/muy buen estado|renovad[oa]|reciclad[oa]|refaccionad[oa]|list[oa] para (?:habitar|mudarse|entrar|vivir)/,'Muy bueno'],[/buen estado/,'Bueno']];
+    const k = K.find(x=>x[0].test(mainLow));
+    if(k){ r.estado = k[1]; r.estadoDe = 'texto'; } else { r.estado = '—'; r.estadoDe = 'no'; }
+  }
+
+  // dirección
+  let addr = '';
+  const iu = ln.findIndex(s=>/^ubicaci[oó]n$/i.test(s));
+  if(iu>=0 && ln[iu+1] && /\d/.test(ln[iu+1]) && ln[iu+1].length<120) addr = ln[iu+1];
+  if(!addr){
+    const im = ln.findIndex(s=>tzRx('^N\\s*m²\\s*(?:tot|cub)','i').test(s));
+    for(let j=im-1; im>0 && j>=Math.max(0,im-3); j--){ const s=ln[j]; if(/\p{L}/u.test(s) && /\d|,/.test(s) && !/USD|U\$S|\$|expensa|m²|publicidad|consulta|cr[eé]dito|ambientes/i.test(s) && s.length<160){ addr=s; break; } }
+  }
+  if(!addr){ const m = main.match(/(?:direcci[oó]n|ubicaci[oó]n)\s*:\s*([^\n]+)/i); if(m) addr = m[1]; }
+  if(!addr && !r.fuente){ addr = ln.find(s=>/^[A-ZÁÉÍÓÚÑ][\p{L}.' ]{2,40}\s(?:al\s)?\d{2,5}\b/u.test(s) && s.length<70 && !/m2|m²|mts|amb|usd|u\$s|\$|años|baño|dorm|expensa|cochera|balc/i.test(s)) || ''; }
+  if(addr){
+    const parts = addr.split(',').map(s=>s.trim()).filter(Boolean);
+    let calle = (parts.shift()||'').replace(/\.\s*entre\b.*$/i,'').replace(/\s+entre\s.*$/i,'').replace(/\.$/,'').trim();
+    const pi = parts.findIndex(p=>/^piso\s*\d+|^\d+\s*(?:º|°|\.º)?\s*piso/i.test(p));
+    if(pi>=0){ r.piso = (parts[pi].match(/\d+/)||[''])[0]; parts.splice(pi,1); }
+    r.barrio = parts.filter(p=>!/^(caba|capital federal|ciudad aut[oó]noma.*|buenos aires|argentina|bs\.? ?as\.?|gba.*|zona norte|zona oeste|zona sur)$/i.test(p)).join(', ');
+    r.dir = tzTitle(calle) + (r.piso ? `, ${r.piso}.º` : '');
+  }
+  if(!r.piso){ if(/planta baja/i.test(main)) r.piso = 'PB'; else { const mp = main.match(/(?:\bpiso\s*(\d{1,2})\b|(\d{1,2})\s*(?:º|°|\.º)\s*(?:piso\b|[A-H]\b))/i); if(mp) r.piso = mp[1]||mp[2]; } }
+
+  // características (para la ficha de la propiedad tasada)
+  const X = [[/balc[oó]n aterrazado/i,'Balcón aterrazado'],[/balc[oó]n/i,'Balcón'],[/terraza/i,'Terraza'],[/\bpatio\b/i,'Patio'],[/jard[ií]n/i,'Jardín'],[/cochera a (?:media|una) cuadra/i,'Cochera a media cuadra'],[/baulera/i,'Baulera'],[/dependencia/i,'Dependencia de servicio'],[/(?:seguridad|vigilancia) 24/i,'Seguridad 24 hs'],[/pileta|piscina/i,'Pileta'],[/parrilla/i,'Parrilla'],[/\bsum\b/i,'SUM'],[/gimnasio|\bgym\b/i,'Gimnasio'],[/apto cr[eé]dito/i,'Apto crédito'],[/apto profesional/i,'Apto profesional'],[/luminos/i,'Luminoso']];
+  X.forEach(([re,lbl])=>{ if(re.test(main) && !(lbl==='Balcón' && r.extras.includes('Balcón aterrazado'))) r.extras.push(lbl); });
+  if(r.cochera) r.extras.splice(0,0,'Cochera fija');
+  return r;
+}
+
+// ambientes de la propiedad tasada (de la ficha)
+function tzSubjAmb(){ const c = (tzD.casillas||[]).find(x=>/ambiente/i.test(x[0])); const m = c && String(c[1]).match(/\d+/); return m ? +m[0] : null; }
+function tzSubjCub(){ return tzNum(tzD.cub) || (()=>{ const c=(tzD.casillas||[]).find(x=>/cubierta/i.test(x[0])); return c ? tzNum(c[1]) : null; })(); }
+
+function tzCompFromAviso(p){
+  const c = tzNewComp();
+  c.dir = p.dir; c.link = p.link;
+  c.cub = p.cub!=null ? tzF(p.cub,1) : '';
+  c.desc = p.desc ? tzF(p.desc,1) : '';
+  c.precio = p.precio ? tzF(p.precio) : '';
+  c.estado = p.estado || '—'; c.aj = tzEstAj(c.estado);
+  c.cochera = p.cochera>0;
+  const sa = tzSubjAmb(), nota = [];
+  if(p.amb && sa && p.amb!==sa) nota.push(p.amb+' amb.');
+  if(c.cochera) nota.push('con cochera');
+  c.nota = nota.join(', ');
+  c.av = {fuente:p.fuente, estadoDe:p.estadoDe, sinTot:p.tot==null && !p.desc, cocheraDe:p.cocheraDe, moneda:p.moneda};
+  return c;
+}
+function tzCompWarns(c){
+  if(!c.av) return [];
+  const w = [];
+  if(!c.link) w.push('Falta el link: pegalo acá arriba o en “Link del aviso”');
+  if(c.av.moneda==='ARS') w.push('El precio está en pesos: pasalo a dólares');
+  if(!c.av.estadoOk && c.av.estadoDe==='texto') w.push(`Estado estimado por la descripción (${c.estado}): confirmalo`);
+  if(!c.av.estadoOk && c.av.estadoDe==='no') w.push('El aviso no dice el estado: elegilo');
+  if(!c.av.cocheraOk && c.av.cocheraDe==='texto') w.push('Menciona cochera: confirmá si es fija');
+  if(c.av.sinTot && !c.desc) w.push(c.av.fuente==='Argenprop' ? 'Falta la sup. total: en Argenprop abrí la pestaña “Superficie” y cargá los m² desc. (con ⭐ Copiar aviso viene sola)' : 'No dice la sup. total: si tiene balcón o patio, cargá los m² desc.');
+  if(!c.dir) w.push('No encontré la dirección: escribila');
+  return w;
+}
+
+// pegar: un aviso por vez → comparable nuevo, con ubicación en el mapa
+function tzPasteEv(e, kind){
+  const txt = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+  if(!txt.trim()) return;
+  e.preventDefault(); e.target.value = '';
+  kind==='S' ? tzPasteSubject(txt) : tzPasteComp(txt);
+}
+function tzPasteBtn(kind){ const el=$(kind==='S'?'tz-paste-s':'tz-paste-c'); const v=el.value; if(!v.trim()){ showToast('Pegá primero el texto del aviso', true); el.focus(); return; } el.value=''; kind==='S' ? tzPasteSubject(v) : tzPasteComp(v); }
+
+async function tzPasteComp(txt){
+  if(/^\s*https?:\/\/\S+\s*$/.test(txt)){
+    let u = txt.trim(); if(/zonaprop|argenprop/i.test(u)) u = u.replace(/[?#].*$/,'');
+    const dup = tzD.comps.findIndex(c=>c.link && tzLinkId(c.link)===tzLinkId(u));
+    if(dup>=0){ showToast(`Ese link ya está en el comparable ${dup+1}`); return; }
+    const last = tzPasteLast!=null ? tzD.comps[tzPasteLast] : null;
+    if(last && !last.link){ last.link = u; tzRenderComps(); tzChanged(); showToast(`✓ Link agregado al comparable ${tzPasteLast+1}`); }
+    else { tzPendingLink = u; tzPasteMsg('Link guardado. Ahora pegá el texto de ese aviso (Ctrl+A y Ctrl+C en la página).'); }
+    return;
+  }
+  const p = tzParseAviso(txt);
+  if(p.emprend){ tzPasteMsg('Eso es un emprendimiento con varias unidades: abrí la unidad puntual y pegá esa, o cargalo a mano.', true); return; }
+  if(!p.precio || !p.cub){
+    const f = [!p.precio && 'el precio', !p.cub && 'los m² cubiertos'].filter(Boolean).join(' ni ');
+    tzPasteMsg(`No encontré ${f}. Copiá la página entera del aviso (Ctrl+A y Ctrl+C) y pegala de nuevo.`, true); return;
+  }
+  if(!p.link && tzPendingLink) p.link = tzPendingLink;
+  tzPendingLink = null;
+  const dup = tzD.comps.findIndex(c=> (p.link && c.link && tzLinkId(c.link)===tzLinkId(p.link)) || (c.dir && tzNorm(c.dir)===tzNorm(p.dir) && tzNum(c.precio)===p.precio));
+  if(dup>=0){ tzPasteMsg(`Ese aviso ya está cargado (comparable ${dup+1}).`, true); return; }
+  let idx = tzD.comps.findIndex(x=>!x.dir && !tzNum(x.precio));
+  if(idx<0 && tzD.comps.length>=8){ tzPasteMsg('Ya hay 8 comparables (es el máximo de la hoja 2). Quitá alguno para sumar otro.', true); return; }
+  const c = tzCompFromAviso(p);
+  if(idx>=0) tzD.comps[idx] = c; else { tzD.comps.push(c); idx = tzD.comps.length-1; }
+  tzPasteLast = idx;
+  tzRenderComps(); tzMapSync(); tzChanged();
+  const w = tzCompWarns(c);
+  tzPasteMsg(`✓ Comparable ${idx+1}: ${c.dir||'sin dirección'} · ${c.cub} m² cub.${c.desc?' + '+c.desc+' desc.':''} · USD ${c.precio} · ${c.estado}${c.cochera?' · con cochera':''}${w.length?` — revisá ${w.length===1?'1 dato marcado':w.length+' datos marcados'}`:''}`);
+  // ubicar en el mapa sin interrumpir (si no la encuentra queda el botón 📍)
+  if(tzD.lat==null && tzD.dir && tzD.dir.trim()) await tzGeoSubjectQuiet();
+  if(c.dir){ const pt = await tzGeocode(c.dir); if(pt && tzD.comps[idx]===c){ c.lat=pt[0]; c.lon=pt[1]; tzMapSync(true); tzUpdateLocBtns(); tzChanged(); } }
+}
+async function tzGeoSubjectQuiet(){ const p = await tzGeocode(tzD.dir); if(p){ tzD.lat=p[0]; tzD.lon=p[1]; tzD.comps.forEach(c=>{ if(c.mismo){ c.lat=p[0]; c.lon=p[1]; } }); tzMapSync(true); tzUpdateLocBtns(); tzChanged(); } return !!p; }
+function tzPasteMsg(m, err, kind){ const el=$(kind==='S'?'tz-paste-s-msg':'tz-paste-msg'); if(el){ el.textContent=m; el.className='tz-paste-msg'+(err?' err':' ok'); } showToast(m, !!err); }
+
+// pegar los datos de la propiedad tasada: completa solo lo que está vacío
+function tzPasteSubject(txt){
+  const p = tzParseAviso(txt), d = tzD, done = [];
+  const setIf = (k, v, lbl) => { if(v!=null && v!=='' && !String(d[k]||'').trim()){ d[k] = String(v); done.push(lbl); } };
+  setIf('dir', p.dir, 'dirección'); setIf('barrio', p.barrio, 'barrio');
+  const cas = (re, v) => { if(v==null || v==='') return; const c = d.casillas.find(x=>re.test(x[0])); if(c && !String(c[1]).trim()){ c[1] = String(v); done.push(c[0].toLowerCase()); } };
+  cas(/cubierta/i, p.cub!=null ? tzF(p.cub,1)+' m²' : null);
+  cas(/^ambiente/i, p.amb); cas(/dormitorio/i, p.dorm); cas(/baño/i, p.banos);
+  cas(/antig/i, p.antig!=null ? (p.antig===0 ? 'A estrenar' : p.antig+' años') : null);
+  cas(/^piso/i, [p.piso ? (p.piso==='PB' ? 'PB' : p.piso+'.º') : '', p.disp ? p.disp.toLowerCase() : ''].filter(Boolean).join(' '));
+  if(p.desc && p.descTipo) cas(new RegExp('^'+p.descTipo.split(' ')[0],'i'), tzF(p.desc,1)+' m²');
+  setIf('cub', p.cub!=null ? tzF(p.cub,1) : null, 'm² cubiertos');
+  if(p.desc){ setIf('desc', tzF(p.desc,1), 'm² descubiertos'); if(p.descTipo && TZ_DESC.includes(p.descTipo)) d.descLbl = p.descTipo; }
+  if(p.precio && p.moneda==='USD') setIf('publicado', tzF(p.precio), 'precio publicado');
+  if(p.expensas && /expensa/i.test(d.meta3l)) setIf('meta3v', '$ '+tzF(p.expensas), 'expensas');
+  if(p.cochera && !tzNum(d.coch)){ d.coch = String(d.cochComp||''); done.push('cochera'); }
+  const est = {'Excelente':5,'A estrenar':5,'A nuevo':5,'Muy bueno':4,'Bueno':3,'Medio':2,'A refaccionar':2,'A reciclar':1}[p.estado];
+  if(est && p.estadoDe==='dato'){ d.estado = est; done.push('estado'); }
+  let nx = 0; p.extras.forEach(x=>{ if(d.extras.length<6 && !d.extras.some(y=>tzNorm(y)===tzNorm(x))){ d.extras.push(x); nx++; } }); if(nx) done.push(nx+' características');
+  if(!done.length){ tzPasteMsg('No encontré datos nuevos para completar (lo que ya tenía datos no se pisa).', true, 'S'); return; }
+  tzRenderForm(); setTimeout(tzInitMap, 30); tzChanged();
+  const el = $('tz-paste-s-msg'); if(el){ el.textContent = '✓ Completé: '+done.join(', ')+'. Revisá la ficha.'; el.className='tz-paste-msg ok'; }
+  showToast('✓ Ficha completada: revisá los datos');
+  if(d.lat==null && d.dir) setTimeout(tzGeoSubjectQuiet, 300);
+}
+
+// buscar comparables: abre Zonaprop / Argenprop ya filtrados
+function tzBqDefaults(){
+  const b = tzNorm(tzD.barrio||'');
+  const hit = TZ_BARRIOS.slice().sort((a,b2)=>b2.length-a.length).find(x=>b.includes(tzNorm(x)));
+  const barrio = hit || (tzD.barrio||'').split(/[,·]/)[0].trim();
+  const cub = tzSubjCub();
+  const tipo = tzNorm((tzD.casillas.find(x=>/^tipo/i.test(x[0]))||[,''])[1]);
+  return {barrio, amb: tzSubjAmb()||'', m2a: cub ? Math.floor(cub*0.8/5)*5 : '', m2b: cub ? Math.ceil(cub*1.2/5)*5 : '', tipo: /casa/.test(tipo)?'casas':/\bph\b/.test(tipo)?'ph':'departamentos'};
+}
+function tzBqRender(){
+  const q = tzBqDefaults();
+  ['barrio','amb','m2a','m2b'].forEach(k=>{ const el=$('tz-bq-'+k); if(el && !el.dataset.touched) el.value = q[k]; });
+  const t=$('tz-bq-tipo'); if(t && !t.dataset.touched) t.value = q.tipo;
+}
+function tzBuscar(portal){
+  const v = k => ($('tz-bq-'+k)?.value||'').trim();
+  const slug = tzSlug(v('barrio')), amb = parseInt(v('amb'))||0, a = parseInt(v('m2a'))||0, b = parseInt(v('m2b'))||0, tipo = v('tipo')||'departamentos';
+  if(!slug){ showToast('Escribí el barrio para buscar', true); $('tz-bq-barrio')?.focus(); return; }
+  let url;
+  if(portal==='zp') url = `https://www.zonaprop.com.ar/${tipo}-venta-${slug}${amb?`-${amb}-ambientes`:''}${a&&b?`-${a}-${b}-m2-cubiertos`:''}.html`;
+  else url = `https://www.argenprop.com/${tipo}/venta/${slug}${amb?`/${amb}-ambientes`:''}${a&&b?`?${a}-${b}-m2-cubiertos`:''}`;
+  window.open(url, '_blank', 'noopener');
+}
+// botón para la barra de favoritos: copia el aviso entero con su link
+const TZ_BOOKMARKLET = "javascript:(()=>{const x=[...document.querySelectorAll('[id^=\\'section-\\']')].map(e=>e.textContent.replace(/\\s+/g,' ').trim()).join('\\n');const t=location.href+'\\n\\n'+x+'\\n\\n'+document.body.innerText;const ok=()=>{const d=document.createElement('div');d.textContent='✓ Aviso copiado: pegalo en el panel (Ctrl+V)';d.style.cssText='position:fixed;z-index:2147483647;top:18px;left:0;right:0;margin:auto;width:max-content;max-width:90vw;background:#7A1F2B;color:#fff;font:600 15px/1.3 sans-serif;padding:12px 18px;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.3)';document.body.appendChild(d);setTimeout(()=>d.remove(),2500)};const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()};try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}})()";
+
+
 const RC_TIPOS = [['video','Ideas de videos'],['informe','Informes'],['normativa','Normativas'],['noticia','Noticias']];
 const RC_ESTADOS = ['Idea','En producción','Publicado'];
 let recursos = [], rcLoaded = false, rcTab = lsGet('sa_rc_tab') || 'video', rcEditing = null;
