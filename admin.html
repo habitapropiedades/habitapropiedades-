@@ -307,6 +307,15 @@ textarea{resize:vertical;min-height:80px}
 .inv-right a{font-size:.8rem;color:var(--wine);text-decoration:none;font-weight:500}
 .inv-pill{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--cream2);color:var(--ink3)}
 .inv-pill.on{background:var(--green);color:#fff}
+/* Inversiones: carga desde Excel */
+.iv-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.iv-steps div{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:.86rem;line-height:1.5;color:var(--ink2)}
+.iv-steps b{display:block;color:var(--ink);font-size:.92rem;margin-bottom:3px}
+.iv-cnt{font-variant-numeric:tabular-nums}
+.iv-warn{color:#9A5B00;font-size:.8rem}
+.iv-off td{opacity:.5}
+#page-inversiones .sel{padding:7px 10px;font-size:.88rem}
+@media(max-width:760px){.iv-steps{grid-template-columns:1fr}}
 .switch{position:relative;width:52px;height:30px;flex:none;cursor:pointer}
 .switch input{opacity:0;width:0;height:0;position:absolute}
 .switch .sl{position:absolute;inset:0;background:var(--line);border-radius:999px;transition:.2s}
@@ -675,7 +684,7 @@ textarea{resize:vertical;min-height:80px}
         <input class="search" id="p-search" placeholder="Buscar por dirección, zona o título…" oninput="renderTable()"/>
         <select class="sel" id="p-f-estado" onchange="renderTable()">
           <option value="">Todas</option><option value="activa">Activas en web</option><option value="oculta">Ocultas</option>
-          <option value="reservada">Reservadas</option><option value="vendida">Vendidas</option>
+          <option value="reservada">Reservadas</option><option value="vendida">Vendidas</option><option value="estrenar">A estrenar</option>
         </select>
       </div>
       <div class="table-wrap">
@@ -684,6 +693,51 @@ textarea{resize:vertical;min-height:80px}
           <tbody id="prop-table"><tr><td colspan="9" class="loading">Cargando…</td></tr></tbody>
         </table>
       </div>
+    </section>
+
+    <!-- INVERSIONES -->
+    <section class="page" id="page-inversiones">
+      <div class="page-head">
+        <div><div class="page-title">Inversiones</div><div class="page-sub">Lo que se ve en inversiones.html: oportunidades agrupadas por etapa, barrio y tipología, sin nombres de proyectos, direcciones ni desarrolladoras.</div></div>
+        <div class="head-actions">
+          <a class="btn btn-ghost" href="https://sandraarano.com.ar/inversiones.html?preview=1" target="_blank" rel="noopener">Vista previa ↗</a>
+          <label class="btn btn-ghost" for="inv-file" style="cursor:pointer">⬆ Subir Excel</label>
+          <input type="file" id="inv-file" accept=".xlsx,.xls" hidden onchange="invLeerExcel(this.files[0]);this.value=''"/>
+          <button class="btn btn-primary" id="inv-pub-btn" onclick="invPublicar()" disabled>Publicar en la web</button>
+        </div>
+      </div>
+      <div id="inv-notice"></div>
+      <div class="iv-steps">
+        <div><b>1 · Subí el Excel</b>El de control web (hoja «Unidades») o directamente la cartera de la desarrolladora.</div>
+        <div><b>2 · Revisá barrios y etapas</b>Elegí el barrio que se muestra de cada proyecto. Los nombres y direcciones quedan solo en esta pantalla.</div>
+        <div><b>3 · Publicá</b>La web arma una tarjeta por etapa + barrio + tipología con el anticipo más bajo y su plan de cuotas.</div>
+      </div>
+      <div id="inv-import" style="display:none">
+        <div class="card" style="margin-bottom:18px">
+          <div class="card-title">Proyectos del archivo <span class="muted" style="font:500 .8rem 'Jost',sans-serif" id="inv-file-name"></span></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Proyecto (interno)</th><th>Etapa</th><th class="num">Unidades</th><th>Barrio en la web</th><th>Se publica</th></tr></thead>
+            <tbody id="inv-proj-table"></tbody>
+          </table></div>
+        </div>
+        <div class="card" style="margin-bottom:18px">
+          <div class="card-title">Así quedan las tarjetas <span class="badge b-wine" id="inv-prev-n"></span></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Etapa</th><th>Barrio</th><th>Tipología</th><th class="num">Inversión inicial desde</th><th>Financiación</th><th>Entrega</th><th class="num">Unidades</th></tr></thead>
+            <tbody id="inv-prev-table"></tbody>
+          </table></div>
+          <p class="muted" style="font-size:.8rem;margin-top:10px">La columna «Unidades» es solo para vos: en la web no se muestra. Las unidades marcadas como no disponibles o vendidas no se cuentan.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Publicado en la web ahora</div>
+        <div class="muted" style="font-size:.88rem;margin:-6px 0 12px" id="inv-pub-sub">Cargando…</div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Etapa</th><th>Barrio</th><th>Tipología</th><th class="num">Inversión inicial desde</th><th>Financiación</th><th>Entrega</th></tr></thead>
+          <tbody id="inv-pub-table"><tr><td colspan="6" class="loading">Cargando…</td></tr></tbody>
+        </table></div>
+      </div>
+      <p class="muted" style="font-size:.8rem;margin-top:14px;line-height:1.55">Las unidades terminadas (a estrenar) no van acá: se cargan una por una en <a href="#" onclick="goPage('propiedades');return false">Propiedades</a> con Condición «A estrenar». La sección se activa o pausa desde Inicio.</p>
     </section>
 
     <!-- RESEÑAS -->
@@ -786,6 +840,9 @@ textarea{resize:vertical;min-height:80px}
           <div class="form-group"><label>Operación</label><select id="f-operacion"><option value="Venta">Venta</option><option value="Alquiler">Alquiler</option></select></div>
           <div class="form-group"><label>Tipo</label><select id="f-tipo"><option>Departamento</option><option>Casa</option><option>PH</option><option>Local</option><option>Terreno</option></select></div>
           <div class="form-group"><label>Zona</label><input id="f-zona" type="text" placeholder="Ej: Villa Urquiza, CABA"/></div>
+          <div class="form-group"><label>Condición</label><select id="f-condicion"><option value="">Usada</option><option value="A estrenar">A estrenar</option></select></div>
+          <div class="form-group"><label>Piso</label><input id="f-piso" type="text" placeholder="Ej: 2 · PB"/></div>
+          <div class="form-group"><label>Unidad <span class="muted">(interno, no se muestra)</span></label><input id="f-unidad" type="text" placeholder="Ej: 2B"/></div>
           <div class="form-group"><label>Ambientes</label><input id="f-ambientes" type="number" min="0" placeholder="2"/></div>
           <div class="form-group"><label>Baños</label><input id="f-banos" type="number" min="0" placeholder="1"/></div>
           <div class="form-group"><label>Metros m²</label><input id="f-metros" type="number" step="0.1" placeholder="57"/></div>
@@ -1209,9 +1266,10 @@ const ICONS = {
   nosotros:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>',
   blog:'<svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5"/><path d="M8 13h8M8 17h6"/></svg>',
   tasaciones:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9.5 17v-3M12.5 17v-6M15.5 17v-4"/></svg>',
+  inversiones:'<svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 20V11h3v9M10.5 20V7h3v13M15 20v-6h3v6"/><path d="M5 7.5l4-3 4 2 6-3.5"/></svg>',
   recursos:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.5 1.1-2.1A6 6 0 0 0 12 3z"/></svg>'
 };
-const PAGES = [['inicio','Inicio'],['contactos','Contactos'],['propiedades','Propiedades'],['tasaciones','Tasaciones'],['resenas','Reseñas'],['blog','Blog'],['recursos','Recursos'],['nosotros','Nosotros']];
+const PAGES = [['inicio','Inicio'],['contactos','Contactos'],['propiedades','Propiedades'],['inversiones','Inversiones'],['tasaciones','Tasaciones'],['resenas','Reseñas'],['blog','Blog'],['recursos','Recursos'],['nosotros','Nosotros']];
 
 // =====================================================================
 //  HELPERS
@@ -1328,6 +1386,7 @@ function goPage(name){
   if(name==='blog' && !postsLoaded){ postsLoaded=true; loadPosts(); }
   if(name==='tasaciones' && !tzLoaded){ tzLoaded=true; loadTasaciones(); }
   if(name==='recursos' && !rcLoaded){ rcLoaded=true; loadRecursos(); }
+  if(name==='inversiones' && !invLoaded){ invLoaded=true; loadInvPub(); }
   lsSet('sa_admin_page', name);
   window.scrollTo(0,0);
 }
@@ -1344,6 +1403,195 @@ function startApp(){
   loadStats();
   loadResenas();
   loadInversionesFlag();
+}
+
+// =====================================================================
+//  INVERSIONES · vidriera publicada en ajustes › inversiones_oportunidades
+//  Se sube el Excel (control web o la cartera de la desarrolladora), se elige
+//  el barrio de cada proyecto y se publican SOLO datos agrupados y anónimos:
+//  etapa, barrio, tipología, anticipo desde, plan de cuotas y entrega.
+//  Nombres, direcciones, desarrolladoras, pisos y unidades nunca salen de esta pantalla.
+// =====================================================================
+const INV_ETAPAS = { terrenos:'Terrenos', prepozo:'Prepozo', pozo:'Pozo' };
+const INV_BARRIOS = ['Agronomía','Almagro','Balvanera','Belgrano','Boedo','Caballito','Chacarita','Coghlan','Colegiales','La Paternal','Montserrat','Núñez','Palermo','Palermo Hollywood','Palermo Soho','Parque Chas','Puerto Madero','Recoleta','Retiro','Saavedra','San Cristóbal','San Nicolás','San Telmo','Villa Crespo','Villa del Parque','Villa Devoto','Villa Ortúzar','Villa Pueyrredón','Villa Urquiza'];
+const INV_MAP_KEY = 'sa_inv_barrios';
+let invLoaded = false, invUnits = [], invProj = [];
+const invR2 = n => Math.round(n * 100) / 100;
+const invUsd = n => 'USD ' + Math.round(n).toLocaleString('es-AR');
+function invTipo(o){ return o.amb === 'local' ? 'Local comercial' : (o.amb == 1 ? '1 ambiente' : o.amb + ' ambientes'); }
+function invMes(ym){ const m = /^(\d{4})-(\d{2})/.exec(ym || ''); return m ? ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+m[2] - 1] + ' ' + m[1] : (ym || '—'); }
+function invPlan(o){ return o.cuotas ? `${o.pct}% + ${o.cuotas} cuotas de ${invUsd(o.cuota)}` : (o.plan || '—'); }
+function invFilas(ops, conN){
+  if (!ops || !ops.length) return `<tr><td colspan="${conN ? 7 : 6}" class="empty">Sin oportunidades: la web muestra «Estamos incorporando nuevas oportunidades».</td></tr>`;
+  return ops.map(o => `<tr><td>${esc(INV_ETAPAS[o.etapa] || o.etapa)}</td><td><b>${esc(o.barrio)}</b></td><td>${esc(invTipo(o))}</td><td class="num"><b>${invUsd(o.desde)}</b></td><td>${esc(invPlan(o))}</td><td>${esc(invMes(o.entrega))}</td>${conN ? `<td class="num">${o.n}</td>` : ''}</tr>`).join('');
+}
+async function loadInvPub(){
+  try{
+    const r = await apiJSON('/rest/v1/ajustes?clave=eq.inversiones_oportunidades&select=valor,updated_at');
+    const v = r[0] && r[0].valor;
+    if (v && Array.isArray(v.oportunidades)) {
+      $('inv-pub-sub').textContent = `Última publicación: ${fmtFechaHora(r[0].updated_at || v.actualizado)} · ${v.oportunidades.length} ${v.oportunidades.length === 1 ? 'tarjeta' : 'tarjetas'}`;
+      $('inv-pub-table').innerHTML = invFilas(v.oportunidades);
+    } else {
+      $('inv-pub-sub').textContent = 'Todavía no se publicó nada desde el panel: la web muestra la cartera de respaldo que viene en inversiones.html (diciembre 2026). Subí el Excel y publicá para reemplazarla.';
+      $('inv-pub-table').innerHTML = '<tr><td colspan="6" class="muted">—</td></tr>';
+    }
+  }catch(e){
+    $('inv-pub-table').innerHTML = '<tr><td colspan="6" class="muted">—</td></tr>';
+    if (e.status === 404 || /ajustes/i.test(e.message || '')) $('inv-notice').innerHTML = '<div class="notice">Falta crear la tabla <code>ajustes</code> en Supabase: corré <code>supabase-ajustes.sql</code> una sola vez (SQL Editor).</div>';
+    else $('inv-pub-sub').textContent = 'No se pudo leer lo publicado: ' + e.message;
+  }
+}
+
+// ---- lectura del Excel ----
+function invCargarXLSX(){
+  if (window.XLSX) return Promise.resolve();
+  return new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; sc.onload = ok; sc.onerror = () => ko(new Error('No se pudo cargar el lector de Excel (revisá la conexión)')); document.head.appendChild(sc); });
+}
+function invNum(v){
+  if (v == null || v === '') return null;
+  if (typeof v === 'number') return isFinite(v) ? v : null;
+  let t = String(v).replace(/[^\d,.\-]/g, ''); if (!t) return null;
+  if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+  const n = parseFloat(t); return isFinite(n) ? n : null;
+}
+function invEtapa(v){
+  const n = norm(v);
+  if (/terreno|lote/.test(n)) return 'terrenos';
+  if (/pre.?pozo|preventa|lanzamiento/.test(n)) return 'prepozo';
+  if (/pozo|construcc|obra/.test(n)) return 'pozo';
+  if (/termin|estrenar|inmediat|usad|listo/.test(n)) return 'terminado';
+  return '';
+}
+function invEntrega(v){
+  if (v == null || v === '') return '';
+  const pad = x => String(x).padStart(2, '0');
+  if (typeof v === 'number' && v > 20000 && window.XLSX) { const d = XLSX.SSF.parse_date_code(v); if (d) return `${d.y}-${pad(d.m)}`; }
+  if (v instanceof Date && !isNaN(v)) return `${v.getFullYear()}-${pad(v.getMonth() + 1)}`;
+  const t = norm(v);
+  let m = /(\d{4})[-\/.](\d{1,2})/.exec(t); if (m) return `${m[1]}-${pad(m[2])}`;
+  m = /(\d{1,2})[-\/.](\d{4})/.exec(t); if (m) return `${m[2]}-${pad(m[1])}`;
+  const mi = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'].findIndex(x => t.includes(x));
+  m = /(\d{4}|\d{2})\s*$/.exec(t.replace(/[^\d ]/g, ' ').trim());
+  if (mi >= 0 && m) return `${m[1].length === 2 ? '20' + m[1] : m[1]}-${pad(mi + 1)}`;
+  return String(v);
+}
+async function invLeerExcel(file){
+  if (!file) return;
+  try{
+    await invCargarXLSX();
+    const wb = XLSX.read(await file.arrayBuffer(), { type:'array' });
+    let rows = null, hi = -1;
+    const orden = wb.SheetNames.slice().sort((a, b) => (norm(b) === 'unidades') - (norm(a) === 'unidades'));
+    for (const name of orden) {
+      const R = XLSX.utils.sheet_to_json(wb.Sheets[name], { header:1, raw:true, defval:null });
+      const i = R.findIndex(r => r && r.some(c => /^(estado|etapa)$/.test(norm(c).trim())) && r.some(c => /proyecto|direcci/.test(norm(c))));
+      if (i >= 0) { rows = R; hi = i; break; }
+    }
+    if (!rows) throw new Error('No encontré la tabla de unidades: tiene que haber una fila de títulos con «Proyecto» y «Estado» (o «Etapa»).');
+    const H = rows[hi].map(c => norm(c).replace(/\s+/g, ' ').trim());
+    const col = (...t) => H.findIndex(h => h && t.some(x => typeof x === 'string' ? h === x : x.test(h)));
+    const C = {
+      proy: col(/^proyecto/), dir: col(/^direccion/), estado: col('estado', 'etapa', /^etapa/), entrega: col(/^entrega/),
+      amb: col(/^ambientes/), tipo: col('tipo', /^tipo de unidad/), fin: col(/^financiado/), contado: col(/^contado/),
+      pct: col('anticipo %', 'anticipo (%)', /^anticipo %/), cuotas: col('cuotas', /^cantidad de cuotas/),
+      ant: col(/^anticipo estimado/, /^anticipo \(usd\)/), cuota: col(/^cuota estimada/, /^cuota \(usd\)/),
+      barrio: col(/barrio/), disp: col(/^disponib/), pub: col(/^modulo/, /^publicar/), obs: col(/^observ/)
+    };
+    if (C.estado < 0 || (C.proy < 0 && C.dir < 0)) throw new Error('Faltan las columnas «Proyecto» o «Estado».');
+    const g = (r, k) => C[k] >= 0 ? r[C[k]] : null;
+    const mapa = (() => { try { return JSON.parse(lsGet(INV_MAP_KEY) || '{}'); } catch(e) { return {}; } })();
+    invUnits = []; const P = {};
+    rows.slice(hi + 1).forEach(r => {
+      if (!r) return;
+      const proy = String(g(r, 'proy') || '').trim(), dir = String(g(r, 'dir') || '').trim(), est = g(r, 'estado');
+      if ((!proy && !dir) || !est) return;
+      const etapa = invEtapa(est);
+      const tipo = norm(g(r, 'tipo'));
+      const ambN = parseInt(invNum(g(r, 'amb'))) || (/mono/.test(norm(g(r, 'amb'))) ? 1 : 0);
+      const amb = /local/.test(tipo) ? 'local' : ambN;
+      const fin = invNum(g(r, 'fin')), contado = invNum(g(r, 'contado'));
+      let pct = invNum(g(r, 'pct')); if (pct != null && pct > 1) pct = pct / 100;
+      const cuotas = parseInt(invNum(g(r, 'cuotas'))) || 0;
+      let anticipo = invNum(g(r, 'ant')), cuota = invNum(g(r, 'cuota'));
+      if (!(anticipo > 0)) anticipo = null; if (!(cuota > 0)) cuota = null;
+      if (anticipo == null && fin && pct != null) anticipo = fin * pct;
+      if (cuota == null && fin && anticipo != null && cuotas) cuota = (fin - anticipo) / cuotas;
+      const dv = norm(g(r, 'disp')), ob = norm(g(r, 'obs')), pb = norm(g(r, 'pub'));
+      const disponible = !(/^(no|vendid|reservad)/.test(dv) || /vendid|reservad/.test(ob));
+      const key = norm(dir || proy);
+      const u = { key, etapa, amb, fin, contado, pct, cuotas, anticipo, cuota, entrega: invEntrega(g(r, 'entrega')), disponible };
+      invUnits.push(u);
+      if (!P[key]) {
+        const bFile = String(g(r, 'barrio') || '').trim();
+        P[key] = { key, nombre: proy && dir && norm(proy) !== norm(dir) ? `${proy} · ${dir}` : (proy || dir), etapas: new Set(), n: 0, nDisp: 0,
+          barrio: bFile || mapa[key] || '', noPublicar: /no publicar/.test(pb), soloProp: /propiedad/.test(pb) };
+      }
+      P[key].etapas.add(etapa); P[key].n++; if (disponible) P[key].nDisp++;
+    });
+    invProj = Object.values(P).map(p => {
+      const inv = [...p.etapas].some(e => INV_ETAPAS[e]);
+      p.terminado = !inv; p.incluir = inv && !p.noPublicar && !p.soloProp;
+      return p;
+    });
+    if (!invUnits.length) throw new Error('El archivo no tiene unidades con proyecto y estado.');
+    $('inv-file-name').textContent = '· ' + file.name;
+    $('inv-import').style.display = '';
+    invRender();
+    showToast(`Leí ${invUnits.length} unidades de ${invProj.length} proyectos`);
+  }catch(e){ console.error(e); showToast(e.message, true); }
+}
+function invSetBarrio(i, v){
+  const p = invProj[i]; if (!p) return;
+  p.barrio = v;
+  try { const m = JSON.parse(lsGet(INV_MAP_KEY) || '{}'); m[p.key] = v; lsSet(INV_MAP_KEY, JSON.stringify(m)); } catch(e) {}
+  invRender();
+}
+function invSetIncluir(i, on){ const p = invProj[i]; if (p && !p.terminado) { p.incluir = on; invRender(); } }
+// el barrio es lo único de cada proyecto que sale a la web: sin números ni nombres de proyecto
+function invBarrioValido(b){ return !!b && !/\d/.test(b) && !invProj.some(p => norm(p.nombre) === norm(b) || p.key === norm(b)); }
+function invGrupos(){
+  const G = {};
+  invUnits.forEach(u => {
+    const p = invProj.find(x => x.key === u.key);
+    if (!p || !p.incluir || !invBarrioValido(p.barrio) || !INV_ETAPAS[u.etapa] || !u.disponible || !u.amb) return;
+    const desde = u.anticipo != null ? u.anticipo : (!u.fin ? u.contado : null);
+    if (!(desde > 0)) return;
+    const o = { etapa:u.etapa, barrio:p.barrio, amb:u.amb, desde:invR2(desde), entrega:u.entrega || '', n:1 };
+    if (u.cuotas && u.cuota) { o.pct = Math.round((u.pct || 0) * 100); o.cuotas = u.cuotas; o.cuota = invR2(u.cuota); }
+    else o.plan = u.fin ? 'A convenir' : 'Contado';
+    const k = [o.etapa, o.barrio, o.amb].join('|');
+    if (!G[k]) G[k] = o; else { o.n = G[k].n + 1; if (o.desde < G[k].desde) G[k] = o; else G[k].n++; }
+  });
+  return Object.values(G).sort((a, b) => a.desde - b.desde);
+}
+function invRender(){
+  $('inv-proj-table').innerHTML = invProj.map((p, i) => {
+    const et = [...p.etapas].map(e => INV_ETAPAS[e] || (e === 'terminado' ? 'Terminado' : '¿?')).join(', ');
+    const opts = [...new Set([...INV_BARRIOS, p.barrio].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+    const sel = p.terminado ? '<span class="muted">—</span>' : `<select class="sel" onchange="invSetBarrio(${i},this.value)"><option value="">— Elegir —</option>${opts.map(b => `<option${b === p.barrio ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select>${p.incluir && !invBarrioValido(p.barrio) ? '<div class="iv-warn">Elegí el barrio para que se publique</div>' : ''}`;
+    const pub = p.terminado ? '<span class="muted" style="font-size:.82rem">No · va en Propiedades en venta</span>' : `<label class="checkbox-item" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" ${p.incluir ? 'checked' : ''} onchange="invSetIncluir(${i},this.checked)"/> ${p.incluir ? 'Sí' : 'No'}</label>`;
+    return `<tr class="${p.incluir ? '' : 'iv-off'}"><td><b>${esc(p.nombre)}</b></td><td>${esc(et)}</td><td class="num iv-cnt">${p.nDisp}${p.nDisp !== p.n ? ` <span class="muted">/ ${p.n}</span>` : ''}</td><td>${sel}</td><td>${pub}</td></tr>`;
+  }).join('');
+  const G = invGrupos();
+  $('inv-prev-n').textContent = G.length + (G.length === 1 ? ' tarjeta' : ' tarjetas');
+  $('inv-prev-table').innerHTML = invFilas(G, true);
+  $('inv-pub-btn').disabled = false;
+}
+async function invPublicar(){
+  const falta = invProj.filter(p => p.incluir && !invBarrioValido(p.barrio));
+  if (falta.length) { showToast('Falta elegir el barrio de: ' + falta.map(p => p.nombre).join(', '), true); return; }
+  const ops = invGrupos().map(({ n, ...o }) => o);
+  if (!ops.length && !confirm('No queda ninguna oportunidad para publicar: la web va a mostrar «Estamos incorporando nuevas oportunidades» en las tres etapas. ¿Publicar igual?')) return;
+  const btn = $('inv-pub-btn'); btn.disabled = true; btn.textContent = 'Publicando…';
+  try{
+    await apiJSON('/rest/v1/ajustes?on_conflict=clave', { method:'POST', headers:{ Prefer:'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify({ clave:'inversiones_oportunidades', valor:{ actualizado: hoyISO(), oportunidades: ops }, updated_at: new Date().toISOString() }) });
+    showToast(`✓ Publicado: la web ya muestra ${ops.length} ${ops.length === 1 ? 'oportunidad' : 'oportunidades'}`);
+    loadInvPub();
+  }catch(e){ showToast('No se pudo publicar: ' + (e.body || e.message).slice(0, 140), true); }
+  btn.textContent = 'Publicar en la web'; btn.disabled = false;
 }
 
 // =====================================================================
@@ -1767,8 +2015,8 @@ function renderTable(){
   const filtering = !!(q||fe);
   const stat = {}; (stats30?.propiedades||[]).forEach(x=>stat[String(x.propiedad_id)]=x);
   const rows = props.map((p,idx)=>({p,idx})).filter(({p}) =>
-    (!q || norm([p.direccion,p.zona,p.titulo].join(' ')).includes(q)) &&
-    (!fe || (fe==='activa'&&p.activa) || (fe==='oculta'&&!p.activa) || (fe==='reservada'&&p.reservada) || (fe==='vendida'&&p.vendida)));
+    (!q || norm([p.direccion,p.zona,p.titulo,p.unidad].join(' ')).includes(q)) &&
+    (!fe || (fe==='activa'&&p.activa) || (fe==='oculta'&&!p.activa) || (fe==='reservada'&&p.reservada) || (fe==='vendida'&&p.vendida) || (fe==='estrenar'&&p.condicion==='A estrenar')));
   tbody.innerHTML = rows.length ? rows.map(({p,idx}) => {
     const s = stat[String(p.id)] || {};
     const interesados = contactos.filter(c=>String(c.propiedad_id)===String(p.id)).length;
@@ -1776,7 +2024,7 @@ function renderTable(){
     const nf = (p.fotos||'').split(',').filter(f=>f.trim()).length;
     return `<tr>
       <td style="width:76px">${imgTag(p)}</td>
-      <td class="p-dir"><b>${esc(p.direccion||'—')}</b><span class="p-sub" title="${esc(p.titulo||'')}">${esc(p.titulo||'')}</span><span class="badge ${badgeClass}" style="margin-top:5px">${esc(p.badge||'En Venta')}</span> <span class="muted" style="font-size:.78rem">${nf} foto${nf!==1?'s':''}</span></td>
+      <td class="p-dir"><b>${esc(p.direccion||'—')}</b><span class="p-sub" title="${esc(p.titulo||'')}">${esc(p.titulo||'')}</span><span class="badge ${badgeClass}" style="margin-top:5px">${esc(p.badge||'En Venta')}</span>${p.condicion==='A estrenar'?' <span class="badge b-green" style="margin-top:5px">A estrenar</span>':''}${p.piso||p.unidad?` <span class="muted" style="font-size:.78rem">${esc([p.piso?'Piso '+p.piso:'',p.unidad?'UF '+p.unidad:''].filter(Boolean).join(' · '))}</span>`:''} <span class="muted" style="font-size:.78rem">${nf} foto${nf!==1?'s':''}</span></td>
       <td style="min-width:120px">${esc(p.zona||'—')}<br><span class="muted" style="font-size:.8rem">${esc(p.tipo||'')} · ${esc(p.operacion||'Venta')}</span></td>
       <td class="serif" style="font-size:1.02rem;white-space:nowrap">${esc(p.precio||'—')}</td>
       <td class="num">${stats30?fmtN(s.vistas||0):'—'}</td>
@@ -2044,14 +2292,15 @@ async function optimizarFotosExistentes(){
 }
 
 // modal propiedad
-const F_TEXT = ['f-direccion','f-titulo','f-zona','f-ambientes','f-banos','f-metros','f-metros-cubiertos','f-metros-descubiertos','f-dormitorios','f-cochera','f-antiguedad','f-precio','f-expensas','f-descripcion-corta','f-descripcion'];
+const F_TEXT = ['f-direccion','f-titulo','f-zona','f-piso','f-unidad','f-ambientes','f-banos','f-metros','f-metros-cubiertos','f-metros-descubiertos','f-dormitorios','f-cochera','f-antiguedad','f-precio','f-expensas','f-descripcion-corta','f-descripcion'];
 function openModal(id=null){
   editingId=id; fotos.forEach(f=>{ if(f.kind==='new') URL.revokeObjectURL(f.url); }); fotos=[];
   if(id){
     const p=props.find(x=>x.id===id); $('modal-title').textContent='Editar propiedad';
-    const map={'f-direccion':'direccion','f-titulo':'titulo','f-zona':'zona','f-ambientes':'ambientes','f-banos':'banos','f-metros':'metros','f-metros-cubiertos':'metros_cubiertos','f-metros-descubiertos':'metros_descubiertos','f-dormitorios':'dormitorios','f-antiguedad':'antiguedad','f-precio':'precio','f-expensas':'expensas','f-descripcion-corta':'descripcion_corta','f-descripcion':'descripcion'};
+    const map={'f-direccion':'direccion','f-titulo':'titulo','f-zona':'zona','f-piso':'piso','f-unidad':'unidad','f-ambientes':'ambientes','f-banos':'banos','f-metros':'metros','f-metros-cubiertos':'metros_cubiertos','f-metros-descubiertos':'metros_descubiertos','f-dormitorios':'dormitorios','f-antiguedad':'antiguedad','f-precio':'precio','f-expensas':'expensas','f-descripcion-corta':'descripcion_corta','f-descripcion':'descripcion'};
     Object.entries(map).forEach(([el,k])=>$(el).value=p[k]??'');
     $('f-cochera').value=(p.cochera===0||p.cochera)?p.cochera:'';
+    $('f-condicion').value=p.condicion==='A estrenar'?'A estrenar':'';
     $('f-tipo').value=p.tipo||'Departamento'; $('f-operacion').value=p.operacion||'Venta'; $('f-orientacion').value=p.orientacion||'';
     $('f-balcon').checked=!!p.balcon; $('f-terraza').checked=!!p.terraza; $('f-toilette').checked=!!p.toilette;
     $('f-badge').value=p.badge||'En Venta'; $('f-activa').value=p.activa?'true':'false'; $('f-vendida').checked=!!p.vendida; $('f-reservada').checked=!!p.reservada;
@@ -2062,7 +2311,7 @@ function openModal(id=null){
   } else {
     $('modal-title').textContent='Nueva propiedad';
     F_TEXT.forEach(i=>$(i).value='');
-    $('f-tipo').value='Departamento'; $('f-operacion').value='Venta'; $('f-orientacion').value='';
+    $('f-tipo').value='Departamento'; $('f-operacion').value='Venta'; $('f-orientacion').value=''; $('f-condicion').value='';
     ['f-balcon','f-terraza','f-toilette','f-vendida','f-reservada'].forEach(i=>$(i).checked=false);
     $('f-badge').value='En Venta'; $('f-activa').value='true'; renderCaractGrid();
   }
@@ -2076,6 +2325,7 @@ async function saveProp(){
   const v=id=>$(id).value;
   const data={
     direccion:v('f-direccion').trim(), titulo:v('f-titulo').trim(), tipo:v('f-tipo'), operacion:v('f-operacion'), zona:v('f-zona').trim(),
+    condicion:v('f-condicion')||null, piso:v('f-piso').trim()||null, unidad:v('f-unidad').trim()||null,
     ambientes:parseInt(v('f-ambientes'))||null, banos:parseInt(v('f-banos'))||null, metros:parseFloat(v('f-metros'))||null,
     metros_cubiertos:parseFloat(v('f-metros-cubiertos'))||null, metros_descubiertos:parseFloat(v('f-metros-descubiertos'))||null,
     dormitorios:parseInt(v('f-dormitorios'))||null, cochera:v('f-cochera')===''?null:parseInt(v('f-cochera')),
@@ -2088,16 +2338,25 @@ async function saveProp(){
   };
   const done=()=>{ btn.textContent='Guardar propiedad'; btn.disabled=false; };
   if(!data.direccion){ showToast('La dirección es obligatoria', true); done(); return; }
-  let propId=editingId;
+  let propId=editingId, sinColumnas=false;
+  const guardar = d => editingId
+    ? apiJSON(`/rest/v1/propiedades?id=eq.${editingId}`, {method:'PATCH', headers:{Prefer:'return=representation'}, body:JSON.stringify(d)})
+    : apiJSON('/rest/v1/propiedades', {method:'POST', headers:{Prefer:'return=representation'}, body:JSON.stringify(d)}).then(c=>{ propId=c[0]?.id; return c; });
   try{
-    if(editingId) await apiJSON(`/rest/v1/propiedades?id=eq.${editingId}`, {method:'PATCH', headers:{Prefer:'return=representation'}, body:JSON.stringify(data)});
-    else { const created=await apiJSON('/rest/v1/propiedades', {method:'POST', headers:{Prefer:'return=representation'}, body:JSON.stringify(data)}); propId=created[0]?.id; }
+    try{ await guardar(data); }
+    catch(e){
+      // Si todavía no se corrió supabase-propiedades-a-estrenar.sql, guarda igual sin los campos nuevos
+      if(!/condicion|piso|unidad/i.test(e.message||'')) throw e;
+      const d2={...data}; delete d2.condicion; delete d2.piso; delete d2.unidad;
+      await guardar(d2); sinColumnas=true;
+    }
   }catch(e){ console.error(e); showToast('Error: '+e.message.slice(0,120), true); done(); return; }
   if(fotos.some(f=>f.busy)){ await new Promise(r=>{ const t=setInterval(()=>{ if(!fotos.some(f=>f.busy)){ clearInterval(t); r(); } },200); }); }
   btn.textContent='Subiendo fotos…';
   const fotosUrl=await uploadFotos(propId, (d,t)=>{ if(t) btn.textContent=`Subiendo fotos ${d}/${t}…`; });
   await api(`/rest/v1/propiedades?id=eq.${propId}`, {method:'PATCH', body:JSON.stringify({fotos:fotosUrl})});
-  showToast(editingId?'✓ Propiedad actualizada':'✓ Propiedad creada');
+  if(sinColumnas) showToast('Guardada, pero sin Condición, Piso ni Unidad: falta correr supabase-propiedades-a-estrenar.sql en Supabase', true);
+  else showToast(editingId?'✓ Propiedad actualizada':'✓ Propiedad creada');
   closeModal(); loadProps(); done();
 }
 
@@ -3818,7 +4077,7 @@ function tzBuscar(portal){
   if(!slug){ showToast('Escribí el barrio para buscar', true); $('tz-bq-barrio')?.focus(); return; }
   let url;
   if(portal==='zp') url = `https://www.zonaprop.com.ar/${tipo}-venta-${slug}${amb?`-${amb}-ambientes`:''}${a&&b?`-${a}-${b}-m2-cubiertos`:''}.html`;
-  else url = `https://www.argenprop.com/${tipo}/venta/${slug}${amb?`/${amb}-ambientes`:''}${a&&b?`?${a}-${b}-m2-cubiertos`:''}`;
+  else url = `https://www.argenprop.com/${tipo}/venta/${slug}${amb?`/${amb}-ambientes`:''}${a&&b&&tipo==='departamentos'?`?${a}-${b}-m2-cubiertos`:''}`; // en casas/PH Argenprop no toma el filtro de m²
   window.open(url, '_blank', 'noopener');
 }
 // botón para la barra de favoritos: copia el aviso entero con su link

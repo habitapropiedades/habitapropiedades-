@@ -20,414 +20,522 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Inversiones inmobiliarias en CABA | Sandra Arano Negocios Inmobiliarios</title>
-<meta name="description" content="Terrenos, pre-pozo, pozo y unidades a precio terminado en Belgrano, Colegiales, Palermo, San Telmo, Coghlan y Chacarita. Planes en cuotas y asesoramiento personalizado."/>
+<title>Inversiones inmobiliarias en CABA: terrenos, prepozo y pozo | Sandra Arano</title>
+<meta name="description" content="Invertí en las distintas etapas de un desarrollo inmobiliario: terrenos, prepozo y pozo en CABA, con anticipo y cuotas. Encontrá oportunidades acordes a tu presupuesto, con asesoramiento personalizado."/>
 <link rel="canonical" href="https://www.sandraarano.com.ar/inversiones.html"/>
 <meta property="og:type" content="website"/>
-<meta property="og:title" content="Inversiones inmobiliarias en CABA | Sandra Arano"/>
-<meta property="og:description" content="Terrenos, pre-pozo, pozo y unidades a precio terminado."/>
-<meta property="og:image" content="https://www.sandraarano.com.ar/img/inversiones/caseros-terraza.webp"/>
+<meta property="og:title" content="Invertí en diferentes etapas de un desarrollo inmobiliario | Sandra Arano"/>
+<meta property="og:description" content="Terrenos, prepozo y pozo en CABA. Oportunidades acordes a tu presupuesto y tus objetivos."/>
+<meta property="og:image" content="https://www.sandraarano.com.ar/img/inversiones/og-inversiones.jpg"/>
 <meta property="og:locale" content="es_AR"/>
 <link rel="icon" type="image/png" href="./favicon.png"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5JLSPY8LMT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-5JLSPY8LMT');</script>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
-/* ===== base compartida ===== */
+:root{
+  --bg:#F3ECDD;--bg2:#EDE3CE;--paper:#FBF7EE;--ink:#2B2620;--ink2:rgba(43,38,32,.78);--ink3:rgba(43,38,32,.62);
+  --line:#D9CBAE;--wine:#7A1F2B;--wine2:#5C1620;--olive:#5E623E;--olive2:#4B4F30;--olive-lt:#C0C39F;--tan:#B89566;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Montserrat',Arial,sans-serif;
+}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Montserrat',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit}
-.serif{font-family:'Cormorant Garamond',serif}
-/* portada tipográfica (proyectos sin foto) */
-.typo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;color:#f0ebe0;background:#4a1520}
-.typo::before{content:'';position:absolute;inset:14px;border:1px solid rgba(240,235,224,.25)}
-.typo.t-terreno{background:#2c1418}.typo.t-prepozo{background:#4a1520}.typo.t-pozo{background:#5C1620}.typo.t-terminado{background:#3a1a1f}
-.typo-n{position:absolute;right:28px;top:20px;font-family:'Cormorant Garamond',serif;font-size:4.4rem;font-weight:300;line-height:1;opacity:.2}
-.typo-big{position:relative;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:2.6rem;line-height:1}
-.typo-sm{position:relative;margin-top:10px;font-size:.62rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
-/* modales */
-.ov{display:none;position:fixed;inset:0;z-index:900;background:rgba(12,5,7,.78);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:24px}
+button,select,input{font-family:inherit;font-size:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.ey{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--olive)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,4vw,3.3rem)}
+h2 em,h1 em{font-style:italic}
+.lead{font-size:1.06rem;color:var(--ink2);max-width:620px}
+
+/* ---------- header ---------- */
+.h{position:sticky;top:0;z-index:50;background:rgba(243,236,221,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.h .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:46px;width:auto}
+.brand b{display:block;font-family:var(--serif);font-size:1.35rem;font-weight:600;line-height:1;color:var(--wine)}
+.brand small{display:block;margin-top:4px;font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--olive)}
+.h nav{display:flex;align-items:center;gap:26px}
+.h nav a{font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.h nav a:hover{color:var(--wine)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1.5px solid transparent;border-radius:2px;padding:15px 26px;font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn-ol{background:var(--olive);color:var(--paper)}.btn-ol:hover{background:var(--olive2)}
+.btn-line{background:transparent;border-color:currentColor}
+.btn-cream{background:var(--paper);color:var(--olive2)}.btn-cream:hover{background:#fff}
+.h .btn{padding:12px 20px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--olive);color:var(--paper);padding:84px 0 190px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;right:-120px;top:-140px;width:520px;height:520px;border:1px solid rgba(251,247,238,.16);border-radius:50%}
+.hero .ey{color:#E3E5C8}
+.hero h1{font-size:clamp(2.7rem,5.6vw,4.9rem);max-width:900px;margin:18px 0 22px}
+.hero h1 em{color:#EFE2C4}
+.hero p{font-size:1.14rem;line-height:1.65;color:rgba(251,247,238,.88);max-width:600px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero .btn-line{color:var(--paper)}.hero .btn-line:hover{background:rgba(251,247,238,.1)}
+
+/* ---------- etapas ---------- */
+.stages{margin-top:-130px;position:relative;z-index:2}
+.st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.st{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;cursor:pointer;transition:transform .25s,border-color .25s}
+.st:hover{transform:translateY(-4px);border-color:var(--olive)}
+.st.on{border-color:var(--olive);box-shadow:inset 0 0 0 1px var(--olive)}
+.st-img{aspect-ratio:4/3;overflow:hidden;background:var(--bg2)}
+.st-img img{width:100%;height:100%;object-fit:cover}
+.st-b{padding:26px 26px 24px;display:flex;flex-direction:column;flex:1}
+.st-n{font-size:.68rem;font-weight:700;letter-spacing:.2em;color:var(--tan)}
+.st h3{font-size:2.15rem;margin:6px 0 4px}
+.st-tag{font-family:var(--serif);font-style:italic;font-size:1.22rem;color:var(--wine);line-height:1.3}
+.st-d{font-size:.95rem;color:var(--ink2);margin:14px 0 18px;flex:1}
+.st dl{border-top:1px solid var(--line)}
+.st dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.st dt{white-space:nowrap;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);padding-top:3px}
+.st dd{font-size:.88rem;font-weight:600;text-align:right}
+.st-go{margin-top:18px;display:flex;justify-content:space-between;align-items:center;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--olive)}
+.st-go i{font-style:normal;font-size:1.2rem;transition:transform .25s}
+.st:hover .st-go i{transform:translateX(5px)}
+.st-go small{font-size:.66rem;letter-spacing:.12em;color:var(--ink3);font-weight:600}
+
+/* ---------- oportunidades ---------- */
+.ops{padding:110px 0 40px}
+.ops-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:28px}
+.tabs{display:inline-flex;border:1px solid var(--line);background:var(--paper);padding:4px;border-radius:40px;gap:4px;flex-wrap:wrap}
+.tabs button{border:none;background:transparent;padding:10px 18px;border-radius:30px;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);cursor:pointer}
+.tabs button span{font-weight:600;color:var(--ink3);margin-left:6px}
+.tabs button.on{background:var(--olive);color:var(--paper)}
+.tabs button.on span{color:#E3E5C8}
+.flt{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:14px;align-items:end;background:var(--paper);border:1px solid var(--line);padding:18px 20px;margin-bottom:26px}
+.flt label{display:block;font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.flt select{width:100%;appearance:none;-webkit-appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235E623E' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line);border-radius:2px;padding:13px 38px 13px 14px;font-size:.95rem;font-weight:500;cursor:pointer}
+.flt select:focus{outline:2px solid var(--olive);outline-offset:1px}
+.flt-reset{background:none;border:none;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--wine);cursor:pointer;padding:14px 4px;white-space:nowrap}
+.cnt{font-size:.85rem;color:var(--ink3);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.op{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.op:hover{border-color:var(--olive);transform:translateY(-3px)}
+.op-h{background:var(--bg2);padding:22px 24px 20px;border-bottom:1px solid var(--line)}
+.op-ey{font-size:.64rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--olive)}
+.op-h h3{font-size:2.1rem;color:var(--olive2);margin:8px 0 2px}
+.op-h p{font-size:1rem;font-weight:500;color:var(--ink2)}
+.op-b{padding:20px 24px 24px;display:flex;flex-direction:column;flex:1}
+.op-r{padding:12px 0;border-bottom:1px solid var(--line)}
+.op-r:first-child{padding-top:2px}
+.op-r span{display:block;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
+.op-big{font-family:var(--serif);font-size:2.3rem;font-weight:600;line-height:1;color:var(--wine)}
+.op-r b{font-size:1.02rem;font-weight:600}
+.op-r small{display:block;font-size:.86rem;color:var(--ink2);margin-top:2px}
+.op .btn{margin-top:20px;width:100%}
+.op .btn-line{color:var(--olive2)}.op .btn-line:hover{background:var(--olive);border-color:var(--olive);color:var(--paper)}
+.sk{height:360px;background:linear-gradient(90deg,var(--bg2),var(--paper),var(--bg2));background-size:200% 100%;animation:sk 1.4s infinite;border:1px solid var(--line)}
+@keyframes sk{to{background-position:-200% 0}}
+.empty{grid-column:1/-1;background:var(--paper);border:1px dashed var(--line);padding:54px 30px;text-align:center}
+.empty h3{font-size:2rem;margin-bottom:10px}
+.empty p{color:var(--ink2);max-width:540px;margin:0 auto 22px}
+.note{font-size:.82rem;color:var(--ink3);margin-top:22px;max-width:900px;line-height:1.6}
+
+/* ---------- cómo trabajamos ---------- */
+.how{padding:80px 0}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);margin-top:34px}
+.how-grid div{padding:28px 30px 10px 0}
+.how-grid div+div{padding-left:30px;border-left:1px solid var(--line)}
+.how-grid b{display:block;font-family:var(--serif);font-size:3rem;font-weight:500;line-height:1;color:var(--tan)}
+.how-grid h4{font-size:1.06rem;font-weight:700;margin:10px 0 8px}
+.how-grid p{font-size:.95rem;color:var(--ink2)}
+
+/* ---------- cta ---------- */
+.cta{background:var(--wine2);color:var(--paper);text-align:center;padding:96px 24px}
+.cta h2{max-width:820px;margin:0 auto 16px}
+.cta h2 em{color:#EBC3C8}
+.cta p{max-width:600px;margin:0 auto 32px;color:rgba(251,247,238,.85);font-size:1.05rem}
+.cta .btn-line{color:var(--paper);margin-left:10px}
+.cta .btn-line:hover{background:rgba(251,247,238,.1)}
+
+/* ---------- footer ---------- */
+.ft{padding:56px 0 40px;text-align:center;border-top:1px solid var(--line)}
+.ft img{height:84px;width:auto;margin:0 auto 22px}
+.ft nav{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.ft nav a{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--olive)}
+.ft p{font-size:.78rem;color:var(--ink3);max-width:860px;margin:0 auto 8px;line-height:1.7}
+
+/* ---------- modal consulta ---------- */
+.ov{display:none;position:fixed;inset:0;z-index:900;background:rgba(43,38,32,.6);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px}
 .ov.open{display:flex}
-.x{position:absolute;top:14px;right:14px;z-index:5;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:#1a0a0e;font-size:1rem;cursor:pointer}
-.dm{position:relative;width:100%;max-width:1120px;max-height:92vh;background:#fdfaf4;display:grid;grid-template-columns:1.5fr 1fr;overflow:hidden;border-radius:2px}
-.d-gal{position:relative;background:#1a0a0e;min-height:560px}
-.d-media{position:absolute;inset:0}
-.d-media img{width:100%;height:100%;object-fit:cover}
-.d-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:none;background:rgba(255,255,255,.88);color:#1a0a0e;font-size:1.6rem;line-height:1;cursor:pointer;z-index:3}
-.d-prev{left:16px}.d-next{right:16px}
-.d-count{position:absolute;left:18px;bottom:16px;z-index:3;color:#fff;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.d-body{padding:52px 40px 34px;overflow-y:auto;color:#2C2C2C}
-.d-stage{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8B1A2B}
-.d-name{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:2.6rem;line-height:1.05;margin:10px 0 6px}
-.d-loc{font-size:.85rem;color:#8B7355}
-.d-desc{font-size:.95rem;line-height:1.7;margin:22px 0}
-.d-data{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;padding:20px 0;border-top:1px solid #ddd8cc;border-bottom:1px solid #ddd8cc;margin-bottom:24px}
-.d-data dt{font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8B7355;margin-bottom:4px}
-.d-data dd{font-size:.92rem;font-weight:600}
-.d-btn{display:flex;align-items:center;justify-content:center;width:100%;padding:16px;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid transparent;cursor:pointer;margin-bottom:10px;transition:background .2s}
-.d-main{background:#8B1A2B;color:#fdfaf4}.d-main:hover{background:#a82535}
-.d-wa{background:transparent;color:#2C2C2C;border-color:#2C2C2C}.d-wa:hover{border-color:#25d366;color:#1a8f47}
-.d-line{background:transparent;border-color:#2C2C2C;color:#2C2C2C}
-.d-note{font-size:.7rem;color:#8B7355;margin-top:8px}
-.lm{position:relative;width:100%;max-width:440px;background:#fdfaf4;padding:48px 36px 32px;border-radius:2px;color:#2C2C2C}
-.l-ey{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8B1A2B}
-.lm h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:2.2rem;line-height:1.1;margin:8px 0 24px}
-.lm input,.lm select{width:100%;padding:14px 2px;border:none;border-bottom:1.5px solid #ddd8cc;background:transparent;font-family:'Montserrat',sans-serif;font-size:.92rem;color:#2C2C2C;outline:none;margin-bottom:10px;border-radius:0}
-.lm input:focus,.lm select:focus{border-bottom-color:#8B1A2B}
-.l-err{color:#a82535;font-size:.8rem;min-height:1.2em;margin:6px 0 10px}
-.l-p{font-size:.9rem;color:#8B7355;margin-bottom:22px}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.lm{position:relative;width:100%;max-width:500px;max-height:94vh;overflow-y:auto;background:var(--paper);padding:44px 36px 30px;border-top:5px solid var(--olive)}
+.x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:1rem;cursor:pointer}
+.lm h3{font-size:2.1rem;margin:8px 0 6px}
+.lm .ctx{font-size:.95rem;color:var(--ink2);margin-bottom:20px}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:5px}
+.fg input,.fg select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:2px;background:var(--bg);font-size:1rem}
+.fg input:focus,.fg select:focus{outline:2px solid var(--olive);outline-offset:1px}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:var(--wine);font-size:.86rem;min-height:1.3em;margin:4px 0 10px}
+.lm .btn{width:100%}
+.priv{font-size:.78rem;color:var(--ink3);margin-top:12px;text-align:center}
+.ok{text-align:center;padding:20px 0}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .rv.vis{opacity:1;transform:none}
-@media(max-width:820px){
-  .ov{padding:0}
-  .dm{grid-template-columns:1fr;max-height:100vh;height:100vh;overflow-y:auto;border-radius:0}
-  .d-gal{min-height:52vh}
-  .d-body{padding:30px 22px 28px;overflow:visible}
-  .lm{max-width:none;height:100vh;padding:70px 24px 30px;border-radius:0}
+
+@media(max-width:1020px){
+  .st-grid,.grid{grid-template-columns:1fr 1fr}
+  .st-grid .st:last-child{grid-column:1/-1}
+  .h nav a{display:none}
 }
-
-/* cifras alineadas también en títulos con números */
-body{font-variant-numeric:lining-nums}
-
-/* ===== estilo de la variante ===== */
-
-body{background:#120709;color:#f0ebe0}
-.h{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;background:rgba(18,7,9,.82);backdrop-filter:blur(12px)}
-.h-brand{display:flex;align-items:center;gap:12px}
-.h-brand img{height:44px}
-.h-brand span{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem}
-.h nav{display:flex;gap:24px;align-items:center}
-.h nav a,.h nav button{font-size:.66rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(240,235,224,.7);background:none;border:none;cursor:pointer}
-.h nav button{color:#120709;background:#f0ebe0;padding:11px 20px}
-.mosaic{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:100vh;min-height:640px;padding:84px 8px 8px}
-.tile{position:relative;overflow:hidden;background:#2a1015}
-.tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.tile:hover img{transform:scale(1.05)}
-.t-title{grid-row:1/3;display:flex;flex-direction:column;justify-content:flex-end;padding:44px;background:#5C1620}
-.t-title h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(3rem,4.6vw,4.7rem);line-height:1}
-.t-title h1 em{font-style:italic;color:#e7b9bf}
-.t-title p{margin:20px 0 32px;font-size:.95rem;color:rgba(240,235,224,.8);max-width:400px;line-height:1.65}
-.t-title a{align-self:flex-start;font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;border:1.5px solid rgba(240,235,224,.6);padding:14px 26px}
-.t-cap{position:absolute;left:16px;bottom:14px;font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:80px 28px 26px;flex-wrap:wrap}
-.bar h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:2.6rem}
-.flt{display:flex;gap:6px;flex-wrap:wrap}
-.flt button{background:none;border:1px solid rgba(240,235,224,.22);color:rgba(240,235,224,.7);padding:10px 18px;border-radius:30px;font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:all .2s}
-.flt button.on,.flt button:hover{background:#f0ebe0;color:#120709;border-color:#f0ebe0}
-.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:320px;grid-auto-flow:dense;gap:8px;padding:0 8px}
-.bx{position:relative;overflow:hidden;cursor:pointer;background:#2a1015}
-.bx.big{grid-column:span 2;grid-row:span 2}
-.bx.wide{grid-column:span 2}
-.bx.tall{grid-row:span 2}
-.bx img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.bx:hover img{transform:scale(1.05)}
-.bx .ov2{position:absolute;inset:auto 0 0 0;padding:70px 22px 20px;background:linear-gradient(0deg,rgba(10,4,5,.85) 0%,rgba(10,4,5,0) 100%);z-index:2}
-.bx .st{display:inline-block;font-size:.56rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;background:#f0ebe0;color:#120709;padding:5px 9px;margin-bottom:10px}
-.bx h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.9rem;line-height:1}
-.bx.big h3{font-size:2.8rem}
-.bx .sub{margin-top:6px;font-size:.7rem;color:rgba(240,235,224,.75);letter-spacing:.04em}
-.bx .typo{z-index:1}
-.bx .typo-big,.bx .typo-sm{display:none}
-.bar p.bar-sub{max-width:440px;font-size:.86rem;line-height:1.6;color:rgba(240,235,224,.62)}
-.axis{display:flex;align-items:center;gap:16px;margin:0 8px;padding:0 4px 14px;font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#e7b9bf}
-.axis i{flex:1;height:1px;background:linear-gradient(90deg,#e7b9bf,rgba(240,235,224,.18))}
-.axis span:last-child{color:rgba(240,235,224,.55)}
-.how{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 8px 8px}
-.how article{background:#1d0b0e;display:flex;flex-direction:column;cursor:pointer;transition:background .3s}
-.how article:hover{background:#26100f}
-.how .hf{height:170px;overflow:hidden;position:relative}
-.how .hf img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease;filter:saturate(.9)}
-.how article:hover .hf img{transform:scale(1.05)}
-.how .hf::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(18,7,9,.6),transparent 55%)}
-.how .hf b{z-index:1;position:absolute;left:22px;bottom:14px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:2.6rem;color:#fff;line-height:1;text-shadow:0 2px 14px rgba(0,0,0,.45)}
-.how .hb{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
-.how h4{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.65rem;line-height:1.1}
-.how .hd{font-size:.82rem;line-height:1.6;color:rgba(240,235,224,.68);margin:10px 0 18px;flex:1}
-.how dl{border-top:1px solid rgba(240,235,224,.1)}
-.how dl div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(240,235,224,.1)}
-.how dt{font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(240,235,224,.45);padding-top:3px;flex-shrink:0}
-.how dd{font-size:.8rem;text-align:right;color:#f0ebe0}
-.mt{display:inline-flex;gap:4px;padding-top:5px}
-.mt span{width:18px;height:3px;background:rgba(240,235,224,.16)}
-.mt span.on{background:#e7b9bf}
-.how .hl{margin-top:22px;padding-top:2px;font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e7b9bf;display:flex;justify-content:space-between;align-items:center}
-.how .hl em{font-style:normal;font-size:1rem;transition:transform .3s}
-.how article:hover .hl em{transform:translateX(5px)}
-.cta{margin:8px;padding:90px 28px;background:#5C1620;text-align:center}
-.cta h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.2rem,4.5vw,3.8rem);line-height:1.05;margin-bottom:18px}
-.cta-p{max-width:620px;margin:0 auto 32px;font-size:.95rem;line-height:1.65;color:rgba(240,235,224,.78)}
-.cta h2 em{font-style:italic;color:#e7b9bf}
-.cta button{background:#f0ebe0;color:#120709;border:none;padding:18px 40px;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
-.ft{padding:50px 28px;text-align:center}
-.ft img{height:62px;margin:0 auto 20px}
-.ft p{font-size:.68rem;color:rgba(240,235,224,.45);line-height:1.8;max-width:760px;margin:0 auto}
-@media(max-width:1000px){.bento{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.axis{margin:0 16px}.how .hf{height:150px}.bar p.bar-sub{font-size:.82rem}}
-@media(max-width:760px){
-  .h{padding:12px 16px}.h nav a{display:none}
-  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto 200px 200px;height:auto;padding-top:76px}
-  .t-title{grid-column:1/3;grid-row:auto;padding:34px 24px;min-height:330px}
-  .bar{padding:56px 16px 20px}
-  .bento{grid-template-columns:1fr;grid-auto-rows:340px}
-  .bx.big,.bx.wide{grid-column:auto;grid-row:auto}
-  .bx.big h3{font-size:2rem}
-  .how{grid-template-columns:1fr}
+@media(max-width:720px){
+  .wrap{padding:0 18px}
+  .h .wrap{height:66px}
+  .brand img{height:38px}.brand b{font-size:1.15rem}
+  .hero{padding:56px 0 150px}
+  .hero p{font-size:1.02rem}
+  .stages{margin-top:-104px}
+  .st-grid,.grid{grid-template-columns:1fr}
+  .st-grid .st:last-child{grid-column:auto}
+  .st-img{aspect-ratio:16/10}
+  .ops-head{gap:18px}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+  .tabs button{padding:10px 4px;font-size:.66rem;letter-spacing:.08em}
+  .flt{grid-template-columns:1fr 1fr;padding:14px}
+  .flt .f-cap{grid-column:1/-1}
+  .flt-reset{grid-column:1/-1;padding:4px}
+  .ops{padding:80px 0 30px}
+  .how-grid{grid-template-columns:1fr}
+  .how-grid div,.how-grid div+div{padding:22px 0;border-left:none;border-bottom:1px solid var(--line)}
+  .cta{padding:70px 20px}
+  .cta .btn-line{margin:12px 0 0}
+  .lm{padding:40px 22px 24px;max-height:100vh}
+  .ov{padding:0;align-items:flex-end}
 }
-
 </style>
 </head>
 <body>
 <header class="h">
-  <a href="index.html" class="h-brand"><img src="img/inversiones/logo-claro.png" alt="Sandra Arano"/><span>Inversiones</span></a>
-  <nav><a href="index.html">Sitio principal</a><a href="#proyectos">Proyectos</a><button type="button" onclick="openLead()">Contacto</button></nav>
+  <div class="wrap">
+    <a href="index.html" class="brand" aria-label="Sandra Arano Negocios Inmobiliarios">
+      <img src="logo-mark.svg" alt=""/>
+      <span><b>Sandra Arano</b><small>Inversiones inmobiliarias</small></span>
+    </a>
+    <nav>
+      <a href="#etapas">Etapas</a>
+      <a href="#oportunidades">Oportunidades</a>
+      <a href="index.html#propiedades">Propiedades en venta</a>
+      <button class="btn btn-ol" type="button" onclick="openLead()">Consultar</button>
+    </nav>
+  </div>
 </header>
-<section class="mosaic">
-  <div class="tile t-title">
-    <h1>Elegí cómo<br/>y en qué etapa<br/><em>invertir</em>.</h1>
-    <p>Descubrí diferentes oportunidades de inversión inmobiliaria, desde la adquisición de terrenos hasta unidades terminadas, con alternativas acordes a tu capital y tus objetivos.</p>
-    <a href="#proyectos">Explorá las oportunidades</a>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="ey">Sandra Arano · Negocios inmobiliarios</div>
+    <h1>Invertí en diferentes <em>etapas</em> de un desarrollo inmobiliario</h1>
+    <p>Encontrá oportunidades acordes a tu presupuesto y tus objetivos. Te mostramos cómo funciona cada alternativa y te enviamos en privado toda la información del proyecto que elijas.</p>
+    <div class="hero-cta">
+      <a class="btn btn-cream" href="#oportunidades">Ver oportunidades</a>
+      <button class="btn btn-line" type="button" onclick="openLead()">Solicitá asesoramiento</button>
+    </div>
   </div>
-  <div class="tile"><img src="img/inversiones/caseros-terraza.webp" alt=""/><span class="t-cap">LATE · San Telmo</span></div>
-  <div class="tile"><img src="img/inversiones/aguilar-sum.webp" alt=""/><span class="t-cap">Aguilar Place · Belgrano</span></div>
-  <div class="tile"><img src="img/inversiones/moldes-fogonero.webp" alt=""/><span class="t-cap">Pre-pozo · Belgrano</span></div>
-  <div class="tile"><img src="img/inversiones/nicaragua-balcones.webp" alt=""/><span class="t-cap">ENE · Palermo</span></div>
 </section>
-<div class="bar" id="proyectos"><h2 class="serif">Proyectos</h2><div class="flt" id="flt"></div></div>
-<section class="bento" id="grid"></section>
-<div class="bar" id="alternativas"><h2 class="serif">Cuatro alternativas de inversión</h2></div>
-<section class="how" id="how"></section>
-<section class="cta"><h2>Cada inversor tiene <em>objetivos diferentes</em>.</h2><p class="cta-p">Cada alternativa es una inversión independiente, con sus propias oportunidades de valorización, plazos y niveles de riesgo. Te asesoramos para elegir la que mejor se ajuste a tu capital, perfil y horizonte de inversión.</p><button type="button" onclick="openLead()">Hablar con un asesor</button></section>
-<footer class="ft">
-  <a href="index.html" class="ft-logo"><img src="img/inversiones/logo-claro.png" alt="Sandra Arano Negocios Inmobiliarios"/></a>
-  <p>Información orientativa y sujeta a cambios. Imágenes ilustrativas. Ninguna inversión garantiza un retorno específico. Precios a consultar.</p>
-  <p>© 2026 Sandra Arano Negocios Inmobiliarios · Matrícula CUCICBA N° 9980</p>
-</footer>
-<!-- DETALLE -->
-<div class="ov" id="ov-detail" role="dialog" aria-modal="true">
-  <div class="dm">
-    <button class="x" type="button" onclick="closeOv('ov-detail')" aria-label="Cerrar">✕</button>
-    <div class="d-gal">
-      <div class="d-media" id="d-media"></div>
-      <button class="d-nav d-prev" type="button" onclick="galStep(-1)" aria-label="Anterior">‹</button>
-      <button class="d-nav d-next" type="button" onclick="galStep(1)" aria-label="Siguiente">›</button>
-      <span class="d-count" id="d-count"></span>
+
+<section class="stages" id="etapas" aria-label="Etapas de inversión">
+  <div class="wrap"><div class="st-grid" id="st-grid"></div></div>
+</section>
+
+<section class="ops" id="oportunidades">
+  <div class="wrap">
+    <div class="ops-head">
+      <div>
+        <div class="ey">Vidriera de oportunidades</div>
+        <h2 id="ops-title">Oportunidades de inversión en <em>pozo</em></h2>
+      </div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Etapa"></div>
     </div>
-    <div class="d-body" id="d-body"></div>
+    <div class="flt" id="flt">
+      <div><label for="f-barrio">Barrio</label><select id="f-barrio"></select></div>
+      <div><label for="f-amb">Ambientes</label><select id="f-amb"></select></div>
+      <div class="f-cap"><label for="f-cap">Capital inicial</label><select id="f-cap">
+        <option value="">Todos</option>
+        <option value="30000">Hasta USD 30.000</option>
+        <option value="50000">Hasta USD 50.000</option>
+        <option value="100000">Hasta USD 100.000</option>
+        <option value="150000">Hasta USD 150.000</option>
+        <option value="250000">Hasta USD 250.000</option>
+      </select></div>
+      <button class="flt-reset" type="button" id="f-reset">Limpiar</button>
+    </div>
+    <div class="cnt" id="cnt"></div>
+    <div class="grid" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+    <p class="note">No publicamos nombres de proyectos, direcciones exactas ni desarrolladoras: esa información, junto con planos, precios por unidad y condiciones, se envía de forma privada a cada interesado. Montos estimados según el precio financiado y el plan de pago informado; no incluyen ajustes de cuotas, gastos ni cocheras. Sujeto a disponibilidad.</p>
   </div>
-</div>
-<!-- LEAD -->
-<div class="ov" id="ov-lead" role="dialog" aria-modal="true">
-  <div class="lm">
-    <button class="x" type="button" onclick="closeOv('ov-lead')" aria-label="Cerrar">✕</button>
-    <div id="l-form">
-      <div class="l-ey">Ficha completa</div>
-      <h3 id="l-title">Hablemos</h3>
-      <input id="l-nombre" type="text" autocomplete="name" placeholder="Nombre"/>
-      <input id="l-tel" type="tel" autocomplete="tel" placeholder="WhatsApp"/>
-      <select id="l-proy"></select>
-      <select id="l-monto">
-        <option value="">Capital aproximado</option>
-        <option>Hasta USD 100.000</option><option>USD 100.000 a 200.000</option>
-        <option>USD 200.000 a 350.000</option><option>Más de USD 350.000</option>
-      </select>
-      <div class="l-err" id="l-err"></div>
-      <button type="button" class="d-btn d-main" onclick="submitLead()">Recibir por WhatsApp</button>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <div class="ey">Asesoramiento personalizado</div>
+    <h2>Cómo <em>trabajamos</em></h2>
+    <div class="how-grid">
+      <div><b>1</b><h4>Contanos qué buscás</h4><p>Etapa, barrio, tipo de unidad y capital disponible. Con eso filtramos las oportunidades que tienen sentido para vos.</p></div>
+      <div><b>2</b><h4>Recibí la ficha completa</h4><p>Te enviamos en privado el proyecto, la ubicación, los planos, los precios y las condiciones de financiación.</p></div>
+      <div><b>3</b><h4>Te acompañamos</h4><p>Resolvemos tus dudas, coordinamos la visita o la reunión con el desarrollo y te asesoramos en la reserva.</p></div>
     </div>
-    <div id="l-ok" style="display:none;text-align:center">
-      <div class="l-ey">Listo</div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Cada inversor tiene <em>objetivos diferentes</em></h2>
+  <p>Cada etapa tiene sus propios plazos, formas de pago y potencial de valorización. Te ayudamos a elegir la que mejor se ajuste a tu capital y a tu horizonte de inversión.</p>
+  <button class="btn btn-cream" type="button" onclick="openLead()">Solicitá información personalizada</button>
+  <a class="btn btn-line" href="https://wa.me/5491166706169?text=Hola!%20Quiero%20asesoramiento%20sobre%20inversiones%20inmobiliarias." target="_blank" rel="noopener">WhatsApp</a>
+</section>
+
+<footer class="ft">
+  <div class="wrap">
+    <a href="index.html"><img src="logo.svg" alt="Sandra Arano Negocios Inmobiliarios"/></a>
+    <nav><a href="index.html">Inicio</a><a href="index.html#propiedades">Propiedades en venta</a><a href="#oportunidades">Inversiones</a><a href="index.html#tasador">Tasador online</a><a href="blog.html">Blog</a></nav>
+    <p>Información orientativa y sujeta a cambios. Montos estimados según el plan de pago informado por cada desarrollo, sin ajustes, gastos ni cocheras. Disponibilidad a confirmar. Ninguna inversión garantiza un retorno específico. Imágenes ilustrativas.</p>
+    <p>© <span id="yr">2026</span> Sandra Arano Negocios Inmobiliarios · Matrícula CUCICBA N° 9980 · 11 6670-6169 · info@sandraarano.com.ar</p>
+  </div>
+</footer>
+
+<!-- CONSULTA -->
+<div class="ov" id="ov-lead" role="dialog" aria-modal="true" aria-labelledby="l-title">
+  <div class="lm">
+    <button class="x" type="button" onclick="closeLead()" aria-label="Cerrar">✕</button>
+    <div id="l-form">
+      <div class="ey">Consulta personalizada</div>
+      <h3 id="l-title">Solicitá información</h3>
+      <p class="ctx" id="l-ctx">Contanos qué buscás y te enviamos las oportunidades que mejor se ajustan.</p>
+      <div class="fg"><label for="l-nombre">Nombre</label><input id="l-nombre" type="text" autocomplete="name"/></div>
+      <div class="fg"><label for="l-tel">WhatsApp</label><input id="l-tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="11 2345-6789"/></div>
+      <div class="fg2">
+        <div class="fg"><label for="l-etapa">Etapa</label><select id="l-etapa"></select></div>
+        <div class="fg"><label for="l-barrio">Barrio</label><select id="l-barrio"></select></div>
+      </div>
+      <div class="fg2">
+        <div class="fg"><label for="l-amb">Tipo de unidad</label><select id="l-amb">
+          <option value="">Cualquiera</option><option value="1">1 ambiente</option><option value="2">2 ambientes</option><option value="3">3 ambientes</option><option value="4">4 o más ambientes</option><option value="local">Local comercial</option>
+        </select></div>
+        <div class="fg"><label for="l-cap">Capital inicial</label><select id="l-cap">
+          <option value="">A definir</option><option>Hasta USD 30.000</option><option>USD 30.000 a 50.000</option><option>USD 50.000 a 100.000</option><option>USD 100.000 a 200.000</option><option>Más de USD 200.000</option>
+        </select></div>
+      </div>
+      <div class="err" id="l-err" role="alert"></div>
+      <button type="button" class="btn btn-ol" onclick="submitLead()">Recibir información por WhatsApp</button>
+      <p class="priv">Tus datos solo se usan para responderte esta consulta.</p>
+    </div>
+    <div id="l-ok" class="ok" style="display:none">
+      <div class="ey">Listo</div>
       <h3>¡Gracias!</h3>
-      <p class="l-p">Si no se abrió WhatsApp, escribinos al 11 6670-6169.</p>
-      <button type="button" class="d-btn d-line" onclick="closeOv('ov-lead')">Cerrar</button>
+      <p class="ctx">Te respondemos a la brevedad. Si no se abrió WhatsApp, escribinos al 11 6670-6169.</p>
+      <button type="button" class="btn btn-ol" onclick="closeLead()">Cerrar</button>
     </div>
   </div>
 </div>
 
 <script>
 // =====================================================================
-// DATOS — para sumar, sacar o editar un proyecto, modificá esta lista.
-// img / gal: archivos de img/inversiones/ (sin extensión). img:null = portada tipográfica.
-// Los precios NO se publican: se envían por WhatsApp a quien pide la ficha.
-// m2desde: valor de referencia opcional (ej. 2400 → "2 ambientes desde USD 2.400/m²"). Nunca poner piso ni unidad exacta.
-// Proyectos de terceros: sin nombre comercial, sin altura exacta y sin foto/mapa que ubique el lote.
+// INVERSIONES — vidriera de oportunidades por etapa.
+// Los datos se publican desde el panel (admin › Inversiones › Publicar) y
+// se guardan en la tabla "ajustes" con la clave inversiones_oportunidades.
+// Lo de abajo es solo el respaldo si todavía no se publicó nada.
+// Nunca van nombres de proyectos, direcciones, desarrolladoras, pisos ni unidades.
 // =====================================================================
 const WA = '5491166706169';
+const SB = 'https://sszgcvgeovrtlkcphdga.supabase.co';
+const SBKEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNzemdjdmdlb3ZydGxrY3BoZGdhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2NDU2MDAsImV4cCI6MjA5OTIyMTYwMH0.WZw8ky2e8fb1ratLyaAQir2lqYv0gDhxDwbLVNbXQpc';
+
 const ETAPAS = [
-  { id:'terreno',   n:'01', nombre:'Terrenos',         corto:'Participación en el lote', pot:4, foto:'nuevas/terreno-pasto.webp',
-    desc:'Adquirís un porcentaje del terreno antes del inicio del proyecto. Al finalizar la obra, tu participación se convierte en metros cuadrados construidos.',
-    pago:'Participación desde el 10% del lote', plazo:'Largo · hasta el final de obra', ideal:'Mayor potencial, horizonte largo' },
-  { id:'prepozo',   n:'02', nombre:'Pre-pozo',         corto:'Proyecto y unidades definidos', pot:3, foto:'moldes-living',
-    desc:'Proyecto y unidades ya definidos. Reservás antes del inicio de obra, con el valor de ingreso más bajo del desarrollo.',
-    pago:'30% + hasta 36 cuotas', plazo:'Mediano a largo', ideal:'Mejor precio de ingreso, con financiación' },
-  { id:'pozo',      n:'03', nombre:'Pozo',             corto:'Obra en marcha', pot:2, foto:'caseros-living-terraza',
-    desc:'La obra está en marcha: seguís su avance y financiás tu unidad en cuotas durante la construcción.',
-    pago:'30% + hasta 30 cuotas', plazo:'Mediano', ideal:'Financiar con la obra a la vista' },
-  { id:'terminado', n:'04', nombre:'Precio terminado', corto:'Unidad lista o próxima a entregarse', pot:1, foto:'dorrego-living',
-    desc:'Unidades a estrenar o próximas a entregarse, con el precio de terminado ya definido.',
-    pago:'Contado o hasta 20 cuotas', plazo:'A estrenar o entrega 2026–2028', ideal:'Uso propio o renta a corto plazo' }
-];
-const PROYECTOS = [
-  { id:'late-san-telmo', etapa:'pozo', nombre:'LATE San Telmo', barrio:'San Telmo', ubic:'Av. Caseros 435',
-    img:'caseros-jardin', gal:['caseros-noche','caseros-aerea','caseros-fachada','caseros-terraza','caseros-living-terraza','caseros-living','caseros-living-2','caseros-living-3','caseros-dormitorio','caseros-hall','caseros-corte'],
-    linea:'1 y 2 amb · 37 a 112 m²', pago:'30% + 30 cuotas',
-    desc:'Frente a Parque Lezama. Jardín, piso radiante y terrazas.',
-    datos:[['Tipologías','1 y 2 ambientes'],['Superficies','37 a 112 m²'],['Pago','30% + 30 cuotas'],['Etapa','En obra']] },
-  { id:'aguilar-place', etapa:'terminado', nombre:'Aguilar Place', barrio:'Belgrano', ubic:'Av. Cabildo y Aguilar',
-    img:'aguilar-pileta', gal:['aguilar-portada','aguilar-frente','aguilar-sum','aguilar-living','aguilar-comedor','aguilar-dormitorio'], entrega:'Mayo 2028',
-    linea:'1 a 3 amb · 36 a 131 m²', pago:'30% + 20 cuotas',
-    desc:'Sobre Cabildo, con piscina, solarium y gimnasio. Todas las unidades al frente.',
-    datos:[['Tipologías','1, 2 y 3 ambientes'],['Superficies','36 a 131 m²'],['Pago','30% + 20 cuotas'],['Entrega','Mayo 2028']] },
-  { id:'ene-nicaragua', etapa:'terminado', nombre:'ENE Nicaragua', barrio:'Palermo Hollywood', ubic:'Nicaragua 6078',
-    img:'nicaragua-fachada', gal:['nicaragua-portada','nicaragua-balcones','nicaragua-living','nicaragua-balcon','nicaragua-dormitorio','nicaragua-gym','nicaragua-hall','nicaragua-1','nicaragua-2'], entrega:'A estrenar',
-    linea:'2 amb · 71 m²', pago:'Contado',
-    desc:'Dos ambientes pasantes con balcones verdes y parrilla propia.',
-    datos:[['Disponibles','2 ambientes'],['Superficie','71 m²'],['Pago','Contado'],['Entrega','A estrenar']] },
-  { id:'oportunidad-vidal', etapa:'pozo', nombre:'Oportunidad en Vidal y Rivera', barrio:'Belgrano', ubic:'Vidal y Rivera',
-    img:'vidal-fachada', gal:['vidal-acceso','vidal-living','vidal-comedor','vidal-living-2','vidal-azotea','vidal-obra'],
-    linea:'2 y 3 amb · 72 a 83 m²', pago:'30% + 30 cuotas', m2desde:null,
-    desc:'Edificio en obra con spa, gimnasio y solarium en la azotea.',
-    datos:[['Tipologías','2 y 3 ambientes'],['Superficies','72 a 83 m²'],['Pago','30% + 30 cuotas'],['Etapa','En obra']] },
-  { id:'dorrego-place', etapa:'terminado', nombre:'Dorrego Place', barrio:'Colegiales', ubic:'Av. Dorrego 1511',
-    img:'dorrego-esquina', gal:['dorrego-fachada','dorrego-living','dorrego-cocina','dorrego-dormitorio','dorrego-terraza','dorrego-balcon','dorrego-sum','dorrego-gym','dorrego-rooftop'], entrega:'Diciembre 2026',
-    linea:'1 y 2 amb · 33 a 122 m²', pago:'Contado',
-    desc:'Donde se cruzan Chacarita, Colegiales y Palermo. Rooftop con vista 360°.',
-    datos:[['Tipologías','1 y 2 ambientes'],['Superficies','33 a 122 m²'],['Pago','Contado'],['Entrega','Diciembre 2026']] },
-  { id:'newbery-place', etapa:'terminado', nombre:'Newbery Place', barrio:'Colegiales', ubic:'Jorge Newbery 2510',
-    img:'newbery-fachada', gal:['newbery-pb','newbery-pileta','newbery-living','newbery-comedor','newbery-living-2'], entrega:'Agosto 2027',
-    linea:'2 y 3 amb · 49 a 79 m²', pago:'50% + 12 cuotas',
-    desc:'Unidades al frente y rooftop con piscina y solarium.',
-    datos:[['Tipologías','2 y 3 ambientes'],['Superficies','49 a 79 m²'],['Pago','50% + 12 cuotas'],['Entrega','Agosto 2027']] },
-  { id:'oportunidad-cramer', etapa:'pozo', nombre:'Oportunidad en Crámer y Congreso', barrio:'Belgrano', ubic:'Crámer y Congreso',
-    img:'cramer-render', gal:['cramer-lote'],
-    linea:'2 amb · desde 51 m²', pago:'30% + 30 cuotas', m2desde:null,
-    desc:'Edificio en obra con terraza, a pasos de Av. Congreso.',
-    datos:[['Tipologías','2 ambientes'],['Superficies','Desde 51 m²'],['Pago','30% + 30 cuotas'],['Etapa','En obra']] },
-  { id:'oportunidad-moldes', etapa:'prepozo', nombre:'Oportunidad en Moldes y Roosevelt', barrio:'Belgrano', ubic:'Moldes y Roosevelt',
-    img:'moldes-fachada', gal:['moldes-rooftop','moldes-fogonero','moldes-living','moldes-living-2','moldes-cocina'], linea:'1 y 3 amb · 38 a 79 m²', pago:'30% + 36 cuotas', m2desde:null,
-    desc:'Edificio boutique en zona residencial de Belgrano. Aprobación de planos en trámite.',
-    datos:[['Tipologías','1 y 3 ambientes'],['Superficies','38 a 79 m²'],['Pago','30% + 36 cuotas'],['Etapa','Pre-pozo']] },
-  { id:'oportunidad-chacarita', etapa:'terreno', nombre:'Oportunidad en Chacarita', sub:'Invertir en lote', barrio:'Chacarita', ubic:'Ubicación exacta en la ficha completa',
-    img:null, gal:[], linea:'Desde 20% · ≈ 50 m² a recibir', pago:'Participación',
-    desc:'Lote escriturado, destinado a un edificio de 9 pisos. Tu participación en el terreno se convierte en m² construidos mediante canje.',
-    datos:[['Participación','Desde 20% del lote'],['M² a recibir','≈ 50 m² (estimado)'],['Proyecto','9 pisos'],['Estado','Escriturado']] },
-  { id:'oportunidad-coghlan', etapa:'terreno', nombre:'Oportunidad en Coghlan', sub:'Invertir en lote', barrio:'Coghlan', ubic:'Ubicación exacta en la ficha completa',
-    img:null, gal:[], linea:'Desde 10% · 70 a 75 m² a recibir', pago:'Participación',
-    desc:'Lote destinado a un edificio de 10 pisos. Tu participación en el terreno se convierte en m² construidos mediante canje.',
-    datos:[['Participación','Desde 10% del lote'],['M² a recibir','70 a 75 m² (estimado)'],['Frente','20 m'],['Proyecto','10 pisos']] }
+  { id:'terrenos', n:'01', nombre:'Terrenos', en:'terrenos', tag:'Inversión desde el origen del desarrollo.', img:'img/inversiones/etapa-terrenos.webp',
+    desc:'Participás desde la compra del lote, antes de que empiece el proyecto. Al terminar la obra, tu participación se convierte en metros cuadrados construidos.',
+    datos:[['Cómo se invierte','Participación en el lote'],['Horizonte','Largo · hasta el final de obra'],['Ideal para','Mayor potencial de valorización']] },
+  { id:'prepozo', n:'02', nombre:'Prepozo', en:'prepozo', tag:'Participación en etapas iniciales.', img:'img/inversiones/etapa-prepozo.webp',
+    desc:'El proyecto y las unidades ya están definidos, pero la obra todavía no empezó. Reservás tu unidad con el valor de ingreso más bajo del desarrollo.',
+    datos:[['Cómo se paga','Anticipo + cuotas'],['Horizonte','Mediano a largo'],['Ideal para','Mejor precio de ingreso']] },
+  { id:'pozo', n:'03', nombre:'Pozo', en:'pozo', tag:'Adquisición de unidades en desarrollo.', img:'img/inversiones/etapa-pozo.webp',
+    desc:'Comprás tu unidad durante la construcción y la financiás en cuotas hasta la entrega, con la obra a la vista.',
+    datos:[['Cómo se paga','Anticipo + cuotas en obra'],['Horizonte','Mediano · según la entrega'],['Ideal para','Financiar mientras se construye']] }
 ];
 
-// =====================================================================
+const RESPALDO = { actualizado:'2026-12-28', oportunidades:[
+    {"etapa": "pozo", "barrio": "Belgrano", "amb": 1, "desde": 24975.0, "pct": 30, "cuotas": 30, "cuota": 1942.5, "entrega": "2029-06"},
+    {"etapa": "pozo", "barrio": "San Telmo", "amb": 1, "desde": 27750.0, "pct": 30, "cuotas": 30, "cuota": 2158.33, "entrega": "2029-06"},
+    {"etapa": "pozo", "barrio": "Belgrano", "amb": 2, "desde": 34691.4, "pct": 30, "cuotas": 30, "cuota": 2698.22, "entrega": "2029-06"},
+    {"etapa": "pozo", "barrio": "San Telmo", "amb": 2, "desde": 42281.4, "pct": 30, "cuotas": 30, "cuota": 3288.55, "entrega": "2029-06"},
+    {"etapa": "pozo", "barrio": "Belgrano", "amb": 3, "desde": 59868.0, "pct": 30, "cuotas": 30, "cuota": 4656.4, "entrega": "2029-06"},
+    {"etapa": "pozo", "barrio": "Colegiales", "amb": 2, "desde": 84162.0, "pct": 50, "cuotas": 12, "cuota": 7013.5, "entrega": "2028-08"},
+    {"etapa": "pozo", "barrio": "Colegiales", "amb": 4, "desde": 110970.0, "pct": 30, "cuotas": 15, "cuota": 17262.0, "entrega": "2028-05"},
+    {"etapa": "pozo", "barrio": "Colegiales", "amb": 3, "desde": 132159.5, "pct": 50, "cuotas": 12, "cuota": 11013.29, "entrega": "2028-08"},
+    {"etapa": "pozo", "barrio": "San Telmo", "amb": "local", "desde": 225000.0, "pct": 30, "cuotas": 30, "cuota": 17500.0, "entrega": "2029-06"}
+] };
+
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd = n => 'USD\u00a0' + Math.round(n).toLocaleString('es-AR');
+const usdTxt = n => 'USD ' + Math.round(n).toLocaleString('es-AR');
 const etapaById = Object.fromEntries(ETAPAS.map(e => [e.id, e]));
-const imgUrl = n => n.includes('/') ? n : `img/inversiones/${n}.webp`;
-const $id = id => document.getElementById(id);
-let filtro = 'all';
-function typoCover(p){ const e = etapaById[p.etapa]; return `<div class="typo t-${p.etapa}"><span class="typo-n">${e.n}</span><span class="typo-big">${p.barrio}</span><span class="typo-sm">${e.nombre}</span></div>`; }
-function media(p, n){ return (n || p.img) ? `<img src="${imgUrl(n || p.img)}" alt="${p.nombre} · ${p.barrio}" loading="lazy"/>` : typoCover(p); }
-function fmtUsd(n){ return 'USD ' + Number(n).toLocaleString('es-AR'); }
-function meta(p){ return p.m2desde ? 'Desde ' + fmtUsd(p.m2desde) + '/m²' : (p.entrega || p.pago); }
-function lista(){ return PROYECTOS.filter(p => filtro === 'all' || p.etapa === filtro); }
-function setFiltro(id){ filtro = id; if (window.render) render(); }
+function tipologia(o){ return o.amb === 'local' ? 'Local comercial' : (o.amb == 1 ? '1 ambiente' : o.amb + ' ambientes'); }
+function entregaTxt(ym){
+  const m = /^(\d{4})-(\d{2})/.exec(ym || ''); if (!m) return ym || 'A confirmar';
+  const t = MESES[+m[2] - 1]; return t.charAt(0).toUpperCase() + t.slice(1) + ' ' + m[1];
+}
+function valida(o){ return o && etapaById[o.etapa] && o.barrio && (o.amb === 'local' || +o.amb > 0) && +o.desde > 0; }
 
-// ---- Detalle ----
-let dGal = [], dIdx = 0, dP = null;
-function openDetail(id){
-  const p = PROYECTOS.find(x => x.id === id); if (!p) return; dP = p;
-  dGal = p.img ? [p.img, ...(p.gal || [])] : [null]; dIdx = 0;
-  const e = etapaById[p.etapa];
-  const waMsg = `Hola! Vi "${p.nombre}" (${etapaById[p.etapa].nombre} · ${p.barrio}) en la web y me gustaría recibir la ficha completa con precios y condiciones.`;
-  $id('d-body').innerHTML = `
-    <div class="d-stage">${e.nombre}</div>
-    <h3 class="d-name">${p.nombre}</h3>
-    <div class="d-loc">${p.barrio} · ${p.ubic}</div>
-    <p class="d-desc">${p.desc}</p>
-    <dl class="d-data">${(p.m2desde ? [['Valor del m²', 'Desde ' + fmtUsd(p.m2desde)]] : []).concat(p.datos).map(d => `<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('')}</dl>
-    <button class="d-btn d-main" type="button" onclick="closeOv('ov-detail');openLead('${p.id}')">Pedir ficha completa</button>
-    <a class="d-btn d-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(waMsg)}">Consultar por WhatsApp</a>
-    <p class="d-note">${p.etapa === 'terreno' ? 'Oportunidad fuera de portales: la ubicación exacta, el precio y las condiciones se envían con la ficha completa. M² a recibir estimados.' : p.etapa === 'prepozo' ? 'Etapa temprana: superficies estimadas. Ubicación exacta, precios y condiciones en la ficha completa.' : 'Imágenes ilustrativas · superficies aproximadas.'}</p>`;
-  drawGal(); openOv('ov-detail');
-  if (window.saTrack) window.saTrack('ver_inversion', { detalle: p.id });
-}
-function drawGal(){
-  $id('d-media').innerHTML = dGal[dIdx] ? `<img src="${imgUrl(dGal[dIdx])}" alt=""/>` : typoCover(dP);
-  $id('d-count').textContent = dGal.length > 1 ? `${dIdx + 1} / ${dGal.length}` : '';
-  document.querySelectorAll('.d-nav').forEach(b => b.style.display = dGal.length > 1 ? '' : 'none');
-}
-function galStep(s){ dIdx = (dIdx + s + dGal.length) % dGal.length; drawGal(); }
+let OPS = [], etapaSel = 'pozo', listo = false;
+function deEtapa(id){ return OPS.filter(o => o.etapa === id); }
 
-// ---- Lead ----
-function openLead(id){
-  const sel = $id('l-proy');
-  sel.innerHTML = `<option value="">Quiero que me asesoren</option>` + ETAPAS.map(e => `<optgroup label="${e.nombre}">${PROYECTOS.filter(p => p.etapa === e.id).map(p => `<option value="${p.id}">${p.nombre.indexOf(p.barrio) >= 0 ? p.nombre : p.nombre + ' · ' + p.barrio}</option>`).join('')}</optgroup>`).join('');
-  sel.value = id || '';
-  const p = PROYECTOS.find(x => x.id === id);
-  $id('l-title').textContent = p ? p.nombre : 'Hablemos';
-  $id('l-form').style.display = ''; $id('l-ok').style.display = 'none'; $id('l-err').textContent = '';
-  openOv('ov-lead');
+// ---- Etapas ----
+function renderEtapas(){
+  $('st-grid').innerHTML = ETAPAS.map(e => {
+    const n = deEtapa(e.id).length;
+    return `<article class="st rv${e.id === etapaSel ? ' on' : ''}" id="etapa-${e.id}" tabindex="0" role="button" aria-label="Ver oportunidades en ${e.nombre}" onclick="irEtapa('${e.id}')" onkeydown="if(event.key==='Enter')irEtapa('${e.id}')">
+      <div class="st-img"><img src="${e.img}" alt="${e.nombre}: ilustración" loading="lazy"/></div>
+      <div class="st-b">
+        <div class="st-n">${e.n}</div>
+        <h3>${e.nombre}</h3>
+        <div class="st-tag">${e.tag}</div>
+        <p class="st-d">${e.desc}</p>
+        <dl>${e.datos.map(d => `<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('')}</dl>
+        <div class="st-go"><span>${listo ? (n ? `Ver ${n} ${n === 1 ? 'oportunidad' : 'oportunidades'}` : 'Próximas oportunidades') : 'Ver oportunidades'}</span><i>→</i></div>
+      </div>
+    </article>`;
+  }).join('');
+  observeRv();
 }
-function submitLead(){
-  const v = id => ($id(id).value || '').trim();
-  const nombre = v('l-nombre'), tel = v('l-tel'), proyId = v('l-proy'), monto = v('l-monto');
-  if (!nombre) { $id('l-err').textContent = 'Completá tu nombre.'; return; }
-  if (tel.replace(/[^\d]/g, '').length < 8) { $id('l-err').textContent = 'Ingresá un WhatsApp válido.'; return; }
-  const p = PROYECTOS.find(x => x.id === proyId);
-  const proyTxt = p ? `${p.nombre} (${etapaById[p.etapa].nombre} · ${p.barrio})` : 'Asesoramiento general';
-  if (window.saLead) window.saLead({
-    telefono: tel, tipo: 'Inversor', origen: 'Web · Inversiones', zonas: p ? p.barrio : null,
-    notas: `${nombre} · Interés: ${proyTxt}${monto ? ' · Capital: ' + monto : ''}`,
-    datos: { nombre, proyecto: p ? p.id : null, etapa: p ? p.etapa : null, capital: monto || null }
-  });
-  let wa = `Hola! Soy ${nombre}. Me interesa: ${proyTxt}.`;
-  if (monto) wa += ` Capital aproximado: ${monto}.`;
-  wa += ' ¿Me envían la ficha con precios y condiciones?';
-  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(wa)}`, '_blank');
-  $id('l-form').style.display = 'none'; $id('l-ok').style.display = '';
-  ['l-nombre', 'l-tel'].forEach(id => $id(id).value = '');
+function irEtapa(id){
+  setEtapa(id);
+  document.getElementById('oportunidades').scrollIntoView({ behavior:'smooth' });
+  if (window.saTrack) window.saTrack('ver_inversion', { detalle:'etapa-' + id });
+}
+function setEtapa(id){
+  if (!etapaById[id]) return;
+  etapaSel = id;
+  ['f-barrio','f-amb','f-cap'].forEach(k => $(k).value = '');
+  document.querySelectorAll('.st').forEach(el => el.classList.toggle('on', el.id === 'etapa-' + id));
+  try { history.replaceState(null, '', '#' + id); } catch(e) {}
+  renderOps();
 }
 
-// ---- Modales ----
-function openOv(id){ $id(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
-function closeOv(id){ $id(id).classList.remove('open'); if (!document.querySelector('.ov.open')) document.body.style.overflow = ''; }
-document.querySelectorAll('.ov').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeOv(o.id); }));
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') document.querySelectorAll('.ov.open').forEach(o => closeOv(o.id));
-  if ($id('ov-detail').classList.contains('open') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) galStep(e.key === 'ArrowRight' ? 1 : -1);
-});
-
-
-const SIZES = ['big','','','wide','','tall','','','wide',''];
-function irEtapa(id){ setFiltro(id); document.getElementById('proyectos').scrollIntoView({behavior:'smooth'}); }
-$id('how').innerHTML = ETAPAS.map(e=>{ const n = PROYECTOS.filter(p=>p.etapa===e.id).length; return `
-  <article class="rv" onclick="irEtapa('${e.id}')">
-    <div class="hf"><img src="${imgUrl(e.foto)}" alt="" loading="lazy" onerror="this.style.display='none'"/></div>
-    <div class="hb">
-      <h4>${e.nombre}</h4>
-      <p class="hd">${e.desc}</p>
-      <dl>
-        <div><dt>Pago</dt><dd>${e.pago}</dd></div>
-        <div><dt>Plazo</dt><dd>${e.plazo}</dd></div>
-        <div><dt>Ideal para</dt><dd>${e.ideal}</dd></div>
-        <div><dt>Valorización</dt><dd><span class="mt">${[1,2,3,4].map(i=>`<span class="${i<=e.pot?'on':''}"></span>`).join('')}</span></dd></div>
-      </dl>
-      <div class="hl"><span>Ver ${n} ${n===1?'proyecto':'proyectos'}</span><em>→</em></div>
-    </div>
-  </article>`; }).join('');
-function render(){
-  $id('flt').innerHTML = [{id:'all',nombre:'Todos'},...ETAPAS].map(e=>`<button class="${filtro===e.id?'on':''}" onclick="setFiltro('${e.id}')">${e.nombre}</button>`).join('');
-  $id('grid').innerHTML = lista().map((p,i)=>`
-    <article class="bx ${SIZES[i % SIZES.length]} rv" onclick="openDetail('${p.id}')">
-      ${media(p)}
-      <div class="ov2"><span class="st">${etapaById[p.etapa].nombre}</span><h3>${p.nombre}</h3><div class="sub">${p.sub ? p.sub + ' · ' + meta(p) : p.barrio + ' · ' + meta(p)}</div></div>
+// ---- Oportunidades ----
+function fillSelect(sel, opts, keep){
+  const v = keep ? sel.value : '';
+  sel.innerHTML = `<option value="">Todos</option>` + opts.map(o => `<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('');
+  if (opts.some(o => String(o[0]) === v)) sel.value = v;
+}
+function ambKey(o){ return o.amb === 'local' ? 'local' : (+o.amb >= 4 ? '4' : String(o.amb)); }
+function renderOps(){
+  const e = etapaById[etapaSel], base = deEtapa(etapaSel);
+  $('ops-title').innerHTML = `Oportunidades de inversión en <em>${e.en}</em>`;
+  $('tabs').innerHTML = ETAPAS.map(x => `<button type="button" role="tab" aria-selected="${x.id === etapaSel}" class="${x.id === etapaSel ? 'on' : ''}" onclick="setEtapa('${x.id}')">${x.nombre}<span>${listo ? deEtapa(x.id).length : ''}</span></button>`).join('');
+  const barrios = [...new Set(base.map(o => o.barrio))].sort((a, b) => a.localeCompare(b, 'es'));
+  fillSelect($('f-barrio'), barrios.map(b => [b, b]), true);
+  const ambs = [['1','1 ambiente'],['2','2 ambientes'],['3','3 ambientes'],['4','4 o más'],['local','Local comercial']].filter(a => base.some(o => ambKey(o) === a[0]));
+  fillSelect($('f-amb'), ambs, true);
+  $('flt').style.display = base.length ? '' : 'none';
+  if (!listo) return;
+  const fb = $('f-barrio').value, fa = $('f-amb').value, fc = +$('f-cap').value || 0;
+  const L = base.filter(o => (!fb || o.barrio === fb) && (!fa || ambKey(o) === fa) && (!fc || +o.desde <= fc)).sort((a, b) => a.desde - b.desde);
+  $('cnt').textContent = base.length ? (L.length === 1 ? '1 oportunidad' : L.length + ' oportunidades') + (L.length !== base.length ? ' con esos filtros' : '') : '';
+  if (!base.length) {
+    $('grid').innerHTML = `<div class="empty"><div class="ey">${e.nombre}</div><h3>Estamos incorporando nuevas oportunidades</h3><p>Dejanos tus datos y te avisamos apenas tengamos una inversión en ${e.en} que se ajuste a lo que buscás.</p><button class="btn btn-ol" type="button" onclick="openLead({etapa:'${e.id}'})">Avisame cuando haya</button></div>`;
+    return;
+  }
+  if (!L.length) {
+    $('grid').innerHTML = `<div class="empty"><h3>No hay oportunidades con esos filtros</h3><p>Probá con otro barrio o capital, o contanos qué buscás y te avisamos cuando aparezca.</p><button class="btn btn-ol" type="button" onclick="openLead({etapa:'${e.id}',barrio:'${esc(fb)}',amb:'${esc(fa)}'})">Contanos qué buscás</button></div>`;
+    return;
+  }
+  $('grid').innerHTML = L.map((o, i) => `
+    <article class="op rv">
+      <div class="op-h"><div class="op-ey">Inversión en ${e.en}</div><h3>${esc(o.barrio)}</h3><p>${tipologia(o)}</p></div>
+      <div class="op-b">
+        <div class="op-r"><span>Inversión inicial desde</span><div class="op-big">${usd(o.desde)}</div></div>
+        <div class="op-r"><span>Financiación</span>${o.cuotas ? `<b>${o.cuotas} cuotas de ${usd(o.cuota)}</b><small>Anticipo del ${o.pct}%</small>` : `<b>${esc(o.plan || 'A convenir')}</b>`}</div>
+        <div class="op-r"><span>Entrega estimada</span><b>${entregaTxt(o.entrega)}</b></div>
+        <button class="btn btn-line" type="button" onclick="openLeadOp(${OPS.indexOf(o)})">Solicitar información</button>
+      </div>
     </article>`).join('');
-  if (window.observeRv) observeRv();
+  observeRv();
+}
+['f-barrio','f-amb','f-cap'].forEach(id => $(id).addEventListener('change', renderOps));
+$('f-reset').onclick = () => { ['f-barrio','f-amb','f-cap'].forEach(k => $(k).value = ''); renderOps(); };
+
+// ---- Consulta ----
+let leadCtx = null;
+function openLeadOp(i){ const o = OPS[i]; if (o) openLead({ etapa:o.etapa, barrio:o.barrio, amb:ambKey(o), op:o }); }
+function openLead(ctx){
+  leadCtx = ctx || null;
+  const c = leadCtx || {};
+  $('l-etapa').innerHTML = `<option value="">Que me asesoren</option>` + ETAPAS.map(e => `<option value="${e.id}">${e.nombre}</option>`).join('');
+  const barrios = [...new Set(OPS.map(o => o.barrio))].sort((a, b) => a.localeCompare(b, 'es'));
+  $('l-barrio').innerHTML = `<option value="">Cualquiera</option>` + barrios.map(b => `<option>${esc(b)}</option>`).join('') + `<option value="Otro">Otro barrio</option>`;
+  $('l-etapa').value = c.etapa || ''; $('l-barrio').value = c.barrio || ''; $('l-amb').value = c.amb || '';
+  if (c.op) {
+    const e = etapaById[c.op.etapa];
+    $('l-title').textContent = `${e.nombre} · ${c.op.barrio}`;
+    $('l-ctx').textContent = `${tipologia(c.op)} · inversión inicial desde ${usd(c.op.desde)}. Te enviamos en privado la ficha completa con ubicación, planos, precios y condiciones.`;
+    if (window.saTrack) window.saTrack('ver_inversion', { detalle:`${c.op.etapa}-${c.op.barrio}-${ambKey(c.op)}` });
+  } else {
+    $('l-title').textContent = c.etapa ? `Inversión en ${etapaById[c.etapa].en}` : 'Solicitá información';
+    $('l-ctx').textContent = 'Contanos qué buscás y te enviamos las oportunidades que mejor se ajustan.';
+  }
+  $('l-form').style.display = ''; $('l-ok').style.display = 'none'; $('l-err').textContent = '';
+  $('ov-lead').classList.add('open'); document.body.style.overflow = 'hidden';
+  setTimeout(() => $('l-nombre').focus(), 60);
+}
+function closeLead(){ $('ov-lead').classList.remove('open'); document.body.style.overflow = ''; }
+$('ov-lead').addEventListener('click', e => { if (e.target.id === 'ov-lead') closeLead(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLead(); });
+function submitLead(){
+  const v = id => ($(id).value || '').trim();
+  const nombre = v('l-nombre'), tel = v('l-tel');
+  if (!nombre) { $('l-err').textContent = 'Completá tu nombre.'; return; }
+  if (tel.replace(/[^\d]/g, '').length < 8) { $('l-err').textContent = 'Ingresá un WhatsApp válido.'; return; }
+  const etapa = v('l-etapa'), barrio = v('l-barrio'), amb = v('l-amb'), cap = v('l-cap');
+  const ambTxt = amb ? $('l-amb').options[$('l-amb').selectedIndex].text : '';
+  const e = etapaById[etapa];
+  const partes = [e ? 'inversión en ' + e.en : 'asesoramiento en inversiones', barrio && barrio !== 'Otro' ? 'en ' + barrio : '', ambTxt ? '(' + ambTxt + ')' : ''].filter(Boolean).join(' ');
+  const op = leadCtx && leadCtx.op;
+  if (window.saLead) window.saLead({
+    telefono: tel, tipo: 'Inversor', origen: 'Web · Inversiones', zonas: barrio && barrio !== 'Otro' ? barrio : null,
+    notas: `${nombre} · Interés: ${partes}${op ? ' · desde ' + usdTxt(op.desde) : ''}${cap ? ' · Capital: ' + cap : ''}`,
+    datos: { nombre, etapa: etapa || null, barrio: barrio || null, ambientes: amb || null, capital: cap || null, oportunidad: op ? `${op.etapa}|${op.barrio}|${ambKey(op)}|${op.desde}` : null }
+  });
+  let wa = `Hola! Soy ${nombre}. Me interesa ${partes}`;
+  if (op) wa += `, inversión inicial desde ${usdTxt(op.desde)}`;
+  wa += '.';
+  if (cap) wa += ` Capital aproximado: ${cap}.`;
+  wa += ' ¿Me envían la información completa?';
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(wa)}`, '_blank');
+  $('l-form').style.display = 'none'; $('l-ok').style.display = '';
+  $('l-nombre').value = ''; $('l-tel').value = '';
 }
 
-const rvObs=new IntersectionObserver(en=>en.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');rvObs.unobserve(x.target);}}),{threshold:.06});
-function observeRv(){document.querySelectorAll('.rv:not(.vis)').forEach(el=>rvObs.observe(el));}
-render(); observeRv();
-const _h=location.hash.replace('#','');
-if(PROYECTOS.some(p=>p.id===_h)) setTimeout(()=>openDetail(_h),300);
+// ---- Animaciones ----
+const rvObs = 'IntersectionObserver' in window ? new IntersectionObserver(en => en.forEach(x => { if (x.isIntersecting) { x.target.classList.add('vis'); rvObs.unobserve(x.target); } }), { threshold:.06 }) : null;
+function observeRv(){ document.querySelectorAll('.rv:not(.vis)').forEach(el => rvObs ? rvObs.observe(el) : el.classList.add('vis')); }
+
+// ---- Arranque: datos publicados desde el admin (o el respaldo) ----
+function arrancar(data){
+  if (listo) return;
+  listo = true;
+  OPS = (data && Array.isArray(data.oportunidades) ? data.oportunidades : RESPALDO.oportunidades).filter(valida);
+  const h = location.hash.replace('#', '');
+  if (etapaById[h]) etapaSel = h;
+  else if (!deEtapa('pozo').length) { const conDatos = ETAPAS.find(e => deEtapa(e.id).length); if (conDatos) etapaSel = conDatos.id; }
+  renderEtapas(); renderOps();
+  if (etapaById[h]) setTimeout(() => document.getElementById('oportunidades').scrollIntoView(), 120);
+}
+$('yr').textContent = new Date().getFullYear();
+window.addEventListener('hashchange', () => { const h = location.hash.replace('#', ''); if (listo && etapaById[h] && h !== etapaSel) { setEtapa(h); document.getElementById('oportunidades').scrollIntoView({ behavior:'smooth' }); } });
+renderEtapas(); renderOps();
+const _t = setTimeout(() => arrancar(null), 3000);
+fetch(SB + '/rest/v1/ajustes?clave=eq.inversiones_oportunidades&select=valor', { headers:{ apikey:SBKEY, Authorization:'Bearer ' + SBKEY } })
+  .then(r => r.ok ? r.json() : [])
+  .then(x => { clearTimeout(_t); const v = x && x[0] && x[0].valor; arrancar(v && Array.isArray(v.oportunidades) ? v : null); })
+  .catch(() => { clearTimeout(_t); arrancar(null); });
 </script>
 <!-- ==== ESTADÍSTICAS DE VISITAS + LEADS (Supabase) — mismo sistema que index.html ==== -->
 <script>
