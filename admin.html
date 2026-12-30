@@ -1537,7 +1537,8 @@ async function invLeerExcel(file){
     });
     invProj = Object.values(P).map(p => {
       const inv = [...p.etapas].some(e => INV_ETAPAS[e]);
-      p.terminado = !inv; p.incluir = inv && !p.noPublicar && !p.soloProp;
+      // «Propiedades en venta» en el Excel ya no excluye: los terminados se publican en Inversiones › Terminados
+      p.terminado = !inv; p.incluir = inv && !p.noPublicar;
       return p;
     });
     if (!invUnits.length) throw new Error('El archivo no tiene unidades con proyecto y estado.');
