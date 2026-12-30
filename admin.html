@@ -737,7 +737,7 @@ textarea{resize:vertical;min-height:80px}
           <tbody id="inv-pub-table"><tr><td colspan="7" class="loading">Cargando…</td></tr></tbody>
         </table></div>
       </div>
-      <p class="muted" style="font-size:.8rem;margin-top:14px;line-height:1.55">Las unidades terminadas (a estrenar) no van acá: se cargan una por una en <a href="#" onclick="goPage('propiedades');return false">Propiedades</a> con Condición «A estrenar». La sección se activa o pausa desde Inicio.</p>
+      <p class="muted" style="font-size:.8rem;margin-top:14px;line-height:1.55">Las unidades terminadas se publican acá, en la etapa «Terminados» (precio contado, sin nombre ni dirección). No las actives también en Propiedades. La sección se activa o pausa desde Inicio.</p>
     </section>
 
     <!-- RESEÑAS -->
@@ -1412,7 +1412,7 @@ function startApp(){
 //  etapa, barrio, tipología, anticipo desde, plan de cuotas y entrega.
 //  Nombres, direcciones, desarrolladoras, pisos y unidades nunca salen de esta pantalla.
 // =====================================================================
-const INV_ETAPAS = { terrenos:'Terrenos', prepozo:'Prepozo', pozo:'Pozo' };
+const INV_ETAPAS = { terrenos:'Terrenos', prepozo:'Prepozo', pozo:'Pozo', terminados:'Terminados' };
 const INV_BARRIOS = ['Agronomía','Almagro','Balvanera','Belgrano','Boedo','Caballito','Chacarita','Coghlan','Colegiales','La Paternal','Montserrat','Núñez','Palermo','Palermo Hollywood','Palermo Soho','Parque Chas','Puerto Madero','Recoleta','Retiro','Saavedra','San Cristóbal','San Nicolás','San Telmo','Villa Crespo','Villa del Parque','Villa Devoto','Villa Ortúzar','Villa Pueyrredón','Villa Urquiza'];
 const INV_MAP_KEY = 'sa_inv_barrios', INV_ENT_KEY = 'sa_inv_entregas';
 let invLoaded = false, invUnits = [], invProj = [];
@@ -1423,7 +1423,7 @@ function invMes(ym){ const m = /^(\d{4})-(\d{2})/.exec(ym || ''); return m ? ['e
 function invPlan(o){ return o.cuotas ? `${o.pct}% + ${o.cuotas} cuotas de ${invUsd(o.cuota)}` : (o.plan || '—'); }
 function invFilas(ops, conN){
   if (!ops || !ops.length) return `<tr><td colspan="${conN ? 8 : 7}" class="empty">Sin oportunidades: la web muestra «Estamos incorporando nuevas oportunidades».</td></tr>`;
-  return ops.map(o => `<tr><td>${esc(INV_ETAPAS[o.etapa] || o.etapa)}</td><td><b>${esc(o.barrio)}</b></td><td>${esc(invTipo(o))}</td><td class="num"><b>${invUsd(o.desde)}</b></td><td class="num">${o.total ? invUsd(o.total) : '—'}</td><td>${esc(invPlan(o))}</td><td>${esc(invMes(o.entrega))}</td>${conN ? `<td class="num">${o.n}</td>` : ''}</tr>`).join('');
+  return ops.map(o => `<tr><td>${esc(INV_ETAPAS[o.etapa] || o.etapa)}</td><td><b>${esc(o.barrio)}</b></td><td>${esc(invTipo(o))}</td><td class="num"><b>${invUsd(o.desde)}</b></td><td class="num">${o.total ? invUsd(o.total) : '—'}</td><td>${esc(invPlan(o))}</td><td>${o.etapa === 'terminados' ? 'Inmediata' : esc(invMes(o.entrega))}</td>${conN ? `<td class="num">${o.n}</td>` : ''}</tr>`).join('');
 }
 async function loadInvPub(){
   try{
@@ -1461,7 +1461,7 @@ function invEtapa(v){
   if (/terreno|lote/.test(n)) return 'terrenos';
   if (/pre.?pozo|preventa|lanzamiento/.test(n)) return 'prepozo';
   if (/pozo|construcc|obra/.test(n)) return 'pozo';
-  if (/termin|estrenar|inmediat|usad|listo/.test(n)) return 'terminado';
+  if (/termin|estrenar|inmediat|listo/.test(n)) return 'terminados';
   return '';
 }
 function invEntrega(v){
@@ -1580,11 +1580,11 @@ function invGrupos(){
 }
 function invRender(){
   $('inv-proj-table').innerHTML = invProj.map((p, i) => {
-    const et = [...p.etapas].map(e => INV_ETAPAS[e] || (e === 'terminado' ? 'Terminado' : '¿?')).join(', ');
+    const et = [...p.etapas].map(e => INV_ETAPAS[e] || '¿?').join(', ');
     const opts = [...new Set([...INV_BARRIOS, p.barrio].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
     const sel = p.terminado ? '<span class="muted">—</span>' : `<select class="sel" onchange="invSetBarrio(${i},this.value)"><option value="">— Elegir —</option>${opts.map(b => `<option${b === p.barrio ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select>${p.incluir && !invBarrioValido(p.barrio) ? '<div class="iv-warn">Elegí el barrio para que se publique</div>' : ''}`;
-    const pub = p.terminado ? '<span class="muted" style="font-size:.82rem">No · va en Propiedades en venta</span>' : `<label class="checkbox-item" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" ${p.incluir ? 'checked' : ''} onchange="invSetIncluir(${i},this.checked)"/> ${p.incluir ? 'Sí' : 'No'}</label>`;
-    const ent = p.terminado ? '<span class="muted">—</span>' : `<input type="month" class="sel" value="${esc(p.entrega || '')}" onchange="invSetEntrega(${i},this.value)" title="Si queda vacío, en la web dice «A confirmar»"/>`;
+    const pub = p.terminado ? '<span class="muted" style="font-size:.82rem">No · etapa no reconocida (Terreno, Prepozo, Pozo o Terminado)</span>' : `<label class="checkbox-item" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" ${p.incluir ? 'checked' : ''} onchange="invSetIncluir(${i},this.checked)"/> ${p.incluir ? 'Sí' : 'No'}</label>`;
+    const ent = p.terminado ? '<span class="muted">—</span>' : [...p.etapas].every(e => e === 'terminados') ? '<span class="muted">Inmediata</span>' : `<input type="month" class="sel" value="${esc(p.entrega || '')}" onchange="invSetEntrega(${i},this.value)" title="Si queda vacío, en la web dice «A confirmar»"/>`;
     return `<tr class="${p.incluir ? '' : 'iv-off'}"><td><b>${esc(p.nombre)}</b></td><td>${esc(et)}</td><td class="num iv-cnt">${p.nDisp}${p.nDisp !== p.n ? ` <span class="muted">/ ${p.n}</span>` : ''}</td><td>${sel}</td><td>${ent}</td><td>${pub}</td></tr>`;
   }).join('');
   const G = invGrupos();

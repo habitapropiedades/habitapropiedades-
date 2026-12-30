@@ -21,11 +21,11 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Inversiones inmobiliarias en CABA: terrenos, prepozo y pozo | Sandra Arano</title>
-<meta name="description" content="Invertí en las distintas etapas de un desarrollo inmobiliario: terrenos, prepozo y pozo en CABA, con anticipo y cuotas. Encontrá oportunidades acordes a tu presupuesto, con asesoramiento personalizado."/>
+<meta name="description" content="Invertí en las distintas etapas de un desarrollo inmobiliario en CABA: terrenos, prepozo y pozo con anticipo y cuotas, y unidades terminadas. Oportunidades acordes a tu presupuesto, con asesoramiento personalizado."/>
 <link rel="canonical" href="https://www.sandraarano.com.ar/inversiones.html"/>
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="Invertí en diferentes etapas de un desarrollo inmobiliario | Sandra Arano"/>
-<meta property="og:description" content="Terrenos, prepozo y pozo en CABA. Oportunidades acordes a tu presupuesto y tus objetivos."/>
+<meta property="og:description" content="Terrenos, prepozo, pozo y unidades terminadas en CABA. Oportunidades acordes a tu presupuesto y tus objetivos."/>
 <meta property="og:image" content="https://www.sandraarano.com.ar/img/inversiones/og-inversiones.jpg"/>
 <meta property="og:locale" content="es_AR"/>
 <link rel="icon" type="image/png" href="./favicon.png"/>
@@ -80,21 +80,21 @@ h2 em,h1 em{font-style:italic}
 
 /* ---------- etapas ---------- */
 .stages{margin-top:-130px;position:relative;z-index:2}
-.st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.st-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .st{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;cursor:pointer;transition:transform .25s,border-color .25s}
 .st:hover{transform:translateY(-4px);border-color:var(--olive)}
 .st.on{border-color:var(--olive);box-shadow:inset 0 0 0 1px var(--olive)}
 .st-img{aspect-ratio:4/3;overflow:hidden;background:var(--bg2)}
 .st-img img{width:100%;height:100%;object-fit:cover}
-.st-b{padding:26px 26px 24px;display:flex;flex-direction:column;flex:1}
+.st-b{padding:24px 22px 22px;display:flex;flex-direction:column;flex:1}
 .st-n{font-size:.68rem;font-weight:700;letter-spacing:.2em;color:var(--tan)}
-.st h3{font-size:2.15rem;margin:6px 0 4px}
+.st h3{font-size:2rem;margin:6px 0 4px}
 .st-tag{font-family:var(--serif);font-style:italic;font-size:1.22rem;color:var(--wine);line-height:1.3}
 .st-d{font-size:.95rem;color:var(--ink2);margin:14px 0 18px;flex:1}
 .st dl{border-top:1px solid var(--line)}
-.st dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.st dl div{display:flex;flex-direction:column;gap:2px;padding:9px 0;border-bottom:1px solid var(--line)}
 .st dt{white-space:nowrap;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);padding-top:3px}
-.st dd{font-size:.88rem;font-weight:600;text-align:right}
+.st dd{font-size:.9rem;font-weight:600}
 .st-go{margin-top:18px;display:flex;justify-content:space-between;align-items:center;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--olive)}
 .st-go i{font-style:normal;font-size:1.2rem;transition:transform .25s}
 .st:hover .st-go i{transform:translateX(5px)}
@@ -181,9 +181,9 @@ h2 em,h1 em{font-style:italic}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .rv.vis{opacity:1;transform:none}
 
+@media(max-width:1180px){ .st-grid{grid-template-columns:1fr 1fr} }
 @media(max-width:1020px){
-  .st-grid,.grid{grid-template-columns:1fr 1fr}
-  .st-grid .st:last-child{grid-column:1/-1}
+  .grid{grid-template-columns:1fr 1fr}
   .h nav a{display:none}
 }
 @media(max-width:720px){
@@ -194,10 +194,9 @@ h2 em,h1 em{font-style:italic}
   .hero p{font-size:1.02rem}
   .stages{margin-top:-104px}
   .st-grid,.grid{grid-template-columns:1fr}
-  .st-grid .st:last-child{grid-column:auto}
   .st-img{aspect-ratio:16/10}
   .ops-head{gap:18px}
-  .tabs{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:18px}
   .tabs button{padding:10px 4px;font-size:.66rem;letter-spacing:.08em}
   .flt{grid-template-columns:1fr 1fr;padding:14px}
   .flt .f-cap{grid-column:1/-1}
@@ -256,7 +255,7 @@ h2 em,h1 em{font-style:italic}
     <div class="flt" id="flt">
       <div><label for="f-barrio">Barrio</label><select id="f-barrio"></select></div>
       <div><label for="f-amb">Ambientes</label><select id="f-amb"></select></div>
-      <div class="f-cap"><label for="f-cap">Inversión inicial (anticipo)</label><select id="f-cap">
+      <div class="f-cap"><label for="f-cap" id="f-cap-lbl">Inversión inicial (anticipo)</label><select id="f-cap">
         <option value="">Todos</option>
         <option value="30000">Hasta USD 30.000</option>
         <option value="50000">Hasta USD 50.000</option>
@@ -356,7 +355,10 @@ const ETAPAS = [
     datos:[['Cómo se paga','Anticipo + cuotas'],['Horizonte','Mediano a largo'],['Ideal para','Mejor precio de ingreso']] },
   { id:'pozo', n:'03', nombre:'Pozo', en:'pozo', tag:'Adquisición de unidades en desarrollo.', img:'img/inversiones/etapa-pozo.webp',
     desc:'Comprás tu unidad durante la construcción y la financiás en cuotas hasta la entrega, con la obra a la vista.',
-    datos:[['Cómo se paga','Anticipo + cuotas en obra'],['Horizonte','Mediano · según la entrega'],['Ideal para','Financiar mientras se construye']] }
+    datos:[['Cómo se paga','Anticipo + cuotas en obra'],['Horizonte','Mediano · según la entrega'],['Ideal para','Financiar mientras se construye']] },
+  { id:'terminados', n:'04', nombre:'Terminados', en:'unidades terminadas', ey:'Oportunidad · Terminado', tag:'Unidades listas para habitar o alquilar.', img:'img/inversiones/etapa-terminados.webp',
+    desc:'Unidades a estrenar con la obra terminada. Comprás un producto ya construido, listo para usar o para poner en alquiler.',
+    datos:[['Cómo se paga','Contado'],['Horizonte','Inmediato'],['Ideal para','Usar o alquilar ya']] }
 ];
 
 const RESPALDO = { actualizado:'2026-12-28', oportunidades:[
@@ -373,7 +375,10 @@ const RESPALDO = { actualizado:'2026-12-28', oportunidades:[
     {"etapa": "prepozo", "barrio": "Belgrano", "amb": 1, "desde": 27468.0, "total": 91560, "pct": 30, "cuotas": 36, "cuota": 1780.33, "entrega": "2030-08"},
     {"etapa": "prepozo", "barrio": "Villa Crespo", "amb": 3, "desde": 47332.8, "total": 157776, "pct": 30, "cuotas": 36, "cuota": 3067.87, "entrega": ""},
     {"etapa": "prepozo", "barrio": "Belgrano", "amb": 3, "desde": 53325.0, "total": 177750, "pct": 30, "cuotas": 36, "cuota": 3456.25, "entrega": "2030-08"},
-    {"etapa": "prepozo", "barrio": "Villa Crespo", "amb": "local", "desde": 60000.0, "total": 200000, "pct": 30, "cuotas": 36, "cuota": 3888.89, "entrega": ""}
+    {"etapa": "prepozo", "barrio": "Villa Crespo", "amb": "local", "desde": 60000.0, "total": 200000, "pct": 30, "cuotas": 36, "cuota": 3888.89, "entrega": ""},
+    {"etapa": "terminados", "barrio": "Colegiales", "amb": 1, "desde": 121545, "total": 121545, "plan": "Contado", "entrega": ""},
+    {"etapa": "terminados", "barrio": "Colegiales", "amb": 2, "desde": 155000, "total": 155000, "plan": "Contado", "entrega": ""},
+    {"etapa": "terminados", "barrio": "Palermo Hollywood", "amb": 2, "desde": 210000, "total": 210000, "plan": "Contado", "entrega": ""}
 ] };
 
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -397,7 +402,7 @@ function renderEtapas(){
   $('st-grid').innerHTML = ETAPAS.map(e => {
     const n = deEtapa(e.id).length;
     return `<article class="st rv${e.id === etapaSel ? ' on' : ''}" id="etapa-${e.id}" tabindex="0" role="button" aria-label="Ver oportunidades en ${e.nombre}" onclick="irEtapa('${e.id}')" onkeydown="if(event.key==='Enter')irEtapa('${e.id}')">
-      <div class="st-img"><img src="${e.img}" alt="${e.nombre}" loading="lazy"/></div>
+      <div class="st-img"><img src="${e.img}" alt="${e.nombre}" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('img/inversiones/','')}"/></div>
       <div class="st-b">
         <div class="st-n">${e.n}</div>
         <h3>${e.nombre}</h3>
@@ -433,7 +438,8 @@ function fillSelect(sel, opts, keep){
 function ambKey(o){ return o.amb === 'local' ? 'local' : (+o.amb >= 4 ? '4' : String(o.amb)); }
 function renderOps(){
   const e = etapaById[etapaSel], base = deEtapa(etapaSel);
-  $('ops-title').innerHTML = `Oportunidades de inversión en <em>${e.en}</em>`;
+  $('ops-title').innerHTML = e.id === 'terminados' ? `Oportunidades en <em>${e.en}</em>` : `Oportunidades de inversión en <em>${e.en}</em>`;
+  $('f-cap-lbl').textContent = e.id === 'terminados' ? 'Precio' : 'Inversión inicial (anticipo)';
   $('tabs').innerHTML = ETAPAS.map(x => `<button type="button" role="tab" aria-selected="${x.id === etapaSel}" class="${x.id === etapaSel ? 'on' : ''}" onclick="setEtapa('${x.id}')">${x.nombre}<span>${listo ? deEtapa(x.id).length : ''}</span></button>`).join('');
   const barrios = [...new Set(base.map(o => o.barrio))].sort((a, b) => a.localeCompare(b, 'es'));
   fillSelect($('f-barrio'), barrios.map(b => [b, b]), true);
@@ -454,12 +460,15 @@ function renderOps(){
   }
   $('grid').innerHTML = L.map((o, i) => `
     <article class="op rv">
-      <div class="op-h"><div class="op-ey">Inversión en ${e.en}</div><h3>${esc(o.barrio)}</h3><p>${tipologia(o)}</p></div>
+      <div class="op-h"><div class="op-ey">${e.ey || 'Inversión en ' + e.en}</div><h3>${esc(o.barrio)}</h3><p>${tipologia(o)}</p></div>
       <div class="op-b">
-        <div class="op-r"><span>Inversión inicial (anticipo) desde</span><div class="op-big">${usd(o.desde)}</div>${o.cuotas ? `<small>Es el anticipo: el ${o.pct}% del precio total financiado.</small>` : ''}</div>
-        ${o.total > 0 ? `<div class="op-r"><span>${o.cuotas ? 'Precio total financiado desde' : 'Precio total desde'}</span><b>${usd(o.total)}</b></div>` : ''}
-        <div class="op-r"><span>${o.cuotas ? 'Saldo en cuotas' : 'Forma de pago'}</span>${o.cuotas ? `<b>${o.cuotas} cuotas de ${usd(o.cuota)}</b>` : `<b>${esc(o.plan || 'A convenir')}</b>`}</div>
-        <div class="op-r"><span>Entrega estimada</span><b>${entregaTxt(o.entrega)}</b></div>
+        ${o.cuotas ? `
+        <div class="op-r"><span>Inversión inicial (anticipo) desde</span><div class="op-big">${usd(o.desde)}</div><small>Es el anticipo: el ${o.pct}% del precio total financiado.</small></div>
+        ${o.total > 0 ? `<div class="op-r"><span>Precio total financiado desde</span><b>${usd(o.total)}</b></div>` : ''}
+        <div class="op-r"><span>Saldo en cuotas</span><b>${o.cuotas} cuotas de ${usd(o.cuota)}</b></div>` : `
+        <div class="op-r"><span>Precio desde</span><div class="op-big">${usd(o.desde)}</div><small>Pago contado: la inversión inicial es el precio total.</small></div>
+        <div class="op-r"><span>Forma de pago</span><b>${esc(o.plan || 'Contado')}</b></div>`}
+        <div class="op-r"><span>Entrega</span><b>${o.etapa === 'terminados' ? 'Inmediata · obra terminada' : entregaTxt(o.entrega)}</b></div>
         <button class="btn btn-line" type="button" onclick="openLeadOp(${OPS.indexOf(o)})">Solicitar información</button>
       </div>
     </article>`).join('');
@@ -481,7 +490,9 @@ function openLead(ctx){
   if (c.op) {
     const e = etapaById[c.op.etapa];
     $('l-title').textContent = `${e.nombre} · ${c.op.barrio}`;
-    $('l-ctx').textContent = `${tipologia(c.op)} · inversión inicial (anticipo) desde ${usd(c.op.desde)}${c.op.total > 0 ? ' · precio total financiado ' + usd(c.op.total) : ''}. Te enviamos en privado la ficha completa con ubicación, planos, precios y condiciones.`;
+    $('l-ctx').textContent = (c.op.cuotas
+      ? `${tipologia(c.op)} · inversión inicial (anticipo) desde ${usd(c.op.desde)}${c.op.total > 0 ? ' · precio total financiado ' + usd(c.op.total) : ''}.`
+      : `${tipologia(c.op)} · precio desde ${usd(c.op.desde)} (contado).`) + ' Te enviamos en privado la ficha completa con ubicación, planos, precios y condiciones.';
     if (window.saTrack) window.saTrack('ver_inversion', { detalle:`${c.op.etapa}-${c.op.barrio}-${ambKey(c.op)}` });
   } else {
     $('l-title').textContent = c.etapa ? `Inversión en ${etapaById[c.etapa].en}` : 'Solicitá información';
@@ -510,7 +521,7 @@ function submitLead(){
     datos: { nombre, etapa: etapa || null, barrio: barrio || null, ambientes: amb || null, capital: cap || null, oportunidad: op ? `${op.etapa}|${op.barrio}|${ambKey(op)}|${op.desde}` : null }
   });
   let wa = `Hola! Soy ${nombre}. Me interesa ${partes}`;
-  if (op) wa += `, inversión inicial (anticipo) desde ${usdTxt(op.desde)}` + (op.total > 0 ? ` y precio total financiado de ${usdTxt(op.total)}` : '');
+  if (op) wa += op.cuotas ? `, inversión inicial (anticipo) desde ${usdTxt(op.desde)}` + (op.total > 0 ? ` y precio total financiado de ${usdTxt(op.total)}` : '') : `, precio desde ${usdTxt(op.desde)} (contado)`;
   wa += '.';
   if (cap) wa += ` Inversión inicial disponible: ${cap}.`;
   wa += ' ¿Me envían la información completa?';

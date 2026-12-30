@@ -530,7 +530,7 @@ footer{background:#0f0e0c;padding:36px 72px;display:flex;align-items:center;just
 #inversiones-home h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.3rem,4.4vw,3.8rem);line-height:1.08;color:var(--white);margin-bottom:20px}
 #inversiones-home h2 em{font-style:italic;color:#e7b9bf}
 .inv-p{font-size:1.02rem;line-height:1.85;color:rgba(253,250,244,0.65);max-width:520px;margin-bottom:30px}
-.inv-stages{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(253,250,244,0.12);border:1px solid rgba(253,250,244,0.12);margin-bottom:34px;max-width:540px}
+.inv-stages{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(253,250,244,0.12);border:1px solid rgba(253,250,244,0.12);margin-bottom:34px;max-width:540px}
 .inv-stages a{display:flex;align-items:baseline;gap:12px;padding:16px 18px;background:var(--dark);text-decoration:none;color:var(--white);font-size:0.86rem;font-weight:600;transition:background 0.25s}
 .inv-stages a:hover{background:#2a1015}
 .inv-stages a i{font-style:normal;font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:#e3aab1;margin-left:auto;transition:transform .25s}
@@ -1239,18 +1239,19 @@ body{font-variant-numeric:lining-nums}
       <div class="inv-tag">Inversiones inmobiliarias</div>
       <h2>Invertí en diferentes <em>etapas</em> de un desarrollo.</h2>
       <p class="inv-p">Encontrá oportunidades acordes a tu presupuesto y tus objetivos, con asesoramiento personalizado y toda la información del proyecto enviada en privado.</p>
-      <div class="inv-alt">Tres formas de invertir</div>
+      <div class="inv-alt">Cuatro formas de invertir</div>
       <div class="inv-stages">
         <a href="inversiones.html#terrenos">Terrenos<i>→</i></a>
         <a href="inversiones.html#prepozo">Prepozo<i>→</i></a>
         <a href="inversiones.html#pozo">Pozo<i>→</i></a>
+        <a href="inversiones.html#terminados">Terminados<i>→</i></a>
       </div>
       <a href="inversiones.html" class="inv-btn">Ver oportunidades →</a>
     </div>
     <div class="inv-art reveal d1" aria-hidden="true">
-      <figure class="a1"><img src="img/inversiones/etapa-pozo.webp" alt="" loading="lazy"/></figure>
-      <figure class="a2"><img src="img/inversiones/etapa-terrenos.webp" alt="" loading="lazy"/></figure>
-      <figure class="a3"><img src="img/inversiones/etapa-prepozo.webp" alt="" loading="lazy"/></figure>
+      <figure class="a1"><img src="img/inversiones/etapa-pozo.webp" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('img/inversiones/','')}"/></figure>
+      <figure class="a2"><img src="img/inversiones/etapa-terrenos.webp" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('img/inversiones/','')}"/></figure>
+      <figure class="a3"><img src="img/inversiones/etapa-prepozo.webp" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('img/inversiones/','')}"/></figure>
     </div>
   </div>
 </section>
