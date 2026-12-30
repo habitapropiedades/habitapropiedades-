@@ -710,20 +710,20 @@ textarea{resize:vertical;min-height:80px}
       <div class="iv-steps">
         <div><b>1 · Subí el Excel</b>El de control web (hoja «Unidades») o directamente la cartera de la desarrolladora.</div>
         <div><b>2 · Revisá barrios y etapas</b>Elegí el barrio que se muestra de cada proyecto. Los nombres y direcciones quedan solo en esta pantalla.</div>
-        <div><b>3 · Publicá</b>La web arma una tarjeta por etapa + barrio + tipología con el anticipo más bajo y su plan de cuotas.</div>
+        <div><b>3 · Publicá</b>La web arma una tarjeta por etapa + barrio + tipología con la inversión inicial (anticipo) más baja, su precio total financiado y su plan de cuotas.</div>
       </div>
       <div id="inv-import" style="display:none">
         <div class="card" style="margin-bottom:18px">
           <div class="card-title">Proyectos del archivo <span class="muted" style="font:500 .8rem 'Jost',sans-serif" id="inv-file-name"></span></div>
           <div class="table-wrap"><table>
-            <thead><tr><th>Proyecto (interno)</th><th>Etapa</th><th class="num">Unidades</th><th>Barrio en la web</th><th>Se publica</th></tr></thead>
+            <thead><tr><th>Proyecto (interno)</th><th>Etapa</th><th class="num">Unidades</th><th>Barrio en la web</th><th>Entrega estimada</th><th>Se publica</th></tr></thead>
             <tbody id="inv-proj-table"></tbody>
           </table></div>
         </div>
         <div class="card" style="margin-bottom:18px">
           <div class="card-title">Así quedan las tarjetas <span class="badge b-wine" id="inv-prev-n"></span></div>
           <div class="table-wrap"><table>
-            <thead><tr><th>Etapa</th><th>Barrio</th><th>Tipología</th><th class="num">Inversión inicial desde</th><th>Financiación</th><th>Entrega</th><th class="num">Unidades</th></tr></thead>
+            <thead><tr><th>Etapa</th><th>Barrio</th><th>Tipología</th><th class="num">Inversión inicial (anticipo) desde</th><th class="num">Precio total financiado</th><th>Plan</th><th>Entrega</th><th class="num">Unidades</th></tr></thead>
             <tbody id="inv-prev-table"></tbody>
           </table></div>
           <p class="muted" style="font-size:.8rem;margin-top:10px">La columna «Unidades» es solo para vos: en la web no se muestra. Las unidades marcadas como no disponibles o vendidas no se cuentan.</p>
@@ -733,8 +733,8 @@ textarea{resize:vertical;min-height:80px}
         <div class="card-title">Publicado en la web ahora</div>
         <div class="muted" style="font-size:.88rem;margin:-6px 0 12px" id="inv-pub-sub">Cargando…</div>
         <div class="table-wrap"><table>
-          <thead><tr><th>Etapa</th><th>Barrio</th><th>Tipología</th><th class="num">Inversión inicial desde</th><th>Financiación</th><th>Entrega</th></tr></thead>
-          <tbody id="inv-pub-table"><tr><td colspan="6" class="loading">Cargando…</td></tr></tbody>
+          <thead><tr><th>Etapa</th><th>Barrio</th><th>Tipología</th><th class="num">Inversión inicial (anticipo) desde</th><th class="num">Precio total financiado</th><th>Plan</th><th>Entrega</th></tr></thead>
+          <tbody id="inv-pub-table"><tr><td colspan="7" class="loading">Cargando…</td></tr></tbody>
         </table></div>
       </div>
       <p class="muted" style="font-size:.8rem;margin-top:14px;line-height:1.55">Las unidades terminadas (a estrenar) no van acá: se cargan una por una en <a href="#" onclick="goPage('propiedades');return false">Propiedades</a> con Condición «A estrenar». La sección se activa o pausa desde Inicio.</p>
@@ -1414,7 +1414,7 @@ function startApp(){
 // =====================================================================
 const INV_ETAPAS = { terrenos:'Terrenos', prepozo:'Prepozo', pozo:'Pozo' };
 const INV_BARRIOS = ['Agronomía','Almagro','Balvanera','Belgrano','Boedo','Caballito','Chacarita','Coghlan','Colegiales','La Paternal','Montserrat','Núñez','Palermo','Palermo Hollywood','Palermo Soho','Parque Chas','Puerto Madero','Recoleta','Retiro','Saavedra','San Cristóbal','San Nicolás','San Telmo','Villa Crespo','Villa del Parque','Villa Devoto','Villa Ortúzar','Villa Pueyrredón','Villa Urquiza'];
-const INV_MAP_KEY = 'sa_inv_barrios';
+const INV_MAP_KEY = 'sa_inv_barrios', INV_ENT_KEY = 'sa_inv_entregas';
 let invLoaded = false, invUnits = [], invProj = [];
 const invR2 = n => Math.round(n * 100) / 100;
 const invUsd = n => 'USD ' + Math.round(n).toLocaleString('es-AR');
@@ -1422,8 +1422,8 @@ function invTipo(o){ return o.amb === 'local' ? 'Local comercial' : (o.amb == 1 
 function invMes(ym){ const m = /^(\d{4})-(\d{2})/.exec(ym || ''); return m ? ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+m[2] - 1] + ' ' + m[1] : (ym || '—'); }
 function invPlan(o){ return o.cuotas ? `${o.pct}% + ${o.cuotas} cuotas de ${invUsd(o.cuota)}` : (o.plan || '—'); }
 function invFilas(ops, conN){
-  if (!ops || !ops.length) return `<tr><td colspan="${conN ? 7 : 6}" class="empty">Sin oportunidades: la web muestra «Estamos incorporando nuevas oportunidades».</td></tr>`;
-  return ops.map(o => `<tr><td>${esc(INV_ETAPAS[o.etapa] || o.etapa)}</td><td><b>${esc(o.barrio)}</b></td><td>${esc(invTipo(o))}</td><td class="num"><b>${invUsd(o.desde)}</b></td><td>${esc(invPlan(o))}</td><td>${esc(invMes(o.entrega))}</td>${conN ? `<td class="num">${o.n}</td>` : ''}</tr>`).join('');
+  if (!ops || !ops.length) return `<tr><td colspan="${conN ? 8 : 7}" class="empty">Sin oportunidades: la web muestra «Estamos incorporando nuevas oportunidades».</td></tr>`;
+  return ops.map(o => `<tr><td>${esc(INV_ETAPAS[o.etapa] || o.etapa)}</td><td><b>${esc(o.barrio)}</b></td><td>${esc(invTipo(o))}</td><td class="num"><b>${invUsd(o.desde)}</b></td><td class="num">${o.total ? invUsd(o.total) : '—'}</td><td>${esc(invPlan(o))}</td><td>${esc(invMes(o.entrega))}</td>${conN ? `<td class="num">${o.n}</td>` : ''}</tr>`).join('');
 }
 async function loadInvPub(){
   try{
@@ -1434,10 +1434,10 @@ async function loadInvPub(){
       $('inv-pub-table').innerHTML = invFilas(v.oportunidades);
     } else {
       $('inv-pub-sub').textContent = 'Todavía no se publicó nada desde el panel: la web muestra la cartera de respaldo que viene en inversiones.html (diciembre 2026). Subí el Excel y publicá para reemplazarla.';
-      $('inv-pub-table').innerHTML = '<tr><td colspan="6" class="muted">—</td></tr>';
+      $('inv-pub-table').innerHTML = '<tr><td colspan="7" class="muted">—</td></tr>';
     }
   }catch(e){
-    $('inv-pub-table').innerHTML = '<tr><td colspan="6" class="muted">—</td></tr>';
+    $('inv-pub-table').innerHTML = '<tr><td colspan="7" class="muted">—</td></tr>';
     if (e.status === 404 || /ajustes/i.test(e.message || '')) $('inv-notice').innerHTML = '<div class="notice">Falta crear la tabla <code>ajustes</code> en Supabase: corré <code>supabase-ajustes.sql</code> una sola vez (SQL Editor).</div>';
     else $('inv-pub-sub').textContent = 'No se pudo leer lo publicado: ' + e.message;
   }
@@ -1495,13 +1495,14 @@ async function invLeerExcel(file){
     const C = {
       proy: col(/^proyecto/), dir: col(/^direccion/), estado: col('estado', 'etapa', /^etapa/), entrega: col(/^entrega/),
       amb: col(/^ambientes/), tipo: col('tipo', /^tipo de unidad/), fin: col(/^financiado/), contado: col(/^contado/),
-      pct: col('anticipo %', 'anticipo (%)', /^anticipo %/), cuotas: col('cuotas', /^cantidad de cuotas/),
+      pct: col('anticipo %', 'anticipo (%)', /^anticipo %/, /^% ?ant/), cuotas: col('cuotas', 'cuota', /^cantidad de cuotas/), forma: col(/^forma de pago/),
       ant: col(/^anticipo estimado/, /^anticipo \(usd\)/), cuota: col(/^cuota estimada/, /^cuota \(usd\)/),
       barrio: col(/barrio/), disp: col(/^disponib/), pub: col(/^modulo/, /^publicar/), obs: col(/^observ/)
     };
     if (C.estado < 0 || (C.proy < 0 && C.dir < 0)) throw new Error('Faltan las columnas «Proyecto» o «Estado».');
     const g = (r, k) => C[k] >= 0 ? r[C[k]] : null;
     const mapa = (() => { try { return JSON.parse(lsGet(INV_MAP_KEY) || '{}'); } catch(e) { return {}; } })();
+    const entMap = (() => { try { return JSON.parse(lsGet(INV_ENT_KEY) || '{}'); } catch(e) { return {}; } })();
     invUnits = []; const P = {};
     rows.slice(hi + 1).forEach(r => {
       if (!r) return;
@@ -1513,7 +1514,10 @@ async function invLeerExcel(file){
       const amb = /local/.test(tipo) ? 'local' : ambN;
       const fin = invNum(g(r, 'fin')), contado = invNum(g(r, 'contado'));
       let pct = invNum(g(r, 'pct')); if (pct != null && pct > 1) pct = pct / 100;
-      const cuotas = parseInt(invNum(g(r, 'cuotas'))) || 0;
+      let cuotas = parseInt(invNum(g(r, 'cuotas'))) || 0;
+      // Si faltan, se leen de «Forma de pago» (ej.: "30% y 30 cuotas")
+      const fp = /(\d+(?:[.,]\d+)?)\s*%[^\d]*(\d+)\s*cuotas/i.exec(String(g(r, 'forma') || ''));
+      if (fp) { if (pct == null) pct = parseFloat(fp[1].replace(',', '.')) / 100; if (!cuotas) cuotas = parseInt(fp[2]); }
       let anticipo = invNum(g(r, 'ant')), cuota = invNum(g(r, 'cuota'));
       if (!(anticipo > 0)) anticipo = null; if (!(cuota > 0)) cuota = null;
       if (anticipo == null && fin && pct != null) anticipo = fin * pct;
@@ -1526,8 +1530,9 @@ async function invLeerExcel(file){
       if (!P[key]) {
         const bFile = String(g(r, 'barrio') || '').trim();
         P[key] = { key, nombre: proy && dir && norm(proy) !== norm(dir) ? `${proy} · ${dir}` : (proy || dir), etapas: new Set(), n: 0, nDisp: 0,
-          barrio: bFile || mapa[key] || '', noPublicar: /no publicar/.test(pb), soloProp: /propiedad/.test(pb) };
+          barrio: bFile || mapa[key] || '', entrega: '', noPublicar: /no publicar/.test(pb), soloProp: /propiedad/.test(pb) };
       }
+      if (!P[key].entrega) P[key].entrega = (/^\d{4}-\d{2}$/.test(u.entrega) ? u.entrega : '') || entMap[key] || '';
       P[key].etapas.add(etapa); P[key].n++; if (disponible) P[key].nDisp++;
     });
     invProj = Object.values(P).map(p => {
@@ -1548,6 +1553,12 @@ function invSetBarrio(i, v){
   try { const m = JSON.parse(lsGet(INV_MAP_KEY) || '{}'); m[p.key] = v; lsSet(INV_MAP_KEY, JSON.stringify(m)); } catch(e) {}
   invRender();
 }
+function invSetEntrega(i, v){
+  const p = invProj[i]; if (!p) return;
+  p.entrega = v;
+  try { const m = JSON.parse(lsGet(INV_ENT_KEY) || '{}'); m[p.key] = v; lsSet(INV_ENT_KEY, JSON.stringify(m)); } catch(e) {}
+  invRender();
+}
 function invSetIncluir(i, on){ const p = invProj[i]; if (p && !p.terminado) { p.incluir = on; invRender(); } }
 // el barrio es lo único de cada proyecto que sale a la web: sin números ni nombres de proyecto
 function invBarrioValido(b){ return !!b && !/\d/.test(b) && !invProj.some(p => norm(p.nombre) === norm(b) || p.key === norm(b)); }
@@ -1558,7 +1569,8 @@ function invGrupos(){
     if (!p || !p.incluir || !invBarrioValido(p.barrio) || !INV_ETAPAS[u.etapa] || !u.disponible || !u.amb) return;
     const desde = u.anticipo != null ? u.anticipo : (!u.fin ? u.contado : null);
     if (!(desde > 0)) return;
-    const o = { etapa:u.etapa, barrio:p.barrio, amb:u.amb, desde:invR2(desde), entrega:u.entrega || '', n:1 };
+    const total = u.fin || u.contado || null;
+    const o = { etapa:u.etapa, barrio:p.barrio, amb:u.amb, desde:invR2(desde), total: total ? invR2(total) : null, entrega:p.entrega || u.entrega || '', n:1 };
     if (u.cuotas && u.cuota) { o.pct = Math.round((u.pct || 0) * 100); o.cuotas = u.cuotas; o.cuota = invR2(u.cuota); }
     else o.plan = u.fin ? 'A convenir' : 'Contado';
     const k = [o.etapa, o.barrio, o.amb].join('|');
@@ -1572,7 +1584,8 @@ function invRender(){
     const opts = [...new Set([...INV_BARRIOS, p.barrio].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
     const sel = p.terminado ? '<span class="muted">—</span>' : `<select class="sel" onchange="invSetBarrio(${i},this.value)"><option value="">— Elegir —</option>${opts.map(b => `<option${b === p.barrio ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select>${p.incluir && !invBarrioValido(p.barrio) ? '<div class="iv-warn">Elegí el barrio para que se publique</div>' : ''}`;
     const pub = p.terminado ? '<span class="muted" style="font-size:.82rem">No · va en Propiedades en venta</span>' : `<label class="checkbox-item" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" ${p.incluir ? 'checked' : ''} onchange="invSetIncluir(${i},this.checked)"/> ${p.incluir ? 'Sí' : 'No'}</label>`;
-    return `<tr class="${p.incluir ? '' : 'iv-off'}"><td><b>${esc(p.nombre)}</b></td><td>${esc(et)}</td><td class="num iv-cnt">${p.nDisp}${p.nDisp !== p.n ? ` <span class="muted">/ ${p.n}</span>` : ''}</td><td>${sel}</td><td>${pub}</td></tr>`;
+    const ent = p.terminado ? '<span class="muted">—</span>' : `<input type="month" class="sel" value="${esc(p.entrega || '')}" onchange="invSetEntrega(${i},this.value)" title="Si queda vacío, en la web dice «A confirmar»"/>`;
+    return `<tr class="${p.incluir ? '' : 'iv-off'}"><td><b>${esc(p.nombre)}</b></td><td>${esc(et)}</td><td class="num iv-cnt">${p.nDisp}${p.nDisp !== p.n ? ` <span class="muted">/ ${p.n}</span>` : ''}</td><td>${sel}</td><td>${ent}</td><td>${pub}</td></tr>`;
   }).join('');
   const G = invGrupos();
   $('inv-prev-n').textContent = G.length + (G.length === 1 ? ' tarjeta' : ' tarjetas');

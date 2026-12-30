@@ -127,7 +127,7 @@ h2 em,h1 em{font-style:italic}
 .op-r span{display:block;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
 .op-big{font-family:var(--serif);font-size:2.3rem;font-weight:600;line-height:1;color:var(--wine)}
 .op-r b{font-size:1.02rem;font-weight:600}
-.op-r small{display:block;font-size:.86rem;color:var(--ink2);margin-top:2px}
+.op-r small{display:block;font-size:.84rem;color:var(--ink2);margin-top:6px;line-height:1.45}
 .op .btn{margin-top:20px;width:100%}
 .op .btn-line{color:var(--olive2)}.op .btn-line:hover{background:var(--olive);border-color:var(--olive);color:var(--paper)}
 .sk{height:360px;background:linear-gradient(90deg,var(--bg2),var(--paper),var(--bg2));background-size:200% 100%;animation:sk 1.4s infinite;border:1px solid var(--line)}
@@ -256,7 +256,7 @@ h2 em,h1 em{font-style:italic}
     <div class="flt" id="flt">
       <div><label for="f-barrio">Barrio</label><select id="f-barrio"></select></div>
       <div><label for="f-amb">Ambientes</label><select id="f-amb"></select></div>
-      <div class="f-cap"><label for="f-cap">Capital inicial</label><select id="f-cap">
+      <div class="f-cap"><label for="f-cap">Inversión inicial (anticipo)</label><select id="f-cap">
         <option value="">Todos</option>
         <option value="30000">Hasta USD 30.000</option>
         <option value="50000">Hasta USD 50.000</option>
@@ -268,7 +268,7 @@ h2 em,h1 em{font-style:italic}
     </div>
     <div class="cnt" id="cnt"></div>
     <div class="grid" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
-    <p class="note">No publicamos nombres de proyectos, direcciones exactas ni desarrolladoras: esa información, junto con planos, precios por unidad y condiciones, se envía de forma privada a cada interesado. Montos estimados según el precio financiado y el plan de pago informado; no incluyen ajustes de cuotas, gastos ni cocheras. Sujeto a disponibilidad.</p>
+    <p class="note">No publicamos nombres de proyectos, direcciones exactas ni desarrolladoras: esa información, junto con planos, precios por unidad y condiciones, se envía de forma privada a cada interesado. La inversión inicial es el anticipo; el resto del precio total financiado se paga en cuotas. Montos estimados según el plan de pago informado; no incluyen ajustes de cuotas, gastos ni cocheras. Sujeto a disponibilidad.</p>
   </div>
 </section>
 
@@ -277,7 +277,7 @@ h2 em,h1 em{font-style:italic}
     <div class="ey">Asesoramiento personalizado</div>
     <h2>Cómo <em>trabajamos</em></h2>
     <div class="how-grid">
-      <div><b>1</b><h4>Contanos qué buscás</h4><p>Etapa, barrio, tipo de unidad y capital disponible. Con eso filtramos las oportunidades que tienen sentido para vos.</p></div>
+      <div><b>1</b><h4>Contanos qué buscás</h4><p>Etapa, barrio, tipo de unidad y cuánto querés poner de inversión inicial. Con eso filtramos las oportunidades que tienen sentido para vos.</p></div>
       <div><b>2</b><h4>Recibí la ficha completa</h4><p>Te enviamos en privado el proyecto, la ubicación, los planos, los precios y las condiciones de financiación.</p></div>
       <div><b>3</b><h4>Te acompañamos</h4><p>Resolvemos tus dudas, coordinamos la visita o la reunión con el desarrollo y te asesoramos en la reserva.</p></div>
     </div>
@@ -318,7 +318,7 @@ h2 em,h1 em{font-style:italic}
         <div class="fg"><label for="l-amb">Tipo de unidad</label><select id="l-amb">
           <option value="">Cualquiera</option><option value="1">1 ambiente</option><option value="2">2 ambientes</option><option value="3">3 ambientes</option><option value="4">4 o más ambientes</option><option value="local">Local comercial</option>
         </select></div>
-        <div class="fg"><label for="l-cap">Capital inicial</label><select id="l-cap">
+        <div class="fg"><label for="l-cap">Inversión inicial</label><select id="l-cap">
           <option value="">A definir</option><option>Hasta USD 30.000</option><option>USD 30.000 a 50.000</option><option>USD 50.000 a 100.000</option><option>USD 100.000 a 200.000</option><option>Más de USD 200.000</option>
         </select></div>
       </div>
@@ -360,15 +360,20 @@ const ETAPAS = [
 ];
 
 const RESPALDO = { actualizado:'2026-12-28', oportunidades:[
-    {"etapa": "pozo", "barrio": "Belgrano", "amb": 1, "desde": 24975.0, "pct": 30, "cuotas": 30, "cuota": 1942.5, "entrega": "2029-06"},
-    {"etapa": "pozo", "barrio": "San Telmo", "amb": 1, "desde": 27750.0, "pct": 30, "cuotas": 30, "cuota": 2158.33, "entrega": "2029-06"},
-    {"etapa": "pozo", "barrio": "Belgrano", "amb": 2, "desde": 34691.4, "pct": 30, "cuotas": 30, "cuota": 2698.22, "entrega": "2029-06"},
-    {"etapa": "pozo", "barrio": "San Telmo", "amb": 2, "desde": 42281.4, "pct": 30, "cuotas": 30, "cuota": 3288.55, "entrega": "2029-06"},
-    {"etapa": "pozo", "barrio": "Belgrano", "amb": 3, "desde": 59868.0, "pct": 30, "cuotas": 30, "cuota": 4656.4, "entrega": "2029-06"},
-    {"etapa": "pozo", "barrio": "Colegiales", "amb": 2, "desde": 84162.0, "pct": 50, "cuotas": 12, "cuota": 7013.5, "entrega": "2028-08"},
-    {"etapa": "pozo", "barrio": "Colegiales", "amb": 4, "desde": 110970.0, "pct": 30, "cuotas": 15, "cuota": 17262.0, "entrega": "2028-05"},
-    {"etapa": "pozo", "barrio": "Colegiales", "amb": 3, "desde": 132159.5, "pct": 50, "cuotas": 12, "cuota": 11013.29, "entrega": "2028-08"},
-    {"etapa": "pozo", "barrio": "San Telmo", "amb": "local", "desde": 225000.0, "pct": 30, "cuotas": 30, "cuota": 17500.0, "entrega": "2029-06"}
+    {"etapa": "pozo", "barrio": "Belgrano", "amb": 1, "desde": 24975.0, "total": 83250, "pct": 30, "cuotas": 30, "cuota": 1942.5, "entrega": "2029-06"},
+    {"etapa": "pozo", "barrio": "San Telmo", "amb": 1, "desde": 27750.0, "total": 92500, "pct": 30, "cuotas": 30, "cuota": 2158.33, "entrega": "2029-06"},
+    {"etapa": "pozo", "barrio": "Belgrano", "amb": 2, "desde": 34691.4, "total": 115638, "pct": 30, "cuotas": 30, "cuota": 2698.22, "entrega": "2029-06"},
+    {"etapa": "pozo", "barrio": "San Telmo", "amb": 2, "desde": 42281.4, "total": 140938, "pct": 30, "cuotas": 30, "cuota": 3288.55, "entrega": "2029-06"},
+    {"etapa": "pozo", "barrio": "Colegiales", "amb": 2, "desde": 84162.0, "total": 168324, "pct": 50, "cuotas": 12, "cuota": 7013.5, "entrega": "2028-08"},
+    {"etapa": "pozo", "barrio": "Colegiales", "amb": 4, "desde": 110970.0, "total": 369900, "pct": 30, "cuotas": 15, "cuota": 17262.0, "entrega": "2028-05"},
+    {"etapa": "pozo", "barrio": "Colegiales", "amb": 3, "desde": 132159.5, "total": 264319, "pct": 50, "cuotas": 12, "cuota": 11013.29, "entrega": "2028-08"},
+    {"etapa": "pozo", "barrio": "San Telmo", "amb": "local", "desde": 225000.0, "total": 750000, "pct": 30, "cuotas": 30, "cuota": 17500.0, "entrega": "2029-06"},
+    {"etapa": "prepozo", "barrio": "Villa Crespo", "amb": 1, "desde": 21125.4, "total": 70418, "pct": 30, "cuotas": 36, "cuota": 1369.24, "entrega": ""},
+    {"etapa": "prepozo", "barrio": "Villa Crespo", "amb": 2, "desde": 27428.4, "total": 91428, "pct": 30, "cuotas": 36, "cuota": 1777.77, "entrega": ""},
+    {"etapa": "prepozo", "barrio": "Belgrano", "amb": 1, "desde": 27468.0, "total": 91560, "pct": 30, "cuotas": 36, "cuota": 1780.33, "entrega": "2030-08"},
+    {"etapa": "prepozo", "barrio": "Villa Crespo", "amb": 3, "desde": 47332.8, "total": 157776, "pct": 30, "cuotas": 36, "cuota": 3067.87, "entrega": ""},
+    {"etapa": "prepozo", "barrio": "Belgrano", "amb": 3, "desde": 53325.0, "total": 177750, "pct": 30, "cuotas": 36, "cuota": 3456.25, "entrega": "2030-08"},
+    {"etapa": "prepozo", "barrio": "Villa Crespo", "amb": "local", "desde": 60000.0, "total": 200000, "pct": 30, "cuotas": 36, "cuota": 3888.89, "entrega": ""}
 ] };
 
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -392,7 +397,7 @@ function renderEtapas(){
   $('st-grid').innerHTML = ETAPAS.map(e => {
     const n = deEtapa(e.id).length;
     return `<article class="st rv${e.id === etapaSel ? ' on' : ''}" id="etapa-${e.id}" tabindex="0" role="button" aria-label="Ver oportunidades en ${e.nombre}" onclick="irEtapa('${e.id}')" onkeydown="if(event.key==='Enter')irEtapa('${e.id}')">
-      <div class="st-img"><img src="${e.img}" alt="${e.nombre}: ilustración" loading="lazy"/></div>
+      <div class="st-img"><img src="${e.img}" alt="${e.nombre}" loading="lazy"/></div>
       <div class="st-b">
         <div class="st-n">${e.n}</div>
         <h3>${e.nombre}</h3>
@@ -451,8 +456,9 @@ function renderOps(){
     <article class="op rv">
       <div class="op-h"><div class="op-ey">Inversión en ${e.en}</div><h3>${esc(o.barrio)}</h3><p>${tipologia(o)}</p></div>
       <div class="op-b">
-        <div class="op-r"><span>Inversión inicial desde</span><div class="op-big">${usd(o.desde)}</div></div>
-        <div class="op-r"><span>Financiación</span>${o.cuotas ? `<b>${o.cuotas} cuotas de ${usd(o.cuota)}</b><small>Anticipo del ${o.pct}%</small>` : `<b>${esc(o.plan || 'A convenir')}</b>`}</div>
+        <div class="op-r"><span>Inversión inicial (anticipo) desde</span><div class="op-big">${usd(o.desde)}</div>${o.cuotas ? `<small>Es el anticipo: el ${o.pct}% del precio total financiado.</small>` : ''}</div>
+        ${o.total > 0 ? `<div class="op-r"><span>${o.cuotas ? 'Precio total financiado desde' : 'Precio total desde'}</span><b>${usd(o.total)}</b></div>` : ''}
+        <div class="op-r"><span>${o.cuotas ? 'Saldo en cuotas' : 'Forma de pago'}</span>${o.cuotas ? `<b>${o.cuotas} cuotas de ${usd(o.cuota)}</b>` : `<b>${esc(o.plan || 'A convenir')}</b>`}</div>
         <div class="op-r"><span>Entrega estimada</span><b>${entregaTxt(o.entrega)}</b></div>
         <button class="btn btn-line" type="button" onclick="openLeadOp(${OPS.indexOf(o)})">Solicitar información</button>
       </div>
@@ -475,7 +481,7 @@ function openLead(ctx){
   if (c.op) {
     const e = etapaById[c.op.etapa];
     $('l-title').textContent = `${e.nombre} · ${c.op.barrio}`;
-    $('l-ctx').textContent = `${tipologia(c.op)} · inversión inicial desde ${usd(c.op.desde)}. Te enviamos en privado la ficha completa con ubicación, planos, precios y condiciones.`;
+    $('l-ctx').textContent = `${tipologia(c.op)} · inversión inicial (anticipo) desde ${usd(c.op.desde)}${c.op.total > 0 ? ' · precio total financiado ' + usd(c.op.total) : ''}. Te enviamos en privado la ficha completa con ubicación, planos, precios y condiciones.`;
     if (window.saTrack) window.saTrack('ver_inversion', { detalle:`${c.op.etapa}-${c.op.barrio}-${ambKey(c.op)}` });
   } else {
     $('l-title').textContent = c.etapa ? `Inversión en ${etapaById[c.etapa].en}` : 'Solicitá información';
@@ -500,13 +506,13 @@ function submitLead(){
   const op = leadCtx && leadCtx.op;
   if (window.saLead) window.saLead({
     telefono: tel, tipo: 'Inversor', origen: 'Web · Inversiones', zonas: barrio && barrio !== 'Otro' ? barrio : null,
-    notas: `${nombre} · Interés: ${partes}${op ? ' · desde ' + usdTxt(op.desde) : ''}${cap ? ' · Capital: ' + cap : ''}`,
+    notas: `${nombre} · Interés: ${partes}${op ? ' · anticipo desde ' + usdTxt(op.desde) + (op.total > 0 ? ' · total ' + usdTxt(op.total) : '') : ''}${cap ? ' · Inversión inicial: ' + cap : ''}`,
     datos: { nombre, etapa: etapa || null, barrio: barrio || null, ambientes: amb || null, capital: cap || null, oportunidad: op ? `${op.etapa}|${op.barrio}|${ambKey(op)}|${op.desde}` : null }
   });
   let wa = `Hola! Soy ${nombre}. Me interesa ${partes}`;
-  if (op) wa += `, inversión inicial desde ${usdTxt(op.desde)}`;
+  if (op) wa += `, inversión inicial (anticipo) desde ${usdTxt(op.desde)}` + (op.total > 0 ? ` y precio total financiado de ${usdTxt(op.total)}` : '');
   wa += '.';
-  if (cap) wa += ` Capital aproximado: ${cap}.`;
+  if (cap) wa += ` Inversión inicial disponible: ${cap}.`;
   wa += ' ¿Me envían la información completa?';
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(wa)}`, '_blank');
   $('l-form').style.display = 'none'; $('l-ok').style.display = '';

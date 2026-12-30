@@ -1281,17 +1281,29 @@ body{font-variant-numeric:lining-nums}
             <option>Agronomía</option>
             <option>Almagro</option>
             <option>Balvanera</option>
+            <option>Barracas</option>
             <option>Belgrano</option>
             <option>Boedo</option>
             <option>Caballito</option>
             <option>Chacarita</option>
             <option>Coghlan</option>
             <option>Colegiales</option>
+            <option>Constitución</option>
+            <option>Flores</option>
+            <option>Floresta</option>
+            <option>La Boca</option>
             <option>La Paternal</option>
+            <option>Liniers</option>
+            <option>Mataderos</option>
             <option>Monserrat</option>
+            <option>Monte Castro</option>
+            <option>Nueva Pompeya</option>
             <option>Núñez</option>
             <option>Palermo</option>
+            <option>Parque Avellaneda</option>
+            <option>Parque Chacabuco</option>
             <option>Parque Chas</option>
+            <option>Parque Patricios</option>
             <option>Puerto Madero</option>
             <option>Recoleta</option>
             <option>Retiro</option>
@@ -1299,11 +1311,20 @@ body{font-variant-numeric:lining-nums}
             <option>San Cristóbal</option>
             <option>San Nicolás</option>
             <option>San Telmo</option>
+            <option>Vélez Sarsfield</option>
+            <option>Versalles</option>
             <option>Villa Crespo</option>
             <option>Villa del Parque</option>
             <option>Villa Devoto</option>
+            <option>Villa General Mitre</option>
+            <option>Villa Lugano</option>
+            <option>Villa Luro</option>
             <option>Villa Ortúzar</option>
             <option>Villa Pueyrredón</option>
+            <option>Villa Real</option>
+            <option>Villa Riachuelo</option>
+            <option>Villa Santa Rita</option>
+            <option>Villa Soldati</option>
             <option>Villa Urquiza</option>
           </select>
         </div>
@@ -1369,9 +1390,36 @@ body{font-variant-numeric:lining-nums}
           <input type="number" id="t-antiguedad" min="0" inputmode="numeric" placeholder="Ej: 15"/>
         </div>
       </div>
+      <div class="tas-sec t-no-terreno"><span>04</span>Calidad y edificio</div>
       <div class="tas-row t-no-terreno">
-        <div class="tas-field" style="grid-column:1/-1">
-          <label for="t-expensas">Expensas aproximadas en $ (opcional)</label>
+        <div class="tas-field">
+          <label for="t-term">Terminaciones</label>
+          <select id="t-term">
+            <option value="estandar" selected>Estándar</option>
+            <option value="buenas">Buenas</option>
+            <option value="premium">Premium</option>
+          </select>
+        </div>
+        <div class="tas-field">
+          <label for="t-luz">Luminosidad</label>
+          <select id="t-luz">
+            <option value="muy">Muy luminoso</option>
+            <option value="buena" selected>Buena</option>
+            <option value="poca">Poca luz</option>
+          </select>
+        </div>
+      </div>
+      <div class="tas-row t-no-terreno">
+        <div class="tas-field" id="t-amen-field">
+          <label for="t-amen">Amenities del edificio</label>
+          <select id="t-amen">
+            <option value="no" selected>No tiene</option>
+            <option value="basicos">SUM o laundry</option>
+            <option value="completos">Pileta o gym</option>
+          </select>
+        </div>
+        <div class="tas-field">
+          <label for="t-expensas">Expensas en $ (opcional)</label>
           <input type="number" id="t-expensas" min="0" inputmode="numeric" placeholder="Ej: 90000"/>
         </div>
       </div>
@@ -1379,6 +1427,9 @@ body{font-variant-numeric:lining-nums}
         <label class="tas-check"><input type="checkbox" id="t-cochera"/> Cochera</label>
         <label class="tas-check t-no-terreno"><input type="checkbox" id="t-balcon"/> Balcón</label>
         <label class="tas-check t-no-terreno"><input type="checkbox" id="t-terraza"/> Terraza</label>
+        <label class="tas-check t-no-terreno"><input type="checkbox" id="t-baulera"/> Baulera</label>
+        <label class="tas-check t-no-terreno" id="t-ascensor-chk"><input type="checkbox" id="t-ascensor" checked/> Ascensor</label>
+        <label class="tas-check t-no-terreno"><input type="checkbox" id="t-credito" checked/> Apto crédito</label>
       </div>
       <div class="tas-err" id="tas-err"></div>
       <button type="submit" class="btn-solid tas-submit" id="tas-submit">Calcular valor estimado</button>
@@ -1395,7 +1446,7 @@ body{font-variant-numeric:lining-nums}
         <div class="tas-range" id="tas-range">—</div>
         <div class="tas-permeter" id="tas-permeter"></div>
         <div class="tas-summary" id="tas-summary"></div>
-        <p class="tas-disclaimer">Estimación orientativa calculada con datos públicos de precios de publicación por barrio (IDECBA/GCBA, 1er trimestre 2026). No reemplaza una tasación profesional presencial.</p>
+        <p class="tas-disclaimer">Estimación orientativa calculada con precios de publicación por barrio (IDECBA/GCBA, Mercado Libre y Mudafy, 2026). No reemplaza una tasación profesional presencial.</p>
         <a href="#" target="_blank" class="pd-btn-wa tas-wa" id="tas-wa-btn">Pedir tasación profesional</a>
         <div class="tas-callback">
           <div class="tas-callback-title">¿Preferís que te contactemos nosotros?</div>
@@ -2560,13 +2611,13 @@ window.enviarTeLlamamos = function(e){
 };
 
 // ==== TASADOR ONLINE ====
-// Valores base por barrio (USD/m2): promedio entre el precio de publicacion del
-// Instituto de Estadistica y Censos de la Ciudad (IDECBA/GCBA, deptos usados 2 amb,
-// 1er trimestre 2026) y la mediana de precios de publicacion de departamentos usados
-// relevada en Mercado Libre Inmuebles (muestra de 15 a 43 avisos por barrio, todos los
-// tamanios). El blend amplia la base de datos (Mercado Libre) sin perder el ancla de
-// una fuente oficial (IDECBA), que por si sola es una sola cifra por barrio.
-// Actualizar periodicamente desde estadisticaciudad.gob.ar / inmuebles.mercadolibre.com.ar
+// Valores base por barrio (USD/m2, departamentos usados).
+// · 16 barrios calibrados: promedio entre el precio de publicacion del IDECBA/GCBA
+//   (deptos usados 2 amb, 1er trimestre 2026) y la mediana de Mercado Libre Inmuebles.
+// · Resto de los 48 barrios de CABA (dic. 2026): mediana de publicacion de Mudafy
+//   (mudafy.com.ar/mapa, noviembre 2026) x 0,927, que es la relacion mediana entre la
+//   tabla calibrada y Mudafy en los 16 barrios de arriba. Asi quedan en la misma escala.
+// Actualizar periodicamente desde estadisticaciudad.gob.ar / inmuebles.mercadolibre.com.ar / mudafy.com.ar/mapa
 const TASADOR_USD_M2 = {
   'Villa Urquiza': 2789,
   'Belgrano': 2884,
@@ -2584,19 +2635,39 @@ const TASADOR_USD_M2 = {
   'San Cristóbal': 1766,
   'Monserrat': 1782,
   'Boedo': 2008,
-  // ⚠️ Provisorios: estimados por comparación con zonas vecinas, no calibrados
-  // todavía contra propiedades reales como el resto de la tabla. Revisar y ajustar.
-  'Villa Pueyrredón': 2700,
-  'Parque Chas': 2600,
-  'Villa Ortúzar': 2750,
-  'Agronomía': 2500,
-  'La Paternal': 2400,
-  'Retiro': 2950,
-  'Puerto Madero': 4900,
-  'San Nicolás': 2100,
-  'Almagro': 2300,
-  'Balvanera': 1950,
-  'San Telmo': 2400
+  // Mudafy x 0,927
+  'Agronomía': 2010,
+  'Almagro': 2180,
+  'Balvanera': 1650,
+  'Barracas': 2080,
+  'Constitución': 1550,
+  'Flores': 1830,
+  'Floresta': 1580,
+  'La Boca': 1460,
+  'La Paternal': 1750,
+  'Liniers': 2070,
+  'Mataderos': 1900,
+  'Monte Castro': 2060,
+  'Nueva Pompeya': 1220,
+  'Parque Avellaneda': 1500,
+  'Parque Chacabuco': 2030,
+  'Parque Chas': 2280,
+  'Parque Patricios': 1630,
+  'Puerto Madero': 5750,
+  'Retiro': 2440,
+  'San Nicolás': 1660,
+  'San Telmo': 2000,
+  'Vélez Sarsfield': 1750,
+  'Versalles': 1950,
+  'Villa General Mitre': 1880,
+  'Villa Lugano': 1050,
+  'Villa Luro': 2040,
+  'Villa Ortúzar': 2670,
+  'Villa Pueyrredón': 2230,
+  'Villa Real': 1670,
+  'Villa Riachuelo': 1690,
+  'Villa Santa Rita': 1990,
+  'Villa Soldati': 1140
 };
 const TASADOR_TIPO_MULT = { 'Departamento':1, 'PH':0.97, 'Casa':1.05, 'Local':0.85, 'Terreno':0.75 };
 const TASADOR_ESTADO_ADJ = { 'estrenar':0.10, 'muybueno':0.04, 'bueno':0, 'refaccionar':-0.15 };
@@ -2605,7 +2676,16 @@ const TASADOR_PISO_ADJ = { '0':-0.04, '1':0, '2':0.03, '3':0.05 };
 const TASADOR_PISO_LABEL = { '0':'Planta baja', '1':'1° a 3°', '2':'4° a 8°', '3':'9° o más' };
 const TASADOR_VISTA_ADJ = { 'frente':0.02, 'contrafrente':0, 'lateral':-0.02, 'interno':-0.06 };
 const TASADOR_VISTA_LABEL = { 'frente':'Frente', 'contrafrente':'Contrafrente', 'lateral':'Lateral', 'interno':'Interno' };
-const TASADOR_COCHERA_USD = 9000;
+// Cochera: equivale a ~7 m2 del barrio (minimo USD 8.000)
+const tasadorCochera = base => Math.max(8000, Math.round(base * 7 / 500) * 500);
+// Tamaño: en CABA el m2 de las unidades chicas se publica más caro que el de las grandes
+function tasadorAjusteTamanio(m2){ return m2 < 35 ? 0.06 : m2 < 50 ? 0.03 : m2 < 70 ? 0 : m2 < 100 ? -0.02 : m2 < 150 ? -0.04 : -0.06; }
+const TASADOR_LUZ_ADJ = { 'muy':0.03, 'buena':0, 'poca':-0.04 };
+const TASADOR_LUZ_LABEL = { 'muy':'Muy luminoso', 'buena':'Luminosidad buena', 'poca':'Poca luz' };
+const TASADOR_TERM_ADJ = { 'estandar':0, 'buenas':0.04, 'premium':0.09 };
+const TASADOR_TERM_LABEL = { 'estandar':'Terminaciones estándar', 'buenas':'Terminaciones buenas', 'premium':'Terminaciones premium' };
+const TASADOR_AMEN_ADJ = { 'no':0, 'basicos':0.015, 'completos':0.04 };
+const TASADOR_AMEN_LABEL = { 'no':'Sin amenities', 'basicos':'Amenities: SUM o laundry', 'completos':'Amenities: pileta o gym' };
 const TASADOR_DESCUBIERTO_FACTOR = 0.35; // m2 descubiertos (balcon/terraza/patio) valen una fraccion del m2 cubierto
 // Factor de calibracion: el precio base es "precio de publicacion" (lo que se pide, no lo que
 // se termina cerrando) y los ajustes de arriba tienden a acumularse hacia arriba.
@@ -2637,6 +2717,8 @@ function tasadorFmtUSD(n) {
     const terreno = t === 'Terreno';
     document.querySelectorAll('#tas-form .t-no-terreno').forEach(el => { el.style.display = terreno ? 'none' : ''; });
     document.getElementById('t-m2-lbl').textContent = terreno ? 'Superficie del terreno (m²)' : 'Superficie cubierta (m²)';
+    document.getElementById('t-ascensor-chk').style.display = t === 'Departamento' ? '' : 'none';
+    document.getElementById('t-amen-field').style.display = (t === 'Departamento' || t === 'Local') ? '' : 'none';
   }
   function actualizarAntiguedad() {
     const esEstrenar = estadoSel.value === 'estrenar';
@@ -2675,6 +2757,13 @@ function calcularTasacion(silencioso) {
   const cochera = document.getElementById('t-cochera').checked;
   const balcon = document.getElementById('t-balcon').checked;
   const terraza = document.getElementById('t-terraza').checked;
+  const baulera = document.getElementById('t-baulera').checked;
+  const credito = document.getElementById('t-credito').checked;
+  const esDepto = tipo === 'Departamento';
+  const ascensor = !esDepto || document.getElementById('t-ascensor').checked;
+  const term = document.getElementById('t-term').value;
+  const luz = document.getElementById('t-luz').value;
+  const amen = (esDepto || tipo === 'Local') ? document.getElementById('t-amen').value : 'no';
 
   if (!barrio) { errEl.textContent = 'Elegí un barrio para continuar.'; return; }
   if (!m2 || m2 < 10) { errEl.textContent = 'Ingresá una superficie válida (mínimo 10 m²).'; return; }
@@ -2697,11 +2786,19 @@ function calcularTasacion(silencioso) {
     if (balcon) ajuste += 0.015;
     if (terraza) ajuste += 0.025;
     if (banos > 1) ajuste += Math.min((banos - 1) * 0.015, 0.045);
+    if (pisoAplica) ajuste += tasadorAjusteTamanio(m2);
+    ajuste += TASADOR_TERM_ADJ[term] ?? 0;
+    ajuste += TASADOR_LUZ_ADJ[luz] ?? 0;
+    ajuste += TASADOR_AMEN_ADJ[amen] ?? 0;
+    if (baulera) ajuste += 0.01;
+    if (!credito) ajuste -= 0.05;
+    // Sin ascensor: pesa más cuanto más alto el piso (solo departamentos)
+    if (esDepto && !ascensor && piso !== '0') ajuste += piso === '1' ? -0.04 : -0.09;
   }
 
   let precio = baseM2 * m2 * tipoMult * (1 + ajuste);
   if (m2Descub > 0 && !esTerreno) precio += baseM2 * m2Descub * TASADOR_DESCUBIERTO_FACTOR;
-  if (cochera) precio += TASADOR_COCHERA_USD;
+  if (cochera) precio += tasadorCochera(baseM2);
   precio *= TASADOR_CALIBRACION;
   precio *= 0.96; // ajuste final: -4% (los resultados daban levemente inflados)
 
@@ -2712,7 +2809,7 @@ function calcularTasacion(silencioso) {
   document.getElementById('tas-result-body').style.display = 'block';
   document.getElementById('tas-range').textContent = tasadorFmtUSD(bajo) + ' – ' + tasadorFmtUSD(alto);
   const m2Equiv = m2 + (esTerreno ? 0 : m2Descub * TASADOR_DESCUBIERTO_FACTOR);
-  document.getElementById('tas-permeter').innerHTML = 'Equivale a <b>' + tasadorFmtUSD((bajo + alto) / 2 / m2Equiv) + '/m²</b> · referencia de publicación en ' + barrio + ': ' + tasadorFmtUSD(baseM2) + '/m² (IDECBA/GCBA)';
+  document.getElementById('tas-permeter').innerHTML = 'Equivale a <b>' + tasadorFmtUSD((bajo + alto) / 2 / m2Equiv) + '/m²</b> · referencia de publicación en ' + barrio + ': ' + tasadorFmtUSD(baseM2) + '/m²';
 
   const chips = esTerreno ? [tipo, barrio, m2 + ' m²'] : [tipo, barrio, m2 + ' m² cub.', TASADOR_ESTADO_LABEL[estado]];
   if (m2Descub && !esTerreno) chips.push(m2Descub + ' m² descub.');
@@ -2725,6 +2822,14 @@ function calcularTasacion(silencioso) {
   if (cochera) chips.push('Cochera');
   if (balcon && !esTerreno) chips.push('Balcón');
   if (terraza && !esTerreno) chips.push('Terraza');
+  if (!esTerreno) {
+    if (term !== 'estandar') chips.push(TASADOR_TERM_LABEL[term]);
+    if (luz !== 'buena') chips.push(TASADOR_LUZ_LABEL[luz]);
+    if (amen !== 'no') chips.push(TASADOR_AMEN_LABEL[amen]);
+    if (baulera) chips.push('Baulera');
+    if (esDepto && !ascensor) chips.push('Sin ascensor');
+    if (!credito) chips.push('No apto crédito');
+  }
   document.getElementById('tas-summary').innerHTML = chips.map(c => `<span>${c}</span>`).join('');
 
   let msg = 'Hola! Usé el tasador online de la web y me gustaría pedir una tasación profesional de mi propiedad:\n';
@@ -2743,6 +2848,15 @@ function calcularTasacion(silencioso) {
   if (cochera) msg += '- Cochera: Sí\n';
   if (balcon) msg += '- Balcón: Sí\n';
   if (terraza) msg += '- Terraza: Sí\n';
+  if (!esTerreno) {
+    const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+    msg += '- Terminaciones: ' + cap(TASADOR_TERM_LABEL[term].replace('Terminaciones ', '')) + '\n';
+    msg += '- Luminosidad: ' + cap(TASADOR_LUZ_LABEL[luz].replace('Luminosidad ', '')) + '\n';
+    if (esDepto || tipo === 'Local') msg += '- Amenities: ' + (amen === 'no' ? 'No tiene' : cap(TASADOR_AMEN_LABEL[amen].replace('Amenities: ', ''))) + '\n';
+    if (baulera) msg += '- Baulera: Sí\n';
+    if (esDepto) msg += '- Ascensor: ' + (ascensor ? 'Sí' : 'No') + '\n';
+    msg += '- Apto crédito: ' + (credito ? 'Sí' : 'No') + '\n';
+  }
   msg += '- Valor estimado online: ' + tasadorFmtUSD(bajo) + ' - ' + tasadorFmtUSD(alto);
 
   document.getElementById('tas-wa-btn').href = 'https://wa.me/5491166706169?text=' + encodeURIComponent(msg);
